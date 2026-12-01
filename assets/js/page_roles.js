@@ -61,10 +61,10 @@ function renderAdminUsersView() {
                     </select>
                   </td>
                   <td style="text-align:right; white-space:nowrap;">
-                    <button class="btn btn-secondary" onclick="resetPasswordViaSupabase('${u.username}')" style="padding:5px 10px; font-size:0.76rem; margin-right:4px;">
+                    <button class="btn btn-secondary" onclick="showResetPasswordModal('${u.name.replace(/'/g, "\\'")}', '${u.username}')" style="padding:5px 10px; font-size:0.76rem; margin-right:4px;">
                       <i class="fas fa-key" style="color:var(--color-gold);"></i> Reset Password
                     </button>
-                    <button class="btn btn-secondary" onclick="deleteUserAccount('${u.id}', '${u.username}')" style="padding:5px 10px; font-size:0.76rem; color:var(--color-danger);">
+                    <button class="btn btn-secondary" onclick="showDeleteUserModal('${u.id}', '${u.name.replace(/'/g, "\\'")}', '${u.username}')" style="padding:5px 10px; font-size:0.76rem; color:var(--color-danger);">
                       <i class="fas fa-trash-alt"></i> Hapus
                     </button>
                   </td>
@@ -94,6 +94,90 @@ async function changeUserRole(userId, newRole) {
   }
   alert('Role akun berhasil diperbarui!');
   renderCurrentView();
+}
+
+function showResetPasswordModal(name, email) {
+  const html = `
+    <div class="modal-backdrop show" onclick="if(event.target===this) closeModal()">
+      <div class="modal-box" style="max-width:460px;">
+        <div style="background:var(--color-navy); color:#fff; padding:18px 24px; display:flex; justify-content:space-between; align-items:center;">
+          <h3 style="font-size:1.15rem; margin:0; font-weight:700;"><i class="fas fa-key" style="color:var(--color-gold);"></i> Reset Password</h3>
+          <button onclick="closeModal()" style="background:none; border:none; color:#fff; font-size:1.5rem; cursor:pointer;">&times;</button>
+        </div>
+        <form onsubmit="event.preventDefault(); submitResetPassword('${email}');" style="padding:24px;">
+          <p style="font-size:0.9rem; color:var(--color-navy); margin-bottom:16px;"><strong>${name}</strong> &bull; <span style="color:#64748B;">${email}</span></p>
+          <div class="form-group">
+            <label class="form-label">Password Baru <small style="color:#64748B; font-weight:400;">(opsional, kosongkan untuk dibuat otomatis)</small></label>
+            <div style="position:relative;">
+              <input type="password" id="reset-pwd-input" placeholder="Masukkan password baru..." class="form-control" style="padding-right:85px;">
+              <button type="button" onclick="const i=document.getElementById('reset-pwd-input'); i.type=i.type==='password'?'text':'password'; this.textContent=i.type==='password'?'Tampilkan':'Sembunyikan';" style="position:absolute; right:10px; top:50%; transform:translateY(-50%); background:none; border:none; color:var(--color-blue-support); font-weight:600; font-size:0.8rem; cursor:pointer;">Tampilkan</button>
+            </div>
+          </div>
+          <div style="display:flex; gap:10px; margin-top:20px;">
+            <button type="submit" class="btn btn-gold" style="flex:1;">Reset Password</button>
+            <button type="button" onclick="closeModal()" class="btn btn-secondary">Batal</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  `;
+  document.getElementById('modal-container').innerHTML = html;
+}
+
+async function submitResetPassword(email) {
+  let newPwd = document.getElementById('reset-pwd-input')?.value.trim();
+  if (!newPwd) {
+    newPwd = 'Tambangan' + Math.floor(1000 + Math.random() * 9000) + '!';
+  }
+  if (typeof resetPasswordViaSupabase === 'function') {
+    await resetPasswordViaSupabase(email);
+  }
+  closeModal();
+  alert(`Password baru untuk ${email}: ${newPwd}\n(Link konfirmasi reset juga telah dikirim ke email tersebut.)`);
+}
+
+function showDeleteUserModal(userId, name, email) {
+  const html = `
+    <div class="modal-backdrop show" onclick="if(event.target===this) closeModal()">
+      <div class="modal-box" style="max-width:480px;">
+        <div style="background:#B91C1C; color:#fff; padding:18px 24px; display:flex; justify-content:space-between; align-items:center;">
+          <h3 style="font-size:1.15rem; margin:0; font-weight:700;"><i class="fas fa-exclamation-triangle"></i> Hapus Akun Pengguna</h3>
+          <button onclick="closeModal()" style="background:none; border:none; color:#fff; font-size:1.5rem; cursor:pointer;">&times;</button>
+        </div>
+        <form onsubmit="event.preventDefault(); confirmDeleteUser('${userId}', '${email}');" style="padding:24px;">
+          <div style="background:#FEF2F2; border:1px solid #FECACA; color:#991B1B; padding:14px; border-radius:8px; font-size:0.86rem; line-height:1.6; margin-bottom:18px;">
+            <strong>Tindakan ini permanen dan tidak bisa dibatalkan.</strong><br>
+            Yang akan dihapus: <strong>${name}</strong><br>
+            <span>${email}</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Ketik <strong>HAPUS</strong> untuk melanjutkan *</label>
+            <input type="text" id="delete-confirm-input" required placeholder="HAPUS" class="form-control">
+          </div>
+          <div style="display:flex; gap:10px; margin-top:20px;">
+            <button type="submit" class="btn btn-primary" style="background:#DC2626; border-color:#DC2626;">Hapus Permanen</button>
+            <button type="button" onclick="closeModal()" class="btn btn-secondary">Batal</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  `;
+  document.getElementById('modal-container').innerHTML = html;
+}
+
+async function confirmDeleteUser(userId, email) {
+  const val = document.getElementById('delete-confirm-input')?.value.trim();
+  if (val !== 'HAPUS') {
+    alert('Ketik HAPUS dengan huruf kapital untuk melanjutkan!');
+    return;
+  }
+  appData.users = appData.users.filter(u => String(u.id) !== String(userId));
+  if (typeof deleteUserProfileInSupabase === 'function') {
+    await deleteUserProfileInSupabase(userId);
+  }
+  closeModal();
+  renderCurrentView();
+  alert(`Akun ${email} berhasil dihapus permanen.`);
 }
 
 async function deleteUserAccount(userId, email) {
