@@ -92,6 +92,24 @@ async function syncDataFromSupabase() {
       appData.aspirations = aspRows;
     }
 
+    // 5. Ambil data Profil Akun (Super Admin, Admin, Kontributor)
+    const { data: profRows, error: profErr } = await supabaseClient
+      .from('profiles')
+      .select('*')
+      .order('created_at', { ascending: false });
+
+    if (!profErr && profRows && profRows.length > 0) {
+      appData.users = profRows.map(p => ({
+        id: p.id,
+        name: p.full_name || p.email,
+        username: p.email,
+        role: p.role === 'super_admin' ? 'Super Admin' : (p.role === 'admin' ? 'Admin / Operator' : 'Kontributor'),
+        rawRole: p.role,
+        status: 'Aktif',
+        joined: p.created_at ? new Date(p.created_at).toLocaleDateString('id-ID') : '-'
+      }));
+    }
+
     renderCurrentView();
   } catch (err) {
     console.error('Gagal sinkronisasi Supabase:', err);
@@ -300,4 +318,48 @@ async function logoutFromSupabase() {
   }
   currentAuthUser = null;
   navigateTo('home');
+}
+
+// =====================================================
+// MANAJEMEN AKUN DARI DASHBOARD SUPER ADMIN
+// =====================================================
+async function createAccountInSupabase(name, email, password, roleValue) {
+  if (!isSupabaseReady()) return { ok: false, msg: 'Supabase belum siap.' };
+  const { data, error } = await supabaseClient.auth.signUp({ email, password });
+  if (error) return { ok: false, msg: error.message };
+
+  if (data && data.user) {
+    await supabaseClient.from('profiles').insert([{
+      id: data.user.id,
+      email: email,
+      full_name: name,
+      role: roleValue
+    }]);
+    await syncDataFromSupabase();
+    return { ok: true, id: data.user.id };
+  }
+  return { ok: false, msg: 'Gagal membuat akun.' };
+}
+
+async function updateUserRoleInSupabase(userId, newRole) {
+  if (!isSupabaseReady()) return;
+  await supabaseClient.from('profiles').update({ role: newRole }).eq('id', userId);
+}
+
+async function resetPasswordViaSupabase(email) {
+  if (!isSupabaseReady()) {
+    alert('Fitur reset password membutuhkan koneksi Supabase.');
+    return;
+  }
+  const { error } = await supabaseClient.auth.resetPasswordForEmail(email);
+  if (error) {
+    alert('Gagal mengirim email reset password: ' + error.message);
+  } else {
+    alert(`Link reset password telah dikirim ke email ${email}!`);
+  }
+}
+
+async function deleteUserProfileInSupabase(userId) {
+  if (!isSupabaseReady()) return;
+  await supabaseClient.from('profiles').delete().eq('id', userId);
 }

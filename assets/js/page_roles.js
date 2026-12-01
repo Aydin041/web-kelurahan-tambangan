@@ -1,70 +1,104 @@
 // User Management, 4 Roles & Permission Matrix, and Workflow Diagram for Tambangan
 
+let activeUserRoleTab = 'all';
+
 function renderAdminUsersView() {
+  const filteredUsers = appData.users.filter(u => {
+    if (activeUserRoleTab === 'all') return true;
+    const r = u.rawRole || (u.role === 'Super Admin' ? 'super_admin' : (u.role === 'Admin / Operator' ? 'admin' : 'kontributor'));
+    return r === activeUserRoleTab;
+  });
+
   return `
-    <div style="margin-bottom:24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+    <div style="margin-bottom:20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
       <div>
-        <h1 style="font-size:1.55rem; font-weight:800; color:var(--color-navy); margin-bottom:4px;">Manajemen Akun Pengguna Kelurahan</h1>
-        <p style="color:var(--color-neutral-gray); font-size:0.88rem;">Daftar akun pengelola sistem, penetapan role, dan pembatasan akses operator dan kontributor Tambangan.</p>
+        <h1 style="font-size:1.55rem; font-weight:800; color:var(--color-navy); margin-bottom:4px;">Kelola Akun Pengguna</h1>
+        <p style="color:var(--color-neutral-gray); font-size:0.88rem;">Tambah akun Super Admin, Admin/Operator, atau Kontributor, ubah role, reset password, dan hapus akun.</p>
       </div>
       <div>
-        <button class="btn btn-primary" onclick="showAddUserModal()"><i class="fas fa-user-plus"></i> Tambah Akun Baru</button>
+        <button class="btn btn-gold" onclick="showAddUserModal()"><i class="fas fa-plus"></i> Tambah Akun Baru</button>
       </div>
     </div>
 
-    <div class="admin-card">
-      <div class="admin-card-header" style="background:#F8FAFC;">
-        <input type="text" placeholder="Cari nama, email, atau username..." class="form-control" style="font-size:0.85rem; padding:8px 12px; max-width:360px;">
-        <span class="badge badge-demo">Simulasi Frontend Terstruktur</span>
-      </div>
+    <!-- Tab Filter Role -->
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px;">
+      ${[
+        { key: 'all', label: 'Semua Akun' },
+        { key: 'super_admin', label: 'Super Admin' },
+        { key: 'admin', label: 'Admin / Operator' },
+        { key: 'kontributor', label: 'Kontributor' }
+      ].map(t => `
+        <button class="btn ${activeUserRoleTab === t.key ? 'btn-primary' : 'btn-secondary'}" onclick="activeUserRoleTab='${t.key}'; renderCurrentView();" style="padding:7px 14px; font-size:0.82rem; border-radius:9999px;">
+          ${t.label}
+        </button>
+      `).join('')}
+    </div>
 
+    <div class="admin-card">
       <div class="admin-card-body" style="padding:0;">
         <div class="data-table-wrapper">
           <table class="data-table">
             <thead>
               <tr>
-                <th>No</th>
-                <th>Nama Pengguna</th>
-                <th>Username / Email</th>
-                <th>Role Akses</th>
-                <th>Status Akun</th>
-                <th>Tanggal Bergabung</th>
-                <th style="text-align:right;">Aksi</th>
+                <th>NAMA PENGGUNA</th>
+                <th>EMAIL</th>
+                <th>ROLE AKSES</th>
+                <th style="text-align:right;">TINDAKAN</th>
               </tr>
             </thead>
             <tbody>
-              ${appData.users.map((u, idx) => `
+              ${filteredUsers.map(u => {
+                const rVal = u.rawRole || (u.role === 'Super Admin' ? 'super_admin' : (u.role === 'Admin / Operator' ? 'admin' : 'kontributor'));
+                return `
                 <tr>
-                  <td>${idx + 1}</td>
                   <td><strong>${u.name}</strong></td>
                   <td><code>${u.username}</code></td>
                   <td>
-                    ${u.role === 'Super Admin' ? '<span class="badge badge-gold"><i class="fas fa-shield-alt"></i> Super Admin</span>' : ''}
-                    ${u.role === 'Admin / Operator' ? '<span class="badge badge-info"><i class="fas fa-user-tie"></i> Admin / Operator</span>' : ''}
-                    ${u.role === 'Kontributor' ? '<span class="badge badge-warning"><i class="fas fa-feather-alt"></i> Kontributor</span>' : ''}
+                    <select onchange="changeUserRole('${u.id}', this.value)" class="form-control" style="padding:4px 8px; font-size:0.8rem; width:auto; display:inline-block;">
+                      <option value="super_admin" ${rVal === 'super_admin' ? 'selected' : ''}>Super Admin</option>
+                      <option value="admin" ${rVal === 'admin' ? 'selected' : ''}>Admin / Operator</option>
+                      <option value="kontributor" ${rVal === 'kontributor' ? 'selected' : ''}>Kontributor</option>
+                    </select>
                   </td>
-                  <td>
-                    ${u.status === 'Aktif' 
-                      ? '<span class="badge badge-success"><i class="fas fa-check"></i> Aktif</span>' 
-                      : '<span class="badge badge-danger"><i class="fas fa-ban"></i> Nonaktif</span>'}
+                  <td style="text-align:right; white-space:nowrap;">
+                    <button class="btn btn-secondary" onclick="resetPasswordViaSupabase('${u.username}')" style="padding:5px 10px; font-size:0.76rem; margin-right:4px;">
+                      <i class="fas fa-key" style="color:var(--color-gold);"></i> Reset Password
+                    </button>
+                    <button class="btn btn-secondary" onclick="deleteUserAccount('${u.id}', '${u.username}')" style="padding:5px 10px; font-size:0.76rem; color:var(--color-danger);">
+                      <i class="fas fa-trash-alt"></i> Hapus
+                    </button>
                   </td>
-                  <td>${u.joined}</td>
-                  <td style="text-align:right;">
-                    <button class="btn btn-secondary" onclick="alert('Mengedit profil akun: ${u.name}');" style="padding:4px 8px; font-size:0.75rem;"><i class="fas fa-edit"></i> Edit</button>
-                    ${u.role !== 'Super Admin' ? `
-                      <button class="btn btn-secondary" onclick="toggleUserStatus(${u.id})" style="padding:4px 8px; font-size:0.75rem; color:${u.status === 'Aktif' ? 'var(--color-danger)' : 'var(--color-success)'};">
-                        ${u.status === 'Aktif' ? '<i class="fas fa-ban"></i> Nonaktifkan' : '<i class="fas fa-check"></i> Aktifkan'}
-                      </button>
-                    ` : '<small style="color:#94A3B8; margin-left:6px;">Terkunci</small>'}
-                  </td>
-                </tr>
-              `).join('')}
+                </tr>`;
+              }).join('')}
             </tbody>
           </table>
         </div>
       </div>
     </div>
   `;
+}
+
+async function changeUserRole(userId, newRole) {
+  const user = appData.users.find(u => String(u.id) === String(userId));
+  if (user) {
+    user.rawRole = newRole;
+    user.role = newRole === 'super_admin' ? 'Super Admin' : (newRole === 'admin' ? 'Admin / Operator' : 'Kontributor');
+  }
+  if (typeof updateUserRoleInSupabase === 'function') {
+    await updateUserRoleInSupabase(userId, newRole);
+  }
+  alert('Role akun berhasil diperbarui!');
+  renderCurrentView();
+}
+
+async function deleteUserAccount(userId, email) {
+  if (!confirm(`Yakin ingin menghapus akun ${email}?`)) return;
+  appData.users = appData.users.filter(u => String(u.id) !== String(userId));
+  if (typeof deleteUserProfileInSupabase === 'function') {
+    await deleteUserProfileInSupabase(userId);
+  }
+  renderCurrentView();
+  alert(`Akun ${email} berhasil dihapus.`);
 }
 
 function showAddUserModal() {
@@ -108,22 +142,33 @@ function showAddUserModal() {
   document.getElementById('modal-container').innerHTML = html;
 }
 
-function addNewUser() {
+async function addNewUser() {
   const name = document.getElementById('new-user-name').value;
   const username = document.getElementById('new-user-email').value;
-  const role = document.getElementById('new-user-role').value;
-  
-  appData.users.push({
-    id: appData.users.length + 1,
-    name: name,
-    username: username,
-    role: role,
-    status: 'Aktif',
-    joined: 'Hari Ini'
-  });
+  const roleLabel = document.getElementById('new-user-role').value;
+  const password = document.querySelector('#user-modal input[type="password"]')?.value || 'Tambangan2026!';
+  const roleValue = roleLabel === 'Super Admin' ? 'super_admin' : (roleLabel === 'Admin / Operator' ? 'admin' : 'kontributor');
+
+  if (typeof createAccountInSupabase === 'function') {
+    const res = await createAccountInSupabase(name, username, password, roleValue);
+    if (!res.ok) {
+      alert('Gagal membuat akun di Supabase: ' + res.msg);
+      return;
+    }
+  } else {
+    appData.users.push({
+      id: appData.users.length + 1,
+      name: name,
+      username: username,
+      role: roleLabel,
+      rawRole: roleValue,
+      status: 'Aktif',
+      joined: 'Hari Ini'
+    });
+  }
   closeModal();
   renderCurrentView();
-  alert(`Akun untuk "${name}" dengan role "${role}" berhasil ditambahkan ke simulasi data!`);
+  alert(`Akun "${name}" (${roleLabel}) berhasil dibuat!`);
 }
 
 function toggleUserStatus(id) {
