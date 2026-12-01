@@ -230,12 +230,31 @@ async function submitAspirasiWarga(formEl) {
 // =====================================================
 let currentAuthUser = null;
 
+async function fetchUserRole(user) {
+  if (!user || !isSupabaseReady()) return 'super_admin';
+  const { data, error } = await supabaseClient
+    .from('profiles')
+    .select('role')
+    .eq('id', user.id)
+    .single();
+  if (!error && data && data.role) {
+    return data.role;
+  }
+  return 'super_admin';
+}
+
 async function checkAuthSession() {
   if (!isSupabaseReady()) return;
   const { data: { session } } = await supabaseClient.auth.getSession();
   currentAuthUser = session ? session.user : null;
-  supabaseClient.auth.onAuthStateChange((_event, session) => {
+  if (currentAuthUser) {
+    appData.activeRole = await fetchUserRole(currentAuthUser);
+  }
+  supabaseClient.auth.onAuthStateChange(async (_event, session) => {
     currentAuthUser = session ? session.user : null;
+    if (currentAuthUser) {
+      appData.activeRole = await fetchUserRole(currentAuthUser);
+    }
     if (appData.activeView.startsWith('admin_')) {
       renderCurrentView();
     }
@@ -253,6 +272,7 @@ async function loginWithSupabase(email, password) {
     return;
   }
   currentAuthUser = data.user;
+  appData.activeRole = await fetchUserRole(currentAuthUser);
   renderCurrentView();
 }
 

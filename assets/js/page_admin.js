@@ -59,44 +59,50 @@ function renderAdminLayout(subView) {
           </a>
 
           <div class="admin-nav-group-title">Manajemen Konten Publik</div>
-          <a class="admin-nav-item ${subView === 'admin_berita' ? 'active' : ''}" onclick="navigateTo('admin_berita')">
-            <i class="fas fa-newspaper"></i> 2. Manajemen Berita
-          </a>
-          <a class="admin-nav-item ${subView === 'admin_pengumuman' ? 'active' : ''}" onclick="navigateTo('admin_pengumuman')">
-            <i class="fas fa-bullhorn"></i> 3. Manajemen Pengumuman
-          </a>
-          <a class="admin-nav-item ${subView === 'admin_agenda' ? 'active' : ''}" onclick="navigateTo('admin_agenda')">
-            <i class="far fa-calendar-alt"></i> 4. Manajemen Agenda
-          </a>
-          <a class="admin-nav-item ${subView === 'admin_galeri' ? 'active' : ''}" onclick="navigateTo('admin_galeri')">
-            <i class="fas fa-images"></i> 5. Manajemen Galeri
-          </a>
-          <a class="admin-nav-item ${subView === 'admin_umkm' ? 'active' : ''}" onclick="navigateTo('admin_umkm')">
-            <i class="fas fa-store-alt"></i> 6. Direktori UMKM
-          </a>
-          <a class="admin-nav-item ${subView === 'admin_profil' ? 'active' : ''}" onclick="navigateTo('admin_profil')">
-            <i class="fas fa-id-card"></i> 7. Halaman Profil
-          </a>
-          <a class="admin-nav-item ${subView === 'admin_layanan' ? 'active' : ''}" onclick="navigateTo('admin_layanan')">
-            <i class="fas fa-concierge-bell"></i> 8. Informasi Layanan
-          </a>
+          ${appData.activeRole !== 'kontributor' ? `
+            <a class="admin-nav-item ${subView === 'admin_berita' ? 'active' : ''}" onclick="navigateTo('admin_berita')">
+              <i class="fas fa-newspaper"></i> 2. Manajemen Berita
+            </a>
+            <a class="admin-nav-item ${subView === 'admin_pengumuman' ? 'active' : ''}" onclick="navigateTo('admin_pengumuman')">
+              <i class="fas fa-bullhorn"></i> 3. Manajemen Pengumuman
+            </a>
+            <a class="admin-nav-item ${subView === 'admin_agenda' ? 'active' : ''}" onclick="navigateTo('admin_agenda')">
+              <i class="far fa-calendar-alt"></i> 4. Manajemen Agenda
+            </a>
+            <a class="admin-nav-item ${subView === 'admin_galeri' ? 'active' : ''}" onclick="navigateTo('admin_galeri')">
+              <i class="fas fa-images"></i> 5. Manajemen Galeri
+            </a>
+            <a class="admin-nav-item ${subView === 'admin_umkm' ? 'active' : ''}" onclick="navigateTo('admin_umkm')">
+              <i class="fas fa-store-alt"></i> 6. Direktori UMKM
+            </a>
+            <a class="admin-nav-item ${subView === 'admin_profil' ? 'active' : ''}" onclick="navigateTo('admin_profil')">
+              <i class="fas fa-id-card"></i> 7. Halaman Profil
+            </a>
+            <a class="admin-nav-item ${subView === 'admin_layanan' ? 'active' : ''}" onclick="navigateTo('admin_layanan')">
+              <i class="fas fa-concierge-bell"></i> 8. Informasi Layanan
+            </a>
+          ` : ''}
           <a class="admin-nav-item ${subView === 'admin_workflow' ? 'active' : ''}" onclick="navigateTo('admin_workflow')">
             <i class="fas fa-tasks"></i> 9. Pengajuan Konten
           </a>
 
-          <div class="admin-nav-group-title">Tata Kelola & Akses</div>
-          <a class="admin-nav-item ${subView === 'admin_users' ? 'active' : ''}" onclick="navigateTo('admin_users')">
-            <i class="fas fa-users-cog"></i> 10. Manajemen Pengguna
-          </a>
-          <a class="admin-nav-item ${subView === 'admin_roles' ? 'active' : ''}" onclick="navigateTo('admin_roles')">
-            <i class="fas fa-user-shield"></i> 11. Role & Permission
-          </a>
-          <a class="admin-nav-item ${subView === 'admin_settings' ? 'active' : ''}" onclick="navigateTo('admin_settings')">
-            <i class="fas fa-sliders-h"></i> 12. Pengaturan Website
-          </a>
-          <a class="admin-nav-item ${subView === 'admin_activity' ? 'active' : ''}" onclick="navigateTo('admin_activity')">
-            <i class="fas fa-history"></i> 13. Aktivitas Pengguna
-          </a>
+          ${appData.activeRole === 'super_admin' ? `
+            <div class="admin-nav-group-title">Tata Kelola & Akses</div>
+            <a class="admin-nav-item ${subView === 'admin_users' ? 'active' : ''}" onclick="navigateTo('admin_users')">
+              <i class="fas fa-users-cog"></i> 10. Manajemen Pengguna
+            </a>
+            <a class="admin-nav-item ${subView === 'admin_roles' ? 'active' : ''}" onclick="navigateTo('admin_roles')">
+              <i class="fas fa-user-shield"></i> 11. Role & Permission
+            </a>
+            <a class="admin-nav-item ${subView === 'admin_settings' ? 'active' : ''}" onclick="navigateTo('admin_settings')">
+              <i class="fas fa-sliders-h"></i> 12. Pengaturan Website
+            </a>
+          ` : ''}
+          ${appData.activeRole !== 'kontributor' ? `
+            <a class="admin-nav-item ${subView === 'admin_activity' ? 'active' : ''}" onclick="navigateTo('admin_activity')">
+              <i class="fas fa-history"></i> 13. Aktivitas Pengguna
+            </a>
+          ` : ''}
 
           <div style="border-top:1px solid rgba(255,255,255,0.08); margin-top:14px; padding-top:10px;">
             <a class="admin-nav-item" onclick="navigateTo('home')" style="color:#CBD5E1;">

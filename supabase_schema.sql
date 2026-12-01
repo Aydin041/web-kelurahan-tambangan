@@ -57,3 +57,12 @@ CREATE TABLE IF NOT EXISTS aspirations (
   message TEXT NOT NULL,
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
+
+-- 6. Tabel Profil & Role Pengguna (Super Admin, Admin, Kontributor)
+CREATE TABLE IF NOT EXISTS profiles (
+  id UUID PRIMARY KEY,
+  email TEXT NOT NULL,
+  full_name TEXT,
+  role TEXT NOT NULL DEFAULT 'kontributor' CHECK (role IN ('super_admin', 'admin', 'kontributor')),
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
