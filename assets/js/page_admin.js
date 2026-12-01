@@ -103,6 +103,9 @@ function renderAdminLayout(subView) {
             </a>
           ` : ''}
           ${appData.activeRole !== 'kontributor' ? `
+            <a class="admin-nav-item ${subView === 'admin_aspirations' ? 'active' : ''}" onclick="navigateTo('admin_aspirations')">
+              <i class="fas fa-comments"></i> 14. Aspirasi Warga
+            </a>
             <a class="admin-nav-item ${subView === 'admin_activity' ? 'active' : ''}" onclick="navigateTo('admin_activity')">
               <i class="fas fa-history"></i> 13. Aktivitas Pengguna
             </a>
@@ -173,6 +176,7 @@ function renderAdminContent(subView) {
     case 'admin_users': return renderAdminUsersView();
     case 'admin_roles': return renderAdminRolesView();
     case 'admin_settings': return renderAdminSettingsView();
+    case 'admin_aspirations': return renderAdminAspirationsView();
     case 'admin_activity': return renderAdminActivityView();
     default: return renderAdminDashboardView();
   }
@@ -1134,7 +1138,121 @@ function renderAdminCrudView(entityTitle, dataset) {
 }
 
 function renderAdminWorkflowReviewView() {
-  return renderWorkflowDiagramView();
+  return `
+    <div style="margin-bottom:20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+      <div>
+        <h1 style="font-size:1.55rem; font-weight:800; color:var(--color-navy); margin-bottom:4px;">Pengajuan & Moderasi Konten</h1>
+        <p style="color:var(--color-neutral-gray); font-size:0.88rem;">Ajukan usulan kegiatan/berita/UMKM untuk diperiksa oleh Admin Kelurahan sebelum tayang.</p>
+      </div>
+      <button class="btn btn-gold" onclick="showAddWorkflowModal()" style="font-size:0.85rem;">
+        <i class="fas fa-plus"></i> Ajukan Usulan Konten Baru
+      </button>
+    </div>
+    ${renderWorkflowDiagramView()}
+  `;
+}
+
+function showAddWorkflowModal() {
+  const html = `
+    <div class="modal-backdrop show" onclick="if(event.target===this) closeModal()">
+      <div class="modal-box" style="max-width:560px;">
+        <div style="background:var(--color-navy); color:#fff; padding:18px 24px; display:flex; justify-content:space-between; align-items:center;">
+          <h3 style="font-size:1.15rem; margin:0; font-weight:700;"><i class="fas fa-paper-plane" style="color:var(--color-gold);"></i> Ajukan Usulan Konten</h3>
+          <button onclick="closeModal()" style="background:none; border:none; color:#fff; font-size:1.5rem; cursor:pointer;">&times;</button>
+        </div>
+        <form onsubmit="event.preventDefault(); submitNewWorkflow();" style="padding:24px;">
+          <div class="form-group">
+            <label class="form-label">Judul Usulan *</label>
+            <input type="text" id="wf-title" required placeholder="Contoh: Kerja Bakti Bersih Sungai RW 04" class="form-control">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Kategori Konten *</label>
+            <select id="wf-type" class="form-control">
+              <option value="Agenda Kegiatan">Agenda Kegiatan</option>
+              <option value="Galeri & Berita">Galeri & Berita</option>
+              <option value="Direktori UMKM">Direktori UMKM</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Catatan / Deskripsi Singkat *</label>
+            <textarea id="wf-note" rows="3" required placeholder="Jelaskan detail usulan konten Anda..." class="form-control"></textarea>
+          </div>
+          <div style="display:flex; justify-content:flex-end; gap:10px;">
+            <button type="button" onclick="closeModal()" class="btn btn-secondary">Batal</button>
+            <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Kirim ke Antrian Review</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  `;
+  document.getElementById('modal-container').innerHTML = html;
+}
+
+function submitNewWorkflow() {
+  const title = document.getElementById('wf-title').value;
+  const type = document.getElementById('wf-type').value;
+  const note = document.getElementById('wf-note').value;
+  const submitter = (typeof currentAuthUser !== 'undefined' && currentAuthUser) ? currentAuthUser.email : 'Kontributor';
+  const today = new Date();
+  const dateStr = `${today.getDate()} ${['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'][today.getMonth()]} ${today.getFullYear()}`;
+
+  appData.contentWorkflow.unshift({
+    id: 'WF-' + Math.floor(100 + Math.random() * 900),
+    title,
+    submitter,
+    type,
+    date: dateStr,
+    status: 'Menunggu Pemeriksaan',
+    note
+  });
+
+  closeModal();
+  alert('Usulan konten berhasil dikirim dan masuk ke antrian review Admin!');
+  navigateTo('admin_dashboard');
+}
+
+function renderAdminAspirationsView() {
+  const list = appData.aspirations || [];
+  return `
+    <div style="margin-bottom:24px;">
+      <h1 style="font-size:1.55rem; font-weight:800; color:var(--color-navy); margin-bottom:4px;">Aspirasi & Masukan Warga</h1>
+      <p style="color:var(--color-neutral-gray); font-size:0.88rem;">Daftar aspirasi yang dikirim masyarakat melalui halaman Kontak (tersimpan di Supabase).</p>
+    </div>
+
+    <div class="admin-card">
+      <div class="admin-card-header" style="background:#F8FAFC;">
+        <span style="font-weight:700; color:var(--color-navy);"><i class="fas fa-comments"></i> Total ${list.length} Aspirasi Masuk</span>
+      </div>
+      <div class="admin-card-body" style="padding:0;">
+        <div class="data-table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Pengirim</th>
+                <th>Wilayah RW</th>
+                <th>Kategori</th>
+                <th>Isi Aspirasi</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${list.length > 0 ? list.map((a, idx) => `
+                <tr>
+                  <td>${idx + 1}</td>
+                  <td><strong>${a.sender_name}</strong></td>
+                  <td><span class="badge badge-info">${a.rw_area}</span></td>
+                  <td>${a.category}</td>
+                  <td>${a.message}</td>
+                </tr>
+              `).join('') : `
+                <tr><td colspan="5" style="text-align:center; color:#64748B; padding:24px;">Belum ada aspirasi warga yang masuk.</td></tr>
+              `}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  `;
 }
 
 function renderAdminSettingsView() {

@@ -82,6 +82,16 @@ async function syncDataFromSupabase() {
       }));
     }
 
+    // 4. Ambil data Aspirasi Warga
+    const { data: aspRows, error: aspErr } = await supabaseClient
+      .from('aspirations')
+      .select('*')
+      .order('id', { ascending: false });
+
+    if (!aspErr && aspRows) {
+      appData.aspirations = aspRows;
+    }
+
     renderCurrentView();
   } catch (err) {
     console.error('Gagal sinkronisasi Supabase:', err);
@@ -271,8 +281,16 @@ async function loginWithSupabase(email, password) {
     alert('Login gagal: ' + error.message);
     return;
   }
+  const role = await fetchUserRole(data.user);
+  if (appData.selectedLoginPortal && role !== appData.selectedLoginPortal) {
+    await supabaseClient.auth.signOut();
+    currentAuthUser = null;
+    alert(`Akses ditolak! Akun Anda terdaftar sebagai "${role}", silakan masuk melalui portal yang sesuai.`);
+    return;
+  }
+
   currentAuthUser = data.user;
-  appData.activeRole = await fetchUserRole(currentAuthUser);
+  appData.activeRole = role;
   renderCurrentView();
 }
 
