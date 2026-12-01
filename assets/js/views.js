@@ -2,20 +2,6 @@
 
 function renderPublicLayout(subView) {
   return `
-    <!-- Top Government Strip -->
-    <div class="gov-top-strip">
-      <div class="container gov-top-content">
-        <div class="gov-top-items">
-          <span class="gov-top-item"><i class="fas fa-map-marker-alt" style="color:var(--color-gold);"></i> Kelurahan Tambangan, Kec. Mijen, Kota Semarang, Jawa Tengah</span>
-          <span class="gov-top-item"><i class="fas fa-clock" style="color:var(--color-gold);"></i> Pelayanan: Senin - Jumat 08.00 - 15.30 WIB</span>
-        </div>
-        <div class="gov-top-items">
-          <span class="gov-top-item badge-kkn" style="padding:2px 8px; border-radius:4px; font-size:0.7rem;"><i class="fas fa-graduation-cap"></i> KKN Tematik Periode 38 Unwahas</span>
-          <a href="javascript:void(0)" onclick="navigateTo('admin_dashboard')" style="color:var(--color-gold); text-decoration:none; font-weight:700; margin-left:8px;"><i class="fas fa-lock"></i> Portal Staf Kelurahan</a>
-        </div>
-      </div>
-    </div>
-
     <!-- Main Navigation Bar -->
     <header class="main-navbar">
       <div class="container nav-container">
@@ -54,7 +40,7 @@ function renderPublicLayout(subView) {
         </ul>
 
         <div style="display:flex; align-items:center; gap:10px;">
-          <button class="btn btn-gold" onclick="navigateTo('layanan')" style="padding:8px 14px; font-size:0.82rem;"><i class="fas fa-file-alt"></i> Info Layanan</button>
+          <button class="btn btn-primary" onclick="navigateTo('admin_dashboard')" style="padding:8px 14px; font-size:0.82rem;"><i class="fas fa-sign-in-alt"></i> Login</button>
           <button class="mobile-menu-toggle" onclick="toggleMobileNav()"><i class="fas fa-bars"></i></button>
         </div>
       </div>
