@@ -39,8 +39,25 @@ function renderPublicLayout(subView) {
           <li class="nav-item"><a href="https://keltambangan.semarangkota.go.id/" target="_blank" rel="noopener noreferrer" style="color:var(--color-blue-support);"><i class="fas fa-external-link-alt" style="font-size:0.75rem; margin-right:4px;"></i> Web Pemkot</a></li>
         </ul>
 
-        <div style="display:flex; align-items:center; gap:10px;">
-          <button class="btn btn-primary" onclick="navigateTo('admin_dashboard')" style="padding:8px 14px; font-size:0.82rem;"><i class="fas fa-sign-in-alt"></i> Login</button>
+        <div style="display:flex; align-items:center; gap:10px; position:relative;">
+          <div class="nav-dropdown" style="position:relative;">
+            <button class="btn btn-primary" onclick="const m=document.getElementById('login-portal-menu'); m.style.display=m.style.display==='block'?'none':'block';" style="padding:8px 16px; font-size:0.84rem; border-radius:9999px;">
+              Login <i class="fas fa-chevron-down" style="font-size:0.7rem; margin-left:6px;"></i>
+            </button>
+            <div id="login-portal-menu" style="display:none; position:absolute; right:0; top:115%; background:#fff; min-width:210px; box-shadow:var(--shadow-lg); border-radius:var(--radius-md); border:1px solid var(--color-border); padding:8px; z-index:1200;">
+              <div style="font-size:0.68rem; font-weight:700; color:#94A3B8; padding:6px 12px; letter-spacing:0.06em;">PILIH PORTAL</div>
+              <a href="javascript:void(0)" onclick="appData.selectedLoginPortal='super_admin'; navigateTo('admin_dashboard');" style="display:flex; align-items:center; justify-content:space-between; padding:9px 12px; color:var(--color-navy); text-decoration:none; font-size:0.85rem; font-weight:600; border-radius:6px;" onmouseover="this.style.background='var(--color-soft-blue)'" onmouseout="this.style.background='transparent'">
+                <span>Super Admin</span>
+                <span class="badge badge-gold" style="font-size:0.65rem;">Pimpinan</span>
+              </a>
+              <a href="javascript:void(0)" onclick="appData.selectedLoginPortal='admin'; navigateTo('admin_dashboard');" style="display:block; padding:9px 12px; color:#334155; text-decoration:none; font-size:0.85rem; font-weight:500; border-radius:6px;" onmouseover="this.style.background='var(--color-soft-blue)'" onmouseout="this.style.background='transparent'">
+                Admin / Operator
+              </a>
+              <a href="javascript:void(0)" onclick="appData.selectedLoginPortal='kontributor'; navigateTo('admin_dashboard');" style="display:block; padding:9px 12px; color:#334155; text-decoration:none; font-size:0.85rem; font-weight:500; border-radius:6px;" onmouseover="this.style.background='var(--color-soft-blue)'" onmouseout="this.style.background='transparent'">
+                Kontributor
+              </a>
+            </div>
+          </div>
           <button class="mobile-menu-toggle" onclick="toggleMobileNav()"><i class="fas fa-bars"></i></button>
         </div>
       </div>

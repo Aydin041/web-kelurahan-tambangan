@@ -2,6 +2,10 @@
 // CRUD Fungsional dengan LocalStorage & Supabase Auth
 
 function renderAdminLoginView() {
+  const portalLabel = appData.selectedLoginPortal === 'super_admin'
+    ? 'Portal Super Admin'
+    : (appData.selectedLoginPortal === 'admin' ? 'Portal Admin / Operator' : (appData.selectedLoginPortal === 'kontributor' ? 'Portal Kontributor' : 'Portal Staf Kelurahan'));
+
   return `
     <div style="min-height:100vh; background:linear-gradient(135deg, var(--color-navy), var(--color-blue-support)); display:flex; align-items:center; justify-content:center; padding:20px;">
       <div class="admin-card" style="max-width:420px; width:100%; padding:32px; margin:0; box-shadow:var(--shadow-xl);">
@@ -9,7 +13,7 @@ function renderAdminLoginView() {
           <div style="width:52px; height:52px; border-radius:12px; background:linear-gradient(135deg, var(--color-gold), #D98C10); color:#fff; display:inline-flex; align-items:center; justify-content:center; font-size:1.4rem; margin-bottom:12px;">
             <i class="fas fa-user-shield"></i>
           </div>
-          <h2 style="font-size:1.35rem; font-weight:800; color:var(--color-navy); margin-bottom:4px;">Login Portal Staf Kelurahan</h2>
+          <h2 style="font-size:1.35rem; font-weight:800; color:var(--color-navy); margin-bottom:4px;">${portalLabel}</h2>
           <p style="font-size:0.84rem; color:var(--color-neutral-gray); margin:0;">Masuk menggunakan akun resmi Kelurahan Tambangan</p>
         </div>
 
@@ -146,6 +150,16 @@ function renderAdminLayout(subView) {
 }
 
 function renderAdminContent(subView) {
+  const role = appData.activeRole;
+
+  // Proteksi tupoksi per role (cegah akses lintas role)
+  if (role === 'kontributor' && !['admin_dashboard', 'admin_workflow'].includes(subView)) {
+    return renderAdminDashboardView();
+  }
+  if (role === 'admin' && ['admin_users', 'admin_roles', 'admin_settings'].includes(subView)) {
+    return renderAdminDashboardView();
+  }
+
   switch(subView) {
     case 'admin_dashboard': return renderAdminDashboardView();
     case 'admin_berita': return renderAdminBeritaView();
@@ -173,9 +187,11 @@ function renderAdminDashboardView() {
         <p style="color:var(--color-neutral-gray); font-size:0.88rem;">Ringkasan statistik data informasi, antrian moderasi usulan warga, dan log aktivitas operasional.</p>
       </div>
       <div style="display:flex; gap:10px;">
-        <button class="btn btn-gold" onclick="showAddUmkmModal()" style="font-size:0.82rem; padding:8px 14px;">
-          <i class="fas fa-plus"></i> Input UMKM Baru
-        </button>
+        ${appData.activeRole !== 'kontributor' ? `
+          <button class="btn btn-gold" onclick="showAddUmkmModal()" style="font-size:0.82rem; padding:8px 14px;">
+            <i class="fas fa-plus"></i> Input UMKM Baru
+          </button>
+        ` : ''}
         <span class="badge badge-demo" style="padding:6px 12px;"><i class="fas fa-info-circle"></i> Mode Aktif</span>
       </div>
     </div>
@@ -253,11 +269,11 @@ function renderAdminDashboardView() {
                     ${item.status === 'Ditolak' ? '<span class="badge badge-danger"><i class="fas fa-times-circle"></i> Ditolak</span>' : ''}
                   </td>
                   <td style="text-align:right;">
-                    ${item.status === 'Menunggu Pemeriksaan' ? `
+                    ${(item.status === 'Menunggu Pemeriksaan' && appData.activeRole !== 'kontributor') ? `
                       <button class="btn btn-primary" onclick="approveContent('${item.id}')" style="padding:4px 8px; font-size:0.75rem;"><i class="fas fa-check"></i> Setujui</button>
                       <button class="btn btn-secondary" onclick="rejectContent('${item.id}')" style="padding:4px 8px; font-size:0.75rem; color:var(--color-danger);"><i class="fas fa-times"></i> Tolak</button>
                     ` : `
-                      <span class="badge badge-demo">Selesai</span>
+                      <span class="badge badge-demo">${item.status === 'Menunggu Pemeriksaan' ? 'Menunggu Admin' : 'Selesai'}</span>
                     `}
                   </td>
                 </tr>
