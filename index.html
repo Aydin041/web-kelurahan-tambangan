@@ -120,6 +120,9 @@
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       renderCurrentView();
+      if (typeof checkAuthSession === 'function') {
+        checkAuthSession();
+      }
       if (typeof syncDataFromSupabase === 'function') {
         syncDataFromSupabase();
       }

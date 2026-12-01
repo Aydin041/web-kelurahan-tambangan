@@ -1,5 +1,41 @@
 // Admin Dashboard for Kelurahan Tambangan (13 Sub-fitur lengkap)
-// CRUD Fungsional dengan LocalStorage
+// CRUD Fungsional dengan LocalStorage & Supabase Auth
+
+function renderAdminLoginView() {
+  return `
+    <div style="min-height:100vh; background:linear-gradient(135deg, var(--color-navy), var(--color-blue-support)); display:flex; align-items:center; justify-content:center; padding:20px;">
+      <div class="admin-card" style="max-width:420px; width:100%; padding:32px; margin:0; box-shadow:var(--shadow-xl);">
+        <div style="text-align:center; margin-bottom:24px;">
+          <div style="width:52px; height:52px; border-radius:12px; background:linear-gradient(135deg, var(--color-gold), #D98C10); color:#fff; display:inline-flex; align-items:center; justify-content:center; font-size:1.4rem; margin-bottom:12px;">
+            <i class="fas fa-user-shield"></i>
+          </div>
+          <h2 style="font-size:1.35rem; font-weight:800; color:var(--color-navy); margin-bottom:4px;">Login Portal Staf Kelurahan</h2>
+          <p style="font-size:0.84rem; color:var(--color-neutral-gray); margin:0;">Masuk menggunakan akun resmi Kelurahan Tambangan</p>
+        </div>
+
+        <form onsubmit="event.preventDefault(); loginWithSupabase(document.getElementById('login-email').value, document.getElementById('login-password').value);">
+          <div class="form-group">
+            <label class="form-label">Email Staf *</label>
+            <input type="email" id="login-email" required placeholder="admin@tambangan.id" class="form-control">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password *</label>
+            <input type="password" id="login-password" required placeholder="••••••••" class="form-control">
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%; margin-top:8px;">
+            <i class="fas fa-sign-in-alt"></i> Masuk ke Dashboard
+          </button>
+        </form>
+
+        <div style="text-align:center; margin-top:18px; padding-top:14px; border-top:1px solid var(--color-border);">
+          <button onclick="navigateTo('home')" class="btn btn-secondary" style="width:100%; font-size:0.82rem;">
+            <i class="fas fa-arrow-left"></i> Kembali ke Website Publik
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+}
 
 function renderAdminLayout(subView) {
   return `
@@ -63,8 +99,11 @@ function renderAdminLayout(subView) {
           </a>
 
           <div style="border-top:1px solid rgba(255,255,255,0.08); margin-top:14px; padding-top:10px;">
-            <a class="admin-nav-item" onclick="navigateTo('home')" style="color:#F87171;">
-              <i class="fas fa-sign-out-alt"></i> Kembali ke Website Publik
+            <a class="admin-nav-item" onclick="navigateTo('home')" style="color:#CBD5E1;">
+              <i class="fas fa-globe"></i> Lihat Website Publik
+            </a>
+            <a class="admin-nav-item" onclick="logoutFromSupabase()" style="color:#F87171;">
+              <i class="fas fa-sign-out-alt"></i> Keluar (Logout)
             </a>
           </div>
         </nav>

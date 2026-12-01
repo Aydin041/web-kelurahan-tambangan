@@ -402,7 +402,11 @@ function renderCurrentView() {
   updateNavigationState();
 
   if (view.startsWith('admin_')) {
-    container.innerHTML = renderAdminLayout(view);
+    if (typeof currentAuthUser !== 'undefined' && !currentAuthUser) {
+      container.innerHTML = renderAdminLoginView();
+    } else {
+      container.innerHTML = renderAdminLayout(view);
+    }
   } else {
     container.innerHTML = renderPublicLayout(view);
   }

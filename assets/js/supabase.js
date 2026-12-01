@@ -195,3 +195,42 @@ async function submitAspirasiWarga(formEl) {
   alert('Terima kasih! Aspirasi Anda telah tersimpan dan akan ditindaklanjuti oleh Kelurahan Tambangan.');
   formEl.reset();
 }
+
+// =====================================================
+// SUPABASE AUTH (LOGIN / LOGOUT ADMIN & KONTRIBUTOR)
+// =====================================================
+let currentAuthUser = null;
+
+async function checkAuthSession() {
+  if (!isSupabaseReady()) return;
+  const { data: { session } } = await supabaseClient.auth.getSession();
+  currentAuthUser = session ? session.user : null;
+  supabaseClient.auth.onAuthStateChange((_event, session) => {
+    currentAuthUser = session ? session.user : null;
+    if (appData.activeView.startsWith('admin_')) {
+      renderCurrentView();
+    }
+  });
+}
+
+async function loginWithSupabase(email, password) {
+  if (!isSupabaseReady()) {
+    alert('Supabase belum siap.');
+    return;
+  }
+  const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+  if (error) {
+    alert('Login gagal: ' + error.message);
+    return;
+  }
+  currentAuthUser = data.user;
+  renderCurrentView();
+}
+
+async function logoutFromSupabase() {
+  if (isSupabaseReady()) {
+    await supabaseClient.auth.signOut();
+  }
+  currentAuthUser = null;
+  navigateTo('home');
+}
