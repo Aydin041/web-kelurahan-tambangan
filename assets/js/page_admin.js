@@ -119,22 +119,12 @@ function renderAdminLayout(subView) {
           </div>
 
           <div style="display:flex; align-items:center; gap:18px;">
-            <!-- Role Switcher -->
-            <div style="display:flex; align-items:center; gap:8px; background:var(--color-neutral-light); padding:4px 10px; border-radius:8px; font-size:0.78rem;">
-              <span style="color:#64748B; font-weight:600;"><i class="fas fa-user-circle"></i> Simulasi Role:</span>
-              <select onchange="appData.activeRole = this.value; renderCurrentView();" style="border:none; background:transparent; font-weight:700; color:var(--color-navy); outline:none; cursor:pointer;">
-                <option value="super_admin" ${appData.activeRole === 'super_admin' ? 'selected' : ''}>Super Admin</option>
-                <option value="admin" ${appData.activeRole === 'admin' ? 'selected' : ''}>Admin / Operator</option>
-                <option value="kontributor" ${appData.activeRole === 'kontributor' ? 'selected' : ''}>Kontributor (Karang Taruna/RW)</option>
-              </select>
-            </div>
-
             <div style="display:flex; align-items:center; gap:10px;">
               <div style="width:34px; height:34px; border-radius:50%; background:var(--color-blue-support); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.8rem;">
                 OP
               </div>
               <div>
-                <div style="font-weight:700; font-size:0.82rem; color:var(--color-navy); line-height:1.2;">Operator Tambangan</div>
+                <div style="font-weight:700; font-size:0.82rem; color:var(--color-navy); line-height:1.2;">${(typeof currentAuthUser !== 'undefined' && currentAuthUser) ? currentAuthUser.email : 'Operator Tambangan'}</div>
                 <small style="color:var(--color-neutral-gray); font-size:0.7rem;">Pemerintah Kelurahan Tambangan</small>
               </div>
             </div>
