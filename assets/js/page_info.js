@@ -86,11 +86,6 @@ function renderUmkmView() {
             <h1 style="font-size:2.4rem; font-weight:800; margin-bottom:8px;">Direktori UMKM Kelurahan Tambangan</h1>
             <p style="color:#CBD5E1; max-width:650px;">Mengenal dan mendukung produk olahan pangan, kerajinan tangan, dan potensi usaha mikro warga masyarakat Tambangan, Kecamatan Mijen.</p>
           </div>
-          <div>
-            <button class="btn btn-gold" onclick="showAddUmkmModal()" style="font-size:0.88rem; padding:10px 18px; box-shadow:0 4px 12px rgba(0,0,0,0.2);">
-              <i class="fas fa-plus-circle"></i> + Input Data UMKM Baru (Admin)
-            </button>
-          </div>
         </div>
       </div>
     </div>

@@ -339,9 +339,10 @@ function showAddUmkmModal() {
           <div class="form-group">
             <label class="form-label">Daftar Menu & Produk yang Dijual *</label>
             <div id="umkm-menu-rows" style="display:flex; flex-direction:column; gap:8px; margin-bottom:8px;">
-              <div class="umkm-menu-row" style="display:grid; grid-template-columns:1.6fr 1fr auto; gap:8px; align-items:center;">
-                <input type="text" class="form-control menu-name-input" required placeholder="Nama menu (contoh: Ayam Goreng)">
-                <input type="text" class="form-control menu-price-input" required placeholder="Harga (contoh: 15000)">
+              <div class="umkm-menu-row" style="display:grid; grid-template-columns:1.2fr 0.8fr 1.5fr auto; gap:8px; align-items:center;">
+                <input type="text" class="form-control menu-name-input" required placeholder="Nama menu (cth: Ayam Goreng)">
+                <input type="text" class="form-control menu-price-input" required placeholder="Harga (cth: 15000)">
+                <input type="text" class="form-control menu-desc-input" placeholder="Isi / deskripsi (cth: Nasi + Ayam + Sambal)">
                 <button type="button" onclick="this.parentElement.remove()" class="btn btn-secondary" style="padding:8px 10px; color:var(--color-danger);" title="Hapus baris">&times;</button>
               </div>
             </div>
@@ -367,10 +368,11 @@ function addUmkmMenuRow() {
   if (!container) return;
   const row = document.createElement('div');
   row.className = 'umkm-menu-row';
-  row.style.cssText = 'display:grid; grid-template-columns:1.6fr 1fr auto; gap:8px; align-items:center;';
+  row.style.cssText = 'display:grid; grid-template-columns:1.2fr 0.8fr 1.5fr auto; gap:8px; align-items:center;';
   row.innerHTML = `
     <input type="text" class="form-control menu-name-input" required placeholder="Nama menu">
-    <input type="text" class="form-control menu-price-input" required placeholder="Harga (contoh: 15000)">
+    <input type="text" class="form-control menu-price-input" required placeholder="Harga (cth: 15000)">
+    <input type="text" class="form-control menu-desc-input" placeholder="Isi / deskripsi menu">
     <button type="button" onclick="this.parentElement.remove()" class="btn btn-secondary" style="padding:8px 10px; color:var(--color-danger);" title="Hapus baris">&times;</button>
   `;
   container.appendChild(row);
@@ -411,11 +413,12 @@ function submitNewUmkm() {
   const productsList = Array.from(rows).map(row => {
     const pName = row.querySelector('.menu-name-input')?.value.trim();
     const pPrice = row.querySelector('.menu-price-input')?.value.trim();
+    const pDesc = row.querySelector('.menu-desc-input')?.value.trim();
     if (!pName) return null;
     return {
       name: pName,
       price: formatRupiahInput(pPrice),
-      desc: 'Produk olahan lokal Kelurahan Tambangan'
+      desc: pDesc || 'Produk olahan lokal Kelurahan Tambangan'
     };
   }).filter(Boolean);
 
