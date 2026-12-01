@@ -1,41 +1,111 @@
 // Admin Dashboard for Kelurahan Tambangan (13 Sub-fitur lengkap)
 // CRUD Fungsional dengan LocalStorage & Supabase Auth
 
+let currentLoginCaptcha = '';
+
+function generateLoginCaptcha() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let code = '';
+  for (let i = 0; i < 5; i++) {
+    code += chars.charAt(Math.floor(Math.random() * chars.length));
+  }
+  currentLoginCaptcha = code;
+  const el = document.getElementById('login-captcha-code');
+  if (el) el.textContent = code;
+  const inp = document.getElementById('login-captcha-input');
+  if (inp) inp.value = '';
+}
+
+function handleAdminLoginSubmit() {
+  const email = document.getElementById('login-email').value.trim();
+  const password = document.getElementById('login-password').value;
+  const captchaInput = (document.getElementById('login-captcha-input')?.value || '').trim().toUpperCase();
+
+  if (captchaInput !== currentLoginCaptcha) {
+    alert('Kode Captcha tidak sesuai! Silakan coba lagi.');
+    generateLoginCaptcha();
+    return;
+  }
+  generateLoginCaptcha();
+  loginWithSupabase(email, password);
+}
+
 function renderAdminLoginView() {
   const portalLabel = appData.selectedLoginPortal === 'super_admin'
     ? 'Portal Super Admin'
     : (appData.selectedLoginPortal === 'admin' ? 'Portal Admin / Operator' : (appData.selectedLoginPortal === 'kontributor' ? 'Portal Kontributor' : 'Portal Staf Kelurahan'));
 
+  setTimeout(() => { if (!currentLoginCaptcha) generateLoginCaptcha(); else { const el = document.getElementById('login-captcha-code'); if (el) el.textContent = currentLoginCaptcha; } }, 0);
+
   return `
-    <div style="min-height:100vh; background:linear-gradient(135deg, var(--color-navy), var(--color-blue-support)); display:flex; align-items:center; justify-content:center; padding:20px;">
-      <div class="admin-card" style="max-width:420px; width:100%; padding:32px; margin:0; box-shadow:var(--shadow-xl);">
-        <div style="text-align:center; margin-bottom:24px;">
-          <div style="width:52px; height:52px; border-radius:12px; background:linear-gradient(135deg, var(--color-gold), #D98C10); color:#fff; display:inline-flex; align-items:center; justify-content:center; font-size:1.4rem; margin-bottom:12px;">
-            <i class="fas fa-user-shield"></i>
+    <div style="min-height:100vh; background:linear-gradient(135deg, #060D20 0%, var(--color-navy) 50%, var(--color-blue-support) 100%); display:flex; align-items:center; justify-content:center; padding:24px;">
+      <div style="max-width:860px; width:100%; background:#fff; border-radius:20px; overflow:hidden; box-shadow:0 25px 60px rgba(0,0,0,0.35); display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));">
+        
+        <!-- Panel Kiri: Identitas Modern -->
+        <div style="background:linear-gradient(160deg, var(--color-navy), #163A5F); color:#fff; padding:42px 34px; display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div style="display:inline-flex; align-items:center; gap:10px; background:rgba(245,163,26,0.18); border:1px solid rgba(245,163,26,0.45); color:#FDE68A; padding:6px 14px; border-radius:9999px; font-size:0.75rem; font-weight:700; margin-bottom:22px;">
+              <i class="fas fa-landmark"></i> KELURAHAN TAMBANGAN
+            </div>
+            <h1 style="font-size:1.75rem; font-weight:800; line-height:1.25; margin-bottom:12px;">Sistem Informasi &amp; Portal Digital</h1>
+            <p style="color:#CBD5E1; font-size:0.88rem; line-height:1.65; margin:0;">
+              Kelurahan Tambangan, Kecamatan Mijen, Kota Semarang. Kelola data UMKM, agenda warga, layanan administrasi, dan aspirasi masyarakat secara terpadu.
+            </p>
           </div>
-          <h2 style="font-size:1.35rem; font-weight:800; color:var(--color-navy); margin-bottom:4px;">${portalLabel}</h2>
-          <p style="font-size:0.84rem; color:var(--color-neutral-gray); margin:0;">Masuk menggunakan akun resmi Kelurahan Tambangan</p>
+          <div style="margin-top:32px; padding-top:18px; border-top:1px solid rgba(255,255,255,0.12); font-size:0.78rem; color:#94A3B8;">
+            <i class="fas fa-shield-alt" style="color:var(--color-gold); margin-right:6px;"></i> Akses terbatas sesuai hak akses masing-masing role.
+          </div>
         </div>
 
-        <form onsubmit="event.preventDefault(); loginWithSupabase(document.getElementById('login-email').value, document.getElementById('login-password').value);">
-          <div class="form-group">
-            <label class="form-label">Email Staf *</label>
-            <input type="email" id="login-email" required placeholder="admin@tambangan.id" class="form-control">
+        <!-- Panel Kanan: Form Login -->
+        <div style="padding:40px 34px; background:#fff;">
+          <div style="margin-bottom:24px;">
+            <span class="badge badge-gold" style="margin-bottom:8px;">Autentikasi Staf</span>
+            <h2 style="font-size:1.45rem; font-weight:800; color:var(--color-navy); margin-bottom:4px;">${portalLabel}</h2>
+            <p style="font-size:0.84rem; color:var(--color-neutral-gray); margin:0;">Masukkan email, password, dan kode keamanan di bawah.</p>
           </div>
-          <div class="form-group">
-            <label class="form-label">Password *</label>
-            <input type="password" id="login-password" required placeholder="••••••••" class="form-control">
-          </div>
-          <button type="submit" class="btn btn-primary" style="width:100%; margin-top:8px;">
-            <i class="fas fa-sign-in-alt"></i> Masuk ke Dashboard
-          </button>
-        </form>
 
-        <div style="text-align:center; margin-top:18px; padding-top:14px; border-top:1px solid var(--color-border);">
-          <button onclick="navigateTo('home')" class="btn btn-secondary" style="width:100%; font-size:0.82rem;">
-            <i class="fas fa-arrow-left"></i> Kembali ke Website Publik
-          </button>
+          <form onsubmit="event.preventDefault(); handleAdminLoginSubmit();">
+            <div class="form-group">
+              <label class="form-label">Email Akun *</label>
+              <input type="email" id="login-email" required placeholder="nama@gmail.com" class="form-control" style="padding:11px 14px;">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Password *</label>
+              <div style="position:relative;">
+                <input type="password" id="login-password" required placeholder="Masukkan password..." class="form-control" style="padding:11px 42px 11px 14px;">
+                <button type="button" onclick="const p=document.getElementById('login-password'); const ic=this.querySelector('i'); if(p.type==='password'){p.type='text'; ic.className='fas fa-eye-slash';}else{p.type='password'; ic.className='fas fa-eye';}" style="position:absolute; right:12px; top:50%; transform:translateY(-50%); background:none; border:none; color:#64748B; cursor:pointer; font-size:1rem;" title="Lihat / Sembunyikan Password">
+                  <i class="fas fa-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Kode Keamanan (Captcha) *</label>
+              <div style="display:flex; gap:10px; align-items:center; margin-bottom:8px;">
+                <div id="login-captcha-code" style="flex:1; background:linear-gradient(135deg, #F1F5F9, #E2E8F0); border:1px dashed #94A3B8; border-radius:8px; padding:10px; text-align:center; font-family:monospace; font-size:1.35rem; font-weight:800; letter-spacing:0.3em; color:var(--color-navy); user-select:none;">
+                  ${currentLoginCaptcha || 'A7K9P'}
+                </div>
+                <button type="button" onclick="generateLoginCaptcha()" class="btn btn-secondary" style="padding:10px 14px;" title="Ganti Captcha">
+                  <i class="fas fa-sync-alt"></i>
+                </button>
+              </div>
+              <input type="text" id="login-captcha-input" required placeholder="Ketik 5 karakter di atas..." class="form-control" style="padding:10px 14px; text-transform:uppercase;">
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%; padding:12px; font-size:0.95rem; margin-top:6px;">
+              <i class="fas fa-sign-in-alt"></i> Masuk ke Dashboard
+            </button>
+          </form>
+
+          <div style="text-align:center; margin-top:16px;">
+            <button onclick="navigateTo('home')" class="btn btn-secondary" style="width:100%; font-size:0.82rem;">
+              <i class="fas fa-arrow-left"></i> Kembali ke Website Publik
+            </button>
+          </div>
         </div>
+
       </div>
     </div>
   `;
