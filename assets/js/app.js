@@ -82,6 +82,12 @@ const appData = {
   activeRole: 'super_admin',
   activeViewport: 'desktop',
   selectedUmkmId: null,
+  stats: JSON.parse(localStorage.getItem('tambangan_stats') || 'null') || {
+    penduduk: '4.850+',
+    kk: '1.320',
+    rtrw: '6 RW / 28 RT',
+    umkmCount: '35+'
+  },
   
   // Identitas Resmi Wilayah
   identity: {

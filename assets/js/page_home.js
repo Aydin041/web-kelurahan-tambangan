@@ -61,8 +61,8 @@ function renderHomeView() {
               Melalui program digitalisasi hasil kolaborasi dengan KKN Tematik Periode 38 Universitas Wahid Hasyim Semarang, website ini dihadirkan sebagai infrastruktur informasi berkelanjutan yang dapat dimanfaatkan secara mandiri oleh perangkat kelurahan dan warga Tambangan.
             </p>
             <div style="display:flex; gap:14px; flex-wrap:wrap;">
-              <button class="btn btn-secondary" onclick="navigateTo('profil')">Profil & Wilayah Tambangan <i class="fas fa-arrow-right"></i></button>
-              <button class="btn btn-secondary" onclick="navigateTo('pemerintahan')">Struktur Organisasi <i class="fas fa-users"></i></button>
+              <a href="https://keltambangan.semarangkota.go.id/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Profil &amp; Struktur di Web Pemkot <i class="fas fa-external-link-alt"></i></a>
+              <button class="btn btn-primary" onclick="navigateTo('umkm')">Jelajahi Direktori UMKM <i class="fas fa-store"></i></button>
             </div>
           </div>
           <div>
@@ -88,19 +88,19 @@ function renderHomeView() {
         </div>
         <div class="stats-grid">
           <div class="stat-item">
-            <h3>4.850+</h3>
+            <h3>${appData.stats.penduduk}</h3>
             <p>Estimasi Jiwa Penduduk</p>
           </div>
           <div class="stat-item">
-            <h3>1.320</h3>
+            <h3>${appData.stats.kk}</h3>
             <p>Estimasi Kepala Keluarga</p>
           </div>
           <div class="stat-item">
-            <h3>6 RW / 28 RT</h3>
+            <h3>${appData.stats.rtrw}</h3>
             <p>Struktur Kelembagaan Warga</p>
           </div>
           <div class="stat-item">
-            <h3>35+</h3>
+            <h3>${appData.stats.umkmCount}</h3>
             <p>Pelaku Usaha Mikro Binaan</p>
           </div>
         </div>
