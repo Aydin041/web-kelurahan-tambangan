@@ -132,6 +132,35 @@ async function deleteUmkmFromSupabase(id) {
   await supabaseClient.from('umkm').delete().eq('id', id);
 }
 
+async function updateUmkmInSupabase(umkmObj) {
+  if (!isSupabaseReady()) return;
+  await supabaseClient
+    .from('umkm')
+    .update({
+      name: umkmObj.name,
+      category: umkmObj.category,
+      owner: umkmObj.owner,
+      phone: umkmObj.phone,
+      address: umkmObj.address,
+      maps_url: umkmObj.mapsUrl,
+      operational_hours: umkmObj.operationalHours,
+      image_url: umkmObj.image,
+      description: umkmObj.desc
+    })
+    .eq('id', umkmObj.id);
+
+  await supabaseClient.from('umkm_products').delete().eq('umkm_id', umkmObj.id);
+  if (umkmObj.products && umkmObj.products.length > 0) {
+    const productRows = umkmObj.products.map(p => ({
+      umkm_id: umkmObj.id,
+      product_name: p.name,
+      price: p.price,
+      description: p.desc || 'Produk olahan lokal Kelurahan Tambangan'
+    }));
+    await supabaseClient.from('umkm_products').insert(productRows);
+  }
+}
+
 async function saveAspirationToSupabase(senderName, rwArea, category, message) {
   if (!isSupabaseReady()) return false;
   const { error } = await supabaseClient

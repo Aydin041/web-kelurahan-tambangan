@@ -902,9 +902,20 @@ function renderAdminUmkmManagementView() {
 function showEditUmkmModal(id) {
   const p = appData.umkm.find(u => u.id === id);
   if (!p) return;
-  
-  const productsText = (p.products || []).map(pr => `${pr.name} - ${pr.price}`).join('\n');
-  
+
+  const existingProducts = (p.products && p.products.length > 0)
+    ? p.products
+    : [{ name: '', price: '', desc: '' }];
+
+  const menuRowsHtml = existingProducts.map(pr => `
+    <div class="umkm-menu-row" style="display:grid; grid-template-columns:1.2fr 0.8fr 1.5fr auto; gap:8px; align-items:center;">
+      <input type="text" class="form-control menu-name-input" required value="${(pr.name || '').replace(/"/g, '&quot;')}" placeholder="Nama menu">
+      <input type="text" class="form-control menu-price-input" required value="${(pr.price || '').replace(/"/g, '&quot;')}" placeholder="Harga (cth: 15000)">
+      <input type="text" class="form-control menu-desc-input" value="${(pr.desc || '').replace(/"/g, '&quot;')}" placeholder="Isi / deskripsi menu">
+      <button type="button" onclick="this.parentElement.remove()" class="btn btn-secondary" style="padding:8px 10px; color:var(--color-danger);" title="Hapus baris">&times;</button>
+    </div>
+  `).join('');
+
   const html = `
     <div class="modal-backdrop show" onclick="if(event.target===this) closeModal()">
       <div class="modal-box" style="max-width:680px;">
@@ -954,8 +965,18 @@ function showEditUmkmModal(id) {
             <textarea id="edit-umkm-desc" rows="2" required class="form-control">${p.desc}</textarea>
           </div>
           <div class="form-group">
-            <label class="form-label">Daftar Menu & Produk (Satu per baris: Nama - Harga)</label>
-            <textarea id="edit-umkm-products" rows="4" class="form-control">${productsText}</textarea>
+            <label class="form-label">Ganti Foto Usaha (Opsional)</label>
+            <input type="file" accept="image/*" onchange="const f=this.files&&this.files[0]; if(f){const r=new FileReader(); r.onload=e=>{document.getElementById('edit-umkm-photo-data').value=e.target.result;}; r.readAsDataURL(f);}" class="form-control" style="padding:6px;">
+            <input type="hidden" id="edit-umkm-photo-data" value="${p.image}">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Daftar Menu & Produk yang Dijual *</label>
+            <div id="edit-umkm-menu-rows" style="display:flex; flex-direction:column; gap:8px; margin-bottom:8px;">
+              ${menuRowsHtml}
+            </div>
+            <button type="button" onclick="addEditUmkmMenuRow()" class="btn btn-secondary" style="font-size:0.8rem; padding:6px 12px;">
+              <i class="fas fa-plus"></i> Tambah Baris Menu
+            </button>
           </div>
           <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px;">
             <button type="button" onclick="closeModal()" class="btn btn-secondary">Batal</button>
@@ -968,10 +989,43 @@ function showEditUmkmModal(id) {
   document.getElementById('modal-container').innerHTML = html;
 }
 
+function addEditUmkmMenuRow() {
+  const container = document.getElementById('edit-umkm-menu-rows');
+  if (!container) return;
+  const row = document.createElement('div');
+  row.className = 'umkm-menu-row';
+  row.style.cssText = 'display:grid; grid-template-columns:1.2fr 0.8fr 1.5fr auto; gap:8px; align-items:center;';
+  row.innerHTML = `
+    <input type="text" class="form-control menu-name-input" required placeholder="Nama menu">
+    <input type="text" class="form-control menu-price-input" required placeholder="Harga (cth: 15000)">
+    <input type="text" class="form-control menu-desc-input" placeholder="Isi / deskripsi menu">
+    <button type="button" onclick="this.parentElement.remove()" class="btn btn-secondary" style="padding:8px 10px; color:var(--color-danger);" title="Hapus baris">&times;</button>
+  `;
+  container.appendChild(row);
+}
+
 function submitEditUmkm(id) {
   const p = appData.umkm.find(u => u.id === id);
   if (!p) return;
-  
+
+  const rows = document.querySelectorAll('#edit-umkm-menu-rows .umkm-menu-row');
+  const updatedProducts = Array.from(rows).map(row => {
+    const pName = row.querySelector('.menu-name-input')?.value.trim();
+    const pPrice = row.querySelector('.menu-price-input')?.value.trim();
+    const pDesc = row.querySelector('.menu-desc-input')?.value.trim();
+    if (!pName) return null;
+    return {
+      name: pName,
+      price: typeof formatRupiahInput === 'function' ? formatRupiahInput(pPrice) : pPrice,
+      desc: pDesc || 'Produk olahan lokal Kelurahan Tambangan'
+    };
+  }).filter(Boolean);
+
+  if (updatedProducts.length === 0) {
+    alert('Minimal harus ada 1 menu/produk yang diisi! Tidak boleh kosong semua.');
+    return;
+  }
+
   p.name = document.getElementById('edit-umkm-name').value;
   p.category = document.getElementById('edit-umkm-category').value;
   p.owner = document.getElementById('edit-umkm-owner').value;
@@ -981,18 +1035,13 @@ function submitEditUmkm(id) {
   p.address = document.getElementById('edit-umkm-address').value;
   p.mapsUrl = document.getElementById('edit-umkm-maps').value;
   p.desc = document.getElementById('edit-umkm-desc').value;
-  
-  const rawProducts = document.getElementById('edit-umkm-products').value;
-  p.products = rawProducts.split('\n').filter(line => line.trim()).map(line => {
-    const parts = line.split('-');
-    return {
-      name: parts[0]?.trim() || line.trim(),
-      price: parts[1]?.trim() || 'Hubungi Penjual',
-      desc: 'Produk olahan lokal Kelurahan Tambangan'
-    };
-  });
-  
+  p.image = document.getElementById('edit-umkm-photo-data')?.value || p.image;
+  p.products = updatedProducts;
+
   saveUmkmToStorage(appData.umkm);
+  if (typeof updateUmkmInSupabase === 'function') {
+    updateUmkmInSupabase(p);
+  }
   closeModal();
   alert(`Data UMKM "${p.name}" berhasil diperbarui!`);
   renderCurrentView();

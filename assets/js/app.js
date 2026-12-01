@@ -422,6 +422,11 @@ function submitNewUmkm() {
     };
   }).filter(Boolean);
 
+  if (productsList.length === 0) {
+    alert('Minimal harus ada 1 menu/produk yang diisi!');
+    return;
+  }
+
   const newId = appData.umkm.length > 0 ? Math.max(...appData.umkm.map(u => u.id)) + 1 : 1;
 
   const newUmkmObj = {
