@@ -31,17 +31,14 @@ function renderPublicLayout(subView) {
 
         <ul class="nav-menu">
           <li class="nav-item"><a href="javascript:void(0)" onclick="navigateTo('home')" class="${subView === 'home' ? 'active' : ''}">Beranda</a></li>
-          <li class="nav-item"><a href="javascript:void(0)" onclick="navigateTo('profil')" class="${subView === 'profil' ? 'active' : ''}">Profil</a></li>
-          <li class="nav-item"><a href="javascript:void(0)" onclick="navigateTo('pemerintahan')" class="${subView === 'pemerintahan' ? 'active' : ''}">Pemerintahan</a></li>
           <li class="nav-item"><a href="javascript:void(0)" onclick="navigateTo('layanan')" class="${subView === 'layanan' ? 'active' : ''}">Layanan</a></li>
-          <li class="nav-item"><a href="javascript:void(0)" onclick="navigateTo('berita')" class="${subView === 'berita' || subView === 'detail_berita' ? 'active' : ''}">Berita</a></li>
-          <li class="nav-item"><a href="javascript:void(0)" onclick="navigateTo('pengumuman')" class="${subView === 'pengumuman' ? 'active' : ''}">Pengumuman</a></li>
           <li class="nav-item"><a href="javascript:void(0)" onclick="navigateTo('agenda')" class="${subView === 'agenda' ? 'active' : ''}">Agenda</a></li>
           <li class="nav-item"><a href="javascript:void(0)" onclick="navigateTo('umkm')" class="${subView === 'umkm' || subView === 'detail_umkm' ? 'active' : ''}">UMKM</a></li>
+          <li class="nav-item"><a href="javascript:void(0)" onclick="navigateTo('galeri')" class="${subView === 'galeri' ? 'active' : ''}">Galeri</a></li>
           
           <!-- Dropdown Info Tematik Masyarakat -->
           <li class="nav-item nav-dropdown">
-            <a href="javascript:void(0)" class="${['lingkungan', 'kesehatan', 'pendidikan', 'olahraga', 'galeri'].includes(subView) ? 'active' : ''}">
+            <a href="javascript:void(0)" class="${['lingkungan', 'kesehatan', 'pendidikan', 'olahraga'].includes(subView) ? 'active' : ''}">
               Masyarakat <i class="fas fa-chevron-down" style="font-size:0.7rem; margin-left:4px;"></i>
             </a>
             <div class="nav-dropdown-menu">
@@ -49,11 +46,11 @@ function renderPublicLayout(subView) {
               <a href="javascript:void(0)" onclick="navigateTo('kesehatan')"><i class="fas fa-heartbeat" style="color:var(--color-danger); width:18px;"></i> Kesehatan & Posyandu</a>
               <a href="javascript:void(0)" onclick="navigateTo('pendidikan')"><i class="fas fa-book-reader" style="color:var(--color-blue-support); width:18px;"></i> Pendidikan & Keagamaan</a>
               <a href="javascript:void(0)" onclick="navigateTo('olahraga')"><i class="fas fa-running" style="color:var(--color-gold); width:18px;"></i> Olahraga & Komunitas</a>
-              <a href="javascript:void(0)" onclick="navigateTo('galeri')"><i class="fas fa-images" style="color:var(--color-purple-accent); width:18px;"></i> Galeri Kegiatan</a>
             </div>
           </li>
 
           <li class="nav-item"><a href="javascript:void(0)" onclick="navigateTo('kontak')" class="${subView === 'kontak' ? 'active' : ''}">Kontak</a></li>
+          <li class="nav-item"><a href="https://keltambangan.semarangkota.go.id/" target="_blank" rel="noopener noreferrer" style="color:var(--color-blue-support);"><i class="fas fa-external-link-alt" style="font-size:0.75rem; margin-right:4px;"></i> Web Pemkot</a></li>
         </ul>
 
         <div style="display:flex; align-items:center; gap:10px;">

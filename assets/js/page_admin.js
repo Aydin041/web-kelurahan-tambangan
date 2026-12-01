@@ -955,6 +955,9 @@ function deleteUmkm(id) {
   if (confirm('Apakah Anda yakin ingin menghapus data UMKM ini?')) {
     appData.umkm = appData.umkm.filter(u => u.id !== id);
     saveUmkmToStorage(appData.umkm);
+    if (typeof deleteUmkmFromSupabase === 'function') {
+      deleteUmkmFromSupabase(id);
+    }
     renderCurrentView();
     alert('Data UMKM berhasil dihapus.');
   }

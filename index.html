@@ -103,8 +103,12 @@
   <!-- Global Modal Container -->
   <div id="modal-container"></div>
 
-  <!-- JavaScript Modules (cache-bust v3) -->
-  <script src="assets/js/app.js?v=3"></script>
+  <!-- Supabase JS SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- JavaScript Modules (cache-bust v4) -->
+  <script src="assets/js/supabase.js?v=4"></script>
+  <script src="assets/js/app.js?v=4"></script>
   <script src="assets/js/views.js?v=3"></script>
   <script src="assets/js/page_home.js?v=3"></script>
   <script src="assets/js/page_articles.js?v=3"></script>
@@ -116,6 +120,9 @@
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       renderCurrentView();
+      if (typeof syncDataFromSupabase === 'function') {
+        syncDataFromSupabase();
+      }
     });
   </script>
 </body>

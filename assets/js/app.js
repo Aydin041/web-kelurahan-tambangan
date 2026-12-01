@@ -383,6 +383,11 @@ function submitNewUmkm() {
 
   appData.umkm.unshift(newUmkmObj);
   saveUmkmToStorage(appData.umkm);
+  if (typeof saveUmkmToSupabase === 'function') {
+    saveUmkmToSupabase(newUmkmObj).then(supaId => {
+      if (supaId) newUmkmObj.id = supaId;
+    });
+  }
 
   closeModal();
   alert(`Sukses! Data UMKM "${name}" berhasil ditambahkan dan barcode menu langsung aktif.`);
