@@ -82,6 +82,7 @@ const appData = {
   activeRole: 'super_admin',
   activeViewport: 'desktop',
   selectedUmkmId: null,
+  homeImage: localStorage.getItem('tambangan_home_image') || 'assets/img/office.jpg',
   stats: JSON.parse(localStorage.getItem('tambangan_stats') || 'null') || {
     penduduk: '4.850+',
     kk: '1.320',

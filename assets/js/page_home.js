@@ -67,7 +67,7 @@ function renderHomeView() {
           </div>
           <div>
             <div style="position:relative; border-radius:var(--radius-xl); overflow:hidden; box-shadow:var(--shadow-xl); border:4px solid #fff;">
-              <img src="assets/img/office.jpg" alt="Suasana Wilayah Kelurahan Tambangan" style="width:100%; height:370px; object-fit:cover; display:block;">
+              <img src="${appData.homeImage}" alt="Suasana Wilayah Kelurahan Tambangan" style="width:100%; height:370px; object-fit:cover; display:block;">
               <div style="position:absolute; bottom:16px; left:16px; right:16px; background:rgba(10,20,49,0.88); backdrop-filter:blur(6px); color:#fff; padding:14px 18px; border-radius:var(--radius-md);">
                 <div style="font-weight:700; font-size:0.95rem;">Kelurahan Tambangan, Kec. Mijen</div>
                 <div style="font-size:0.8rem; color:#CBD5E1;">Melayani kebutuhan masyarakat dengan ramah dan transparan</div>
@@ -214,11 +214,16 @@ function renderHomeView() {
             </div>
 
             <div class="admin-card" style="padding:18px; margin-bottom:0;">
-              <img src="assets/img/umkm_kopi.jpg" alt="Kopi Tambangan" style="width:100%; height:160px; object-fit:cover; border-radius:8px; margin-bottom:12px;">
-              <span class="badge badge-gold" style="margin-bottom:6px;">Kuliner & Minuman</span>
-              <h4 style="font-size:1.05rem; font-weight:700; color:var(--color-navy); margin-bottom:4px;">Kopi Robusta Lereng Tambangan</h4>
-              <p style="font-size:0.82rem; color:#64748B; margin-bottom:14px; line-height:1.5;">Biji kopi robusta pilihan dari perkebunan rakyat Tambangan Mijen, diolah dengan sangrai tradisional bercita rasa harum khas Semarang.</p>
-              <button class="btn btn-primary" onclick="navigateTo('umkm')" style="width:100%; font-size:0.82rem;">Lihat Direktori UMKM Tambangan</button>
+              ${(() => {
+                const featured = appData.umkm[0] || { name: 'Belum ada UMKM', category: 'UMKM', desc: 'Tambahkan data UMKM melalui Dashboard Admin.', image: 'assets/img/umkm_kopi.jpg', id: 1 };
+                return `
+                  <img src="${featured.image}" alt="${featured.name}" style="width:100%; height:160px; object-fit:cover; border-radius:8px; margin-bottom:12px;">
+                  <span class="badge badge-gold" style="margin-bottom:6px;">${featured.category}</span>
+                  <h4 style="font-size:1.05rem; font-weight:700; color:var(--color-navy); margin-bottom:4px;">${featured.name}</h4>
+                  <p style="font-size:0.82rem; color:#64748B; margin-bottom:14px; line-height:1.5;">${featured.desc}</p>
+                  <button class="btn btn-primary" onclick="navigateTo('detail_umkm', ${featured.id})" style="width:100%; font-size:0.82rem;">Lihat Detail &amp; Menu UMKM</button>
+                `;
+              })()}
             </div>
           </div>
         </div>

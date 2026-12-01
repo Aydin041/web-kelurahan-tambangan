@@ -1594,6 +1594,11 @@ function renderAdminSettingsView() {
             <input type="text" id="stat-umkm" value="${appData.stats.umkmCount}" class="form-control">
           </div>
         </div>
+        <div class="form-group">
+          <label class="form-label">Ganti Foto Selayang Pandang Beranda (Opsional)</label>
+          <input type="file" accept="image/*" onchange="const f=this.files&&this.files[0]; if(f){const r=new FileReader(); r.onload=e=>{appData.homeImage=e.target.result; localStorage.setItem('tambangan_home_image', e.target.result);}; r.readAsDataURL(f);}" class="form-control" style="padding:6px;">
+          <small style="color:#64748B;">Foto yang dipilih langsung menggantikan gambar di bagian Selayang Pandang Beranda.</small>
+        </div>
         <button type="submit" onclick="appData.stats={penduduk:document.getElementById('stat-penduduk').value, kk:document.getElementById('stat-kk').value, rtrw:document.getElementById('stat-rtrw').value, umkmCount:document.getElementById('stat-umkm').value}; localStorage.setItem('tambangan_stats', JSON.stringify(appData.stats));" class="btn btn-primary"><i class="fas fa-save"></i> Simpan Pengaturan</button>
       </form>
     </div>
