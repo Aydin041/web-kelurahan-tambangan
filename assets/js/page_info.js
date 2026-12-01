@@ -151,9 +151,9 @@ function renderDetailUmkmView() {
   const umkmId = appData.selectedUmkmId || 1;
   const p = appData.umkm.find(item => item.id === umkmId) || appData.umkm[0];
   
-  // URL untuk QR Code / Barcode (mengarahkan langsung ke halaman profil & menu ini)
+  // URL untuk QR Code / Barcode (jika ada Menu PDF, langsung arahkan ke PDF; jika belum, ke halaman detail UMKM)
   const currentHost = window.location.origin + window.location.pathname;
-  const qrTargetUrl = `${currentHost}#umkm-${p.id}`;
+  const qrTargetUrl = (p.menuPdfUrl && p.menuPdfUrl.trim()) ? p.menuPdfUrl.trim() : `${currentHost}#umkm-${p.id}`;
   const qrCodeApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(qrTargetUrl)}`;
 
   return `
@@ -247,13 +247,14 @@ function renderDetailUmkmView() {
               <img src="${qrCodeApiUrl}" alt="QR Code Menu ${p.name}" style="width:160px; height:160px; display:block; margin:0 auto; border-radius:6px;">
             </div>
 
-            <div style="display:flex; justify-content:center; gap:8px;">
+            <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
               <button class="btn btn-secondary" onclick="printUmkmQrCard('${p.id}')" style="padding:6px 12px; font-size:0.78rem;">
                 <i class="fas fa-print"></i> Cetak QR Menu
               </button>
-              <button class="btn btn-secondary" onclick="navigator.clipboard.writeText(window.location.href); alert('Tautan menu UMKM berhasil disalin!');" style="padding:6px 12px; font-size:0.78rem;">
+              <button class="btn btn-secondary" onclick="navigator.clipboard.writeText('${qrTargetUrl}'); alert('Tautan menu UMKM berhasil disalin!');" style="padding:6px 12px; font-size:0.78rem;">
                 <i class="fas fa-share-alt"></i> Salin Link
               </button>
+              ${p.menuPdfUrl ? `<a href="${p.menuPdfUrl}" target="_blank" class="btn btn-primary" style="padding:6px 12px; font-size:0.78rem;"><i class="fas fa-file-pdf"></i> Buka Menu PDF</a>` : ''}
             </div>
           </div>
 
@@ -592,7 +593,7 @@ function renderKontakView() {
 window.printUmkmQrCard = function(umkmId) {
   const p = (appData.umkm || []).find(item => String(item.id) === String(umkmId));
   if (!p) return;
-  const targetUrl = window.location.origin + window.location.pathname + '#umkm-detail-' + p.id;
+  const targetUrl = (p.menuPdfUrl && p.menuPdfUrl.trim()) ? p.menuPdfUrl.trim() : (window.location.origin + window.location.pathname + '#umkm-detail-' + p.id);
   const qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=320x320&data=' + encodeURIComponent(targetUrl);
   const w = window.open('', '_blank', 'width=520,height=720');
   if (!w) {

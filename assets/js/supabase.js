@@ -37,6 +37,7 @@ async function syncDataFromSupabase() {
         desc: u.description || '',
         address: u.address,
         mapsUrl: u.maps_url || 'https://maps.google.com/?q=Tambangan+Mijen+Semarang',
+        menuPdfUrl: u.menu_pdf_url || '',
         operationalHours: u.operational_hours || 'Setiap Hari 08.00 - 17.00 WIB',
         products: (u.umkm_products || []).map(pr => ({
           id: pr.id,
@@ -130,6 +131,7 @@ async function saveUmkmToSupabase(umkmObj) {
       phone: umkmObj.phone,
       address: umkmObj.address,
       maps_url: umkmObj.mapsUrl,
+      menu_pdf_url: umkmObj.menuPdfUrl || null,
       operational_hours: umkmObj.operationalHours,
       image_url: umkmObj.image,
       description: umkmObj.desc
@@ -171,6 +173,7 @@ async function updateUmkmInSupabase(umkmObj) {
       phone: umkmObj.phone,
       address: umkmObj.address,
       maps_url: umkmObj.mapsUrl,
+      menu_pdf_url: umkmObj.menuPdfUrl || null,
       operational_hours: umkmObj.operationalHours,
       image_url: umkmObj.image,
       description: umkmObj.desc

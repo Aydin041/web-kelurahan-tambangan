@@ -1057,6 +1057,11 @@ function showEditUmkmModal(id) {
             <input type="url" id="edit-umkm-maps" required value="${p.mapsUrl}" class="form-control">
           </div>
           <div class="form-group">
+            <label class="form-label">Link File Menu PDF (Opsional — untuk QR Code)</label>
+            <input type="url" id="edit-umkm-menu-pdf" value="${p.menuPdfUrl || ''}" placeholder="https://drive.google.com/file/d/.../view" class="form-control">
+            <small style="color:#64748B; font-size:0.74rem;">Jika diisi, QR Code UMKM akan langsung membuka file PDF ini saat di-scan.</small>
+          </div>
+          <div class="form-group">
             <label class="form-label">Deskripsi Usaha *</label>
             <textarea id="edit-umkm-desc" rows="2" required class="form-control">${p.desc}</textarea>
           </div>
@@ -1130,6 +1135,7 @@ function submitEditUmkm(id) {
   p.operationalHours = document.getElementById('edit-umkm-hours').value || 'Setiap Hari 08.00 - 17.00 WIB';
   p.address = document.getElementById('edit-umkm-address').value;
   p.mapsUrl = document.getElementById('edit-umkm-maps').value;
+  p.menuPdfUrl = (document.getElementById('edit-umkm-menu-pdf')?.value || '').trim();
   p.desc = document.getElementById('edit-umkm-desc').value;
   p.image = document.getElementById('edit-umkm-photo-data')?.value || p.image;
   p.products = updatedProducts;
