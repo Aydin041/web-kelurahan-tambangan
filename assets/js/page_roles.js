@@ -80,9 +80,14 @@ function renderAdminUsersView() {
 
 async function changeUserRole(userId, newRole) {
   const user = appData.users.find(u => String(u.id) === String(userId));
+  const roleLabel = newRole === 'super_admin' ? 'Super Admin' : (newRole === 'admin' ? 'Admin / Operator' : 'Kontributor');
+  if (!confirm(`Yakin ingin mengubah role akun "${user ? user.username : userId}" menjadi ${roleLabel}?`)) {
+    renderCurrentView();
+    return;
+  }
   if (user) {
     user.rawRole = newRole;
-    user.role = newRole === 'super_admin' ? 'Super Admin' : (newRole === 'admin' ? 'Admin / Operator' : 'Kontributor');
+    user.role = roleLabel;
   }
   if (typeof updateUserRoleInSupabase === 'function') {
     await updateUserRoleInSupabase(userId, newRole);
