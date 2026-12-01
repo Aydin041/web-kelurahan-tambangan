@@ -168,7 +168,7 @@ function renderAdminContent(subView) {
     case 'admin_berita': return renderAdminBeritaView();
     case 'admin_pengumuman': return renderAdminPengumumanView();
     case 'admin_agenda': return renderAdminAgendaView();
-    case 'admin_layanan': return renderAdminCrudView('Layanan Administrasi', appData.services);
+    case 'admin_layanan': return renderAdminLayananView();
     case 'admin_galeri': return renderAdminGaleriView();
     case 'admin_umkm': return renderAdminUmkmManagementView();
     case 'admin_profil': return renderAdminCrudView('Profil Kelurahan', [{ id: 1, title: 'Visi & Misi Tambangan', category: 'Profil' }]);
@@ -1088,6 +1088,197 @@ function deleteUmkm(id) {
 // =====================================================
 // Generic CRUD View (for Layanan & Profil)
 // =====================================================
+function renderAdminLayananView() {
+  return `
+    <div style="margin-bottom:24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+      <div>
+        <h1 style="font-size:1.55rem; font-weight:800; color:var(--color-navy); margin-bottom:4px;">Kelola Data: Layanan Administrasi</h1>
+        <p style="color:var(--color-neutral-gray); font-size:0.88rem;">Tambah, edit, atau hapus katalog layanan surat dan persyaratannya.</p>
+      </div>
+      <div>
+        <button class="btn btn-primary" onclick="showAddLayananModal()"><i class="fas fa-plus"></i> Tambah Layanan Baru</button>
+      </div>
+    </div>
+
+    <div class="admin-card">
+      <div class="admin-card-header" style="background:#F8FAFC;">
+        <span style="font-weight:700; color:var(--color-navy);"><i class="fas fa-concierge-bell"></i> Total ${appData.services.length} Layanan Terdaftar</span>
+        <button class="btn btn-secondary" onclick="navigateTo('layanan')" style="font-size:0.8rem; padding:6px 12px;"><i class="fas fa-eye"></i> Lihat di Website</button>
+      </div>
+      <div class="admin-card-body" style="padding:0;">
+        <div class="data-table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Kode</th>
+                <th>Nama Layanan</th>
+                <th>Kategori</th>
+                <th>Estimasi & Biaya</th>
+                <th style="text-align:right;">Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${appData.services.map((s, idx) => `
+                <tr>
+                  <td>${idx + 1}</td>
+                  <td><code>${s.code}</code></td>
+                  <td><strong>${s.title}</strong></td>
+                  <td><span class="badge badge-info">${s.category}</span></td>
+                  <td><small>${s.est} • ${s.cost}</small></td>
+                  <td style="text-align:right;">
+                    <button class="btn btn-secondary" onclick="showEditLayananModal(${s.id})" style="padding:4px 8px; font-size:0.75rem;"><i class="fas fa-edit"></i> Edit</button>
+                    <button class="btn btn-secondary" onclick="deleteLayanan(${s.id})" style="padding:4px 8px; font-size:0.75rem; color:var(--color-danger);"><i class="fas fa-trash-alt"></i></button>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function showAddLayananModal() {
+  const html = `
+    <div class="modal-backdrop show" onclick="if(event.target===this) closeModal()">
+      <div class="modal-box" style="max-width:620px;">
+        <div style="background:var(--color-navy); color:#fff; padding:18px 24px; display:flex; justify-content:space-between; align-items:center;">
+          <h3 style="font-size:1.15rem; margin:0; font-weight:700;"><i class="fas fa-plus-circle" style="color:var(--color-gold);"></i> Tambah Layanan Administrasi</h3>
+          <button onclick="closeModal()" style="background:none; border:none; color:#fff; font-size:1.5rem; cursor:pointer;">&times;</button>
+        </div>
+        <form onsubmit="event.preventDefault(); submitNewLayanan();" style="padding:24px; max-height:80vh; overflow-y:auto;">
+          <div class="form-group">
+            <label class="form-label">Nama Layanan *</label>
+            <input type="text" id="lay-title" required placeholder="Contoh: Surat Keterangan Belum Menikah" class="form-control">
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+            <div class="form-group">
+              <label class="form-label">Kode Layanan *</label>
+              <input type="text" id="lay-code" required placeholder="Contoh: SKBM-07" class="form-control">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Kategori *</label>
+              <select id="lay-cat" class="form-control">
+                <option value="Kependudukan">Kependudukan</option>
+                <option value="Perekonomian & UMKM">Perekonomian & UMKM</option>
+                <option value="Sosial & Bantuan">Sosial & Bantuan</option>
+              </select>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+            <div class="form-group">
+              <label class="form-label">Estimasi Waktu *</label>
+              <input type="text" id="lay-est" required value="15 Menit" class="form-control">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Biaya *</label>
+              <input type="text" id="lay-cost" required value="Gratis (Rp0)" class="form-control">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Deskripsi Singkat *</label>
+            <textarea id="lay-desc" rows="2" required class="form-control"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Persyaratan (Satu per baris) *</label>
+            <textarea id="lay-req" rows="4" required placeholder="KTP asli & fotokopi&#10;Kartu Keluarga (KK)&#10;Surat Pengantar RT/RW" class="form-control"></textarea>
+          </div>
+          <div style="display:flex; justify-content:flex-end; gap:10px;">
+            <button type="button" onclick="closeModal()" class="btn btn-secondary">Batal</button>
+            <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Simpan Layanan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  `;
+  document.getElementById('modal-container').innerHTML = html;
+}
+
+function submitNewLayanan() {
+  const newId = appData.services.length > 0 ? Math.max(...appData.services.map(s => s.id)) + 1 : 1;
+  const reqs = document.getElementById('lay-req').value.split('\n').map(r => r.trim()).filter(Boolean);
+  appData.services.push({
+    id: newId,
+    title: document.getElementById('lay-title').value,
+    code: document.getElementById('lay-code').value,
+    category: document.getElementById('lay-cat').value,
+    est: document.getElementById('lay-est').value,
+    cost: document.getElementById('lay-cost').value,
+    desc: document.getElementById('lay-desc').value,
+    requirements: reqs
+  });
+  closeModal();
+  renderCurrentView();
+  alert('Layanan baru berhasil ditambahkan!');
+}
+
+function showEditLayananModal(id) {
+  const s = appData.services.find(item => item.id === id);
+  if (!s) return;
+  const html = `
+    <div class="modal-backdrop show" onclick="if(event.target===this) closeModal()">
+      <div class="modal-box" style="max-width:620px;">
+        <div style="background:var(--color-navy); color:#fff; padding:18px 24px; display:flex; justify-content:space-between; align-items:center;">
+          <h3 style="font-size:1.15rem; margin:0; font-weight:700;"><i class="fas fa-edit" style="color:var(--color-gold);"></i> Edit Layanan: ${s.title}</h3>
+          <button onclick="closeModal()" style="background:none; border:none; color:#fff; font-size:1.5rem; cursor:pointer;">&times;</button>
+        </div>
+        <form onsubmit="event.preventDefault(); submitEditLayanan(${s.id});" style="padding:24px; max-height:80vh; overflow-y:auto;">
+          <div class="form-group">
+            <label class="form-label">Nama Layanan *</label>
+            <input type="text" id="edit-lay-title" required value="${s.title}" class="form-control">
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+            <div class="form-group">
+              <label class="form-label">Kode Layanan *</label>
+              <input type="text" id="edit-lay-code" required value="${s.code}" class="form-control">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Estimasi Waktu *</label>
+              <input type="text" id="edit-lay-est" required value="${s.est}" class="form-control">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Deskripsi Singkat *</label>
+            <textarea id="edit-lay-desc" rows="2" required class="form-control">${s.desc}</textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Persyaratan (Satu per baris) *</label>
+            <textarea id="edit-lay-req" rows="4" required class="form-control">${(s.requirements || []).join('\n')}</textarea>
+          </div>
+          <div style="display:flex; justify-content:flex-end; gap:10px;">
+            <button type="button" onclick="closeModal()" class="btn btn-secondary">Batal</button>
+            <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Simpan Perubahan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  `;
+  document.getElementById('modal-container').innerHTML = html;
+}
+
+function submitEditLayanan(id) {
+  const s = appData.services.find(item => item.id === id);
+  if (!s) return;
+  s.title = document.getElementById('edit-lay-title').value;
+  s.code = document.getElementById('edit-lay-code').value;
+  s.est = document.getElementById('edit-lay-est').value;
+  s.desc = document.getElementById('edit-lay-desc').value;
+  s.requirements = document.getElementById('edit-lay-req').value.split('\n').map(r => r.trim()).filter(Boolean);
+  closeModal();
+  renderCurrentView();
+  alert('Data layanan berhasil diperbarui!');
+}
+
+function deleteLayanan(id) {
+  if (confirm('Yakin ingin menghapus layanan ini?')) {
+    appData.services = appData.services.filter(item => item.id !== id);
+    renderCurrentView();
+    alert('Layanan berhasil dihapus.');
+  }
+}
+
 function renderAdminCrudView(entityTitle, dataset) {
   return `
     <div style="margin-bottom:24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
