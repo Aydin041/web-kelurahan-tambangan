@@ -248,7 +248,7 @@ function renderDetailUmkmView() {
             </div>
 
             <div style="display:flex; justify-content:center; gap:8px;">
-              <button class="btn btn-secondary" onclick="window.print()" style="padding:6px 12px; font-size:0.78rem;">
+              <button class="btn btn-secondary" onclick="printUmkmQrCard('${p.id}')" style="padding:6px 12px; font-size:0.78rem;">
                 <i class="fas fa-print"></i> Cetak QR Menu
               </button>
               <button class="btn btn-secondary" onclick="navigator.clipboard.writeText(window.location.href); alert('Tautan menu UMKM berhasil disalin!');" style="padding:6px 12px; font-size:0.78rem;">
@@ -588,3 +588,52 @@ function renderKontakView() {
     </div>
   `;
 }
+
+window.printUmkmQrCard = function(umkmId) {
+  const p = (appData.umkm || []).find(item => String(item.id) === String(umkmId));
+  if (!p) return;
+  const targetUrl = window.location.origin + window.location.pathname + '#umkm-detail-' + p.id;
+  const qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=320x320&data=' + encodeURIComponent(targetUrl);
+  const w = window.open('', '_blank', 'width=520,height=720');
+  if (!w) {
+    alert('Popup diblokir browser. Izinkan popup untuk mencetak kartu QR.');
+    return;
+  }
+  w.document.write(`<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>QR Menu - ${p.name}</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 32px; background: #fff; color: #0F172A; display: flex; justify-content: center; }
+    .card { width: 380px; border: 3px solid #1E3A5F; border-radius: 20px; padding: 28px 24px; text-align: center; }
+    .badge { display: inline-block; background: #FEF3C7; color: #92400E; font-size: 11px; font-weight: 800; padding: 5px 12px; border-radius: 999px; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 10px; }
+    h1 { font-size: 24px; margin: 0 0 6px; color: #0F172A; }
+    .cat { font-size: 13px; color: #64748B; margin: 0 0 18px; }
+    .qr-box { display: inline-block; padding: 16px; border: 2px dashed #D97706; border-radius: 16px; background: #F8FAFC; margin-bottom: 16px; }
+    .qr-box img { width: 240px; height: 240px; display: block; }
+    .cta { font-size: 14px; font-weight: 700; color: #1E3A5F; margin: 0 0 14px; line-height: 1.45; }
+    .meta { font-size: 12px; color: #475569; border-top: 1px solid #E2E8F0; padding-top: 12px; line-height: 1.5; }
+    .footer { margin-top: 14px; font-size: 10px; color: #94A3B8; }
+    @media print { body { padding: 0; } .card { border-width: 2px; } }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">Menu Digital UMKM • Kel. Tambangan</div>
+    <h1>${p.name}</h1>
+    <p class="cat">${p.category || 'UMKM Binaan'}</p>
+    <div class="qr-box">
+      <img src="${qrUrl}" alt="QR Menu ${p.name}" onload="setTimeout(function(){ window.print(); }, 250);" />
+    </div>
+    <p class="cta">Scan QR Code ini dengan kamera HP Anda untuk melihat Daftar Menu, Harga & Pemesanan</p>
+    <div class="meta">
+      <div><strong>Alamat:</strong> ${p.address || '-'}</div>
+      <div><strong>WhatsApp:</strong> ${p.phone || '-'}</div>
+    </div>
+    <div class="footer">Portal UMKM Digital Kelurahan Tambangan • KKN Tematik 38 UNWAHAS</div>
+  </div>
+</body>
+</html>`);
+  w.document.close();
+};
