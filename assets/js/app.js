@@ -327,9 +327,28 @@ function showAddUmkmModal() {
           </div>
 
           <div class="form-group">
-            <label class="form-label">Daftar Menu & Produk yang Dijual (Satu per baris dengan format: Nama Produk - Harga) *</label>
-            <textarea id="new-umkm-products" rows="4" required placeholder="Soto Ayam Porsi Lengkap - Rp 12.000&#10;Nasi Soto Pisah - Rp 14.000&#10;Es Teh Manis Segar - Rp 4.000&#10;Tempe Mendoan Hangat - Rp 2.000" class="form-control"></textarea>
-            <small style="color:#64748B;">Sistem akan otomatis merapikan daftar ini ke dalam tabel menu dan barcode digital.</small>
+            <label class="form-label">Foto Usaha / Produk UMKM *</label>
+            <input type="file" id="new-umkm-photo" accept="image/*" onchange="previewUmkmPhoto(this)" class="form-control" style="padding:6px;">
+            <input type="hidden" id="new-umkm-photo-data" value="assets/img/umkm_kopi.jpg">
+            <div id="new-umkm-photo-preview" style="margin-top:8px; display:none;">
+              <img src="" alt="Preview Foto" style="width:100%; max-height:160px; object-fit:cover; border-radius:8px; border:1px solid var(--color-border);">
+            </div>
+            <small style="color:#64748B;">Pilih foto makanan, produk, atau tempat usaha dari perangkat Anda.</small>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Daftar Menu & Produk yang Dijual *</label>
+            <div id="umkm-menu-rows" style="display:flex; flex-direction:column; gap:8px; margin-bottom:8px;">
+              <div class="umkm-menu-row" style="display:grid; grid-template-columns:1.6fr 1fr auto; gap:8px; align-items:center;">
+                <input type="text" class="form-control menu-name-input" required placeholder="Nama menu (contoh: Ayam Goreng)">
+                <input type="text" class="form-control menu-price-input" required placeholder="Harga (contoh: 15000)">
+                <button type="button" onclick="this.parentElement.remove()" class="btn btn-secondary" style="padding:8px 10px; color:var(--color-danger);" title="Hapus baris">&times;</button>
+              </div>
+            </div>
+            <button type="button" onclick="addUmkmMenuRow()" class="btn btn-secondary" style="font-size:0.8rem; padding:6px 12px;">
+              <i class="fas fa-plus"></i> Tambah Baris Menu
+            </button>
+            <small style="display:block; color:#64748B; margin-top:4px;">Cukup ketik angka harga (contoh: 15000), sistem otomatis memformat menjadi <strong>Rp 15.000</strong>.</small>
           </div>
 
           <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px;">
@@ -343,6 +362,39 @@ function showAddUmkmModal() {
   document.getElementById('modal-container').innerHTML = html;
 }
 
+function addUmkmMenuRow() {
+  const container = document.getElementById('umkm-menu-rows');
+  if (!container) return;
+  const row = document.createElement('div');
+  row.className = 'umkm-menu-row';
+  row.style.cssText = 'display:grid; grid-template-columns:1.6fr 1fr auto; gap:8px; align-items:center;';
+  row.innerHTML = `
+    <input type="text" class="form-control menu-name-input" required placeholder="Nama menu">
+    <input type="text" class="form-control menu-price-input" required placeholder="Harga (contoh: 15000)">
+    <button type="button" onclick="this.parentElement.remove()" class="btn btn-secondary" style="padding:8px 10px; color:var(--color-danger);" title="Hapus baris">&times;</button>
+  `;
+  container.appendChild(row);
+}
+
+function previewUmkmPhoto(input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    document.getElementById('new-umkm-photo-data').value = e.target.result;
+    const prev = document.getElementById('new-umkm-photo-preview');
+    prev.querySelector('img').src = e.target.result;
+    prev.style.display = 'block';
+  };
+  reader.readAsDataURL(file);
+}
+
+function formatRupiahInput(raw) {
+  const digits = String(raw).replace(/[^0-9]/g, '');
+  if (!digits) return raw.trim() || 'Hubungi Penjual';
+  return 'Rp ' + Number(digits).toLocaleString('id-ID');
+}
+
 function submitNewUmkm() {
   const name = document.getElementById('new-umkm-name').value;
   const category = document.getElementById('new-umkm-category').value;
@@ -352,17 +404,20 @@ function submitNewUmkm() {
   const address = document.getElementById('new-umkm-address').value;
   const mapsUrl = document.getElementById('new-umkm-maps').value;
   const desc = document.getElementById('new-umkm-desc').value;
-  const rawProducts = document.getElementById('new-umkm-products').value;
+  const photoData = document.getElementById('new-umkm-photo-data')?.value || 'assets/img/umkm_kopi.jpg';
 
-  // Parse produk baris demi baris
-  const productsList = rawProducts.split('\n').filter(line => line.trim()).map(line => {
-    const parts = line.split('-');
+  // Parse produk dari baris input terstruktur
+  const rows = document.querySelectorAll('#umkm-menu-rows .umkm-menu-row');
+  const productsList = Array.from(rows).map(row => {
+    const pName = row.querySelector('.menu-name-input')?.value.trim();
+    const pPrice = row.querySelector('.menu-price-input')?.value.trim();
+    if (!pName) return null;
     return {
-      name: parts[0]?.trim() || line.trim(),
-      price: parts[1]?.trim() || 'Hubungi Penjual',
+      name: pName,
+      price: formatRupiahInput(pPrice),
       desc: 'Produk olahan lokal Kelurahan Tambangan'
     };
-  });
+  }).filter(Boolean);
 
   const newId = appData.umkm.length > 0 ? Math.max(...appData.umkm.map(u => u.id)) + 1 : 1;
 
@@ -373,7 +428,7 @@ function submitNewUmkm() {
     owner: owner,
     phone: phone,
     contact: `${phone} (Telah Disetujui Pemilik)`,
-    image: 'assets/img/umkm_pelatihan.jpg', // Default realistic local photo
+    image: photoData,
     desc: desc,
     address: address,
     mapsUrl: mapsUrl,
