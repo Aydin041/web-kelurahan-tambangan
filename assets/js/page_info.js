@@ -511,14 +511,14 @@ function renderKontakView() {
           <h2 style="font-size:1.3rem; color:var(--color-navy); margin-bottom:8px; font-weight:700;">Formulir Aspirasi Warga Tambangan</h2>
           <p style="color:var(--color-neutral-gray); font-size:0.86rem; margin-bottom:20px;">Sampaikan saran perbaikan layanan publik atau informasi lingkungan. (Hanya memerlukan nama dan isi laporan, tidak meminta NIK/KK).</p>
 
-          <form onsubmit="event.preventDefault(); alert('Terima kasih! Aspirasi Anda telah dicatat untuk ditindaklanjuti pejabat terkait Kelurahan Tambangan.'); this.reset();">
+          <form onsubmit="event.preventDefault(); submitAspirasiWarga(this);">
             <div class="form-group">
               <label class="form-label">Nama Pengirim (Sesuai KTP) *</label>
-              <input type="text" required placeholder="Contoh: Budi Santoso" class="form-control">
+              <input type="text" id="asp-name" required placeholder="Contoh: Budi Santoso" class="form-control">
             </div>
             <div class="form-group">
               <label class="form-label">Wilayah Lingkungan di Tambangan *</label>
-              <select class="form-control">
+              <select id="asp-rw" class="form-control">
                 <option>RW 01 Tambangan</option>
                 <option>RW 02 Tambangan</option>
                 <option>RW 03 Tambangan</option>
@@ -530,7 +530,7 @@ function renderKontakView() {
             </div>
             <div class="form-group">
               <label class="form-label">Kategori Laporan *</label>
-              <select class="form-control">
+              <select id="asp-cat" class="form-control">
                 <option>Saran Pelayanan Administrasi</option>
                 <option>Kebersihan Lingkungan & Saluran Air</option>
                 <option>Pemberdayaan UMKM</option>
@@ -539,7 +539,7 @@ function renderKontakView() {
             </div>
             <div class="form-group">
               <label class="form-label">Isi Aspirasi *</label>
-              <textarea rows="4" required class="form-control" placeholder="Tuliskan saran atau pengaduan Anda secara santun dan jelas..."></textarea>
+              <textarea id="asp-msg" rows="4" required class="form-control" placeholder="Tuliskan saran atau pengaduan Anda secara santun dan jelas..."></textarea>
             </div>
             <button type="submit" class="btn btn-primary" style="width:100%;"><i class="fas fa-paper-plane"></i> Kirim Aspirasi</button>
           </form>

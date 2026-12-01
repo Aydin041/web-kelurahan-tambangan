@@ -139,3 +139,59 @@ async function saveAspirationToSupabase(senderName, rwArea, category, message) {
     .insert([{ sender_name: senderName, rw_area: rwArea, category, message }]);
   return !error;
 }
+
+async function saveAgendaToSupabase(ag) {
+  if (!isSupabaseReady()) return null;
+  const { data, error } = await supabaseClient
+    .from('agendas')
+    .insert([{
+      title: ag.title,
+      category: ag.category,
+      date_str: ag.date,
+      time_str: ag.time,
+      location: ag.location,
+      organizer: ag.organizer,
+      image_url: ag.image,
+      status: ag.status || 'Akan Datang'
+    }])
+    .select()
+    .single();
+  return (!error && data) ? data.id : null;
+}
+
+async function deleteAgendaFromSupabase(id) {
+  if (!isSupabaseReady()) return;
+  await supabaseClient.from('agendas').delete().eq('id', id);
+}
+
+async function saveGalleryToSupabase(g) {
+  if (!isSupabaseReady()) return null;
+  const { data, error } = await supabaseClient
+    .from('gallery')
+    .insert([{
+      title: g.title,
+      tag: g.tag,
+      image_url: g.image
+    }])
+    .select()
+    .single();
+  return (!error && data) ? data.id : null;
+}
+
+async function deleteGalleryFromSupabase(id) {
+  if (!isSupabaseReady()) return;
+  await supabaseClient.from('gallery').delete().eq('id', id);
+}
+
+async function submitAspirasiWarga(formEl) {
+  const name = document.getElementById('asp-name')?.value || '';
+  const rw = document.getElementById('asp-rw')?.value || '';
+  const cat = document.getElementById('asp-cat')?.value || '';
+  const msg = document.getElementById('asp-msg')?.value || '';
+
+  if (typeof saveAspirationToSupabase === 'function') {
+    await saveAspirationToSupabase(name, rw, cat, msg);
+  }
+  alert('Terima kasih! Aspirasi Anda telah tersimpan dan akan ditindaklanjuti oleh Kelurahan Tambangan.');
+  formEl.reset();
+}

@@ -651,7 +651,7 @@ function submitNewAgenda() {
   
   const newId = appData.agendas.length > 0 ? Math.max(...appData.agendas.map(a => a.id)) + 1 : 1;
   
-  appData.agendas.unshift({
+  const newAgendaObj = {
     id: newId,
     title: title,
     category: category,
@@ -661,7 +661,13 @@ function submitNewAgenda() {
     location: location,
     image: 'assets/img/gotong_royong.jpg',
     status: 'Akan Datang'
-  });
+  };
+  appData.agendas.unshift(newAgendaObj);
+  if (typeof saveAgendaToSupabase === 'function') {
+    saveAgendaToSupabase(newAgendaObj).then(supaId => {
+      if (supaId) newAgendaObj.id = supaId;
+    });
+  }
   
   closeModal();
   alert(`Agenda "${title}" berhasil ditambahkan!`);
@@ -671,6 +677,9 @@ function submitNewAgenda() {
 function deleteAgenda(id) {
   if (confirm('Yakin ingin menghapus agenda ini?')) {
     appData.agendas = appData.agendas.filter(a => a.id !== id);
+    if (typeof deleteAgendaFromSupabase === 'function') {
+      deleteAgendaFromSupabase(id);
+    }
     renderCurrentView();
     alert('Agenda berhasil dihapus.');
   }
@@ -762,12 +771,18 @@ function submitNewGaleri() {
   const defaultImages = ['assets/img/gotong_royong.jpg', 'assets/img/musrenbang.jpg', 'assets/img/sosial_kegiatan.jpg', 'assets/img/posyandu.jpg'];
   const newId = appData.gallery.length > 0 ? Math.max(...appData.gallery.map(g => g.id)) + 1 : 1;
   
-  appData.gallery.unshift({
+  const newGaleriObj = {
     id: newId,
     title: title,
     tag: tag,
     image: defaultImages[Math.floor(Math.random() * defaultImages.length)]
-  });
+  };
+  appData.gallery.unshift(newGaleriObj);
+  if (typeof saveGalleryToSupabase === 'function') {
+    saveGalleryToSupabase(newGaleriObj).then(supaId => {
+      if (supaId) newGaleriObj.id = supaId;
+    });
+  }
   
   closeModal();
   alert(`Foto "${title}" berhasil ditambahkan ke galeri!`);
@@ -777,6 +792,9 @@ function submitNewGaleri() {
 function deleteGaleri(id) {
   if (confirm('Yakin ingin menghapus foto ini dari galeri?')) {
     appData.gallery = appData.gallery.filter(g => g.id !== id);
+    if (typeof deleteGalleryFromSupabase === 'function') {
+      deleteGalleryFromSupabase(id);
+    }
     renderCurrentView();
     alert('Foto berhasil dihapus dari galeri.');
   }
