@@ -171,7 +171,7 @@ function renderAdminContent(subView) {
     case 'admin_layanan': return renderAdminLayananView();
     case 'admin_galeri': return renderAdminGaleriView();
     case 'admin_umkm': return renderAdminUmkmManagementView();
-    case 'admin_profil': return renderAdminCrudView('Profil Kelurahan', [{ id: 1, title: 'Visi & Misi Tambangan', category: 'Profil' }]);
+    case 'admin_profil': return renderAdminProfilView();
     case 'admin_workflow': return renderAdminWorkflowReviewView();
     case 'admin_users': return renderAdminUsersView();
     case 'admin_roles': return renderAdminRolesView();
@@ -1277,6 +1277,33 @@ function deleteLayanan(id) {
     renderCurrentView();
     alert('Layanan berhasil dihapus.');
   }
+}
+
+function renderAdminProfilView() {
+  const visi = appData.profilVisi || '"Terwujudnya Kelurahan Tambangan yang Maju, Berdaya Saing, Sehat, dan Berkelanjutan Melalui Pelayanan Publik Prima dan Partisipasi Aktif Gotong Royong Warga."';
+  const misi = appData.profilMisi || '1. Meningkatkan kualitas pelayanan administrasi kependudukan yang cepat dan transparan.\n2. Mengembangkan kapasitas ekonomi lokal melalui digitalisasi UMKM Tambangan.\n3. Mewujudkan lingkungan yang bersih dan asri melalui pemilahan sampah & bank sampah.';
+  return `
+    <div style="margin-bottom:24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+      <div>
+        <h1 style="font-size:1.55rem; font-weight:800; color:var(--color-navy); margin-bottom:4px;">Kelola Data: Profil Kelurahan</h1>
+        <p style="color:var(--color-neutral-gray); font-size:0.88rem;">Perbarui teks Visi & Misi Kelurahan Tambangan.</p>
+      </div>
+      <button class="btn btn-secondary" onclick="navigateTo('profil')" style="font-size:0.82rem;"><i class="fas fa-eye"></i> Lihat Halaman Profil</button>
+    </div>
+    <div class="admin-card" style="padding:26px;">
+      <form onsubmit="event.preventDefault(); appData.profilVisi=document.getElementById('prof-visi').value; appData.profilMisi=document.getElementById('prof-misi').value; alert('Profil Visi & Misi berhasil disimpan!');">
+        <div class="form-group">
+          <label class="form-label">Visi Kelurahan Tambangan *</label>
+          <textarea id="prof-visi" rows="3" required class="form-control">${visi}</textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Misi Kelurahan Tambangan *</label>
+          <textarea id="prof-misi" rows="5" required class="form-control">${misi}</textarea>
+        </div>
+        <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Simpan Perubahan Profil</button>
+      </form>
+    </div>
+  `;
 }
 
 function renderAdminCrudView(entityTitle, dataset) {
