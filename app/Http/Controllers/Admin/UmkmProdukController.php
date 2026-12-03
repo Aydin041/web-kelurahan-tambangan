@@ -48,6 +48,7 @@ class UmkmProdukController extends Controller
 
     public function edit(Umkm $umkm, UmkmProduk $produk): View
     {
+        $this->pastikanMilikUmkm($umkm, $produk);
         $umkm->load('produk');
 
         return view('admin.umkm.produk', [
@@ -58,6 +59,7 @@ class UmkmProdukController extends Controller
 
     public function update(UmkmProdukRequest $request, Umkm $umkm, UmkmProduk $produk): RedirectResponse
     {
+        $this->pastikanMilikUmkm($umkm, $produk);
         $data = $request->validated();
         $fotoPath = $produk->foto;
 
@@ -88,6 +90,8 @@ class UmkmProdukController extends Controller
 
     public function destroy(Umkm $umkm, UmkmProduk $produk): RedirectResponse
     {
+        $this->pastikanMilikUmkm($umkm, $produk);
+
         if (filled($produk->foto)) {
             Storage::disk('uploads')->delete($produk->foto);
         }
@@ -98,5 +102,10 @@ class UmkmProdukController extends Controller
         return redirect()
             ->route('admin.umkm.produk.index', $umkm)
             ->with('sukses', "Produk {$nama} berhasil dihapus.");
+    }
+
+    private function pastikanMilikUmkm(Umkm $umkm, UmkmProduk $produk): void
+    {
+        abort_if($produk->umkm_id !== $umkm->id, 404);
     }
 }

@@ -39,13 +39,11 @@ Route::prefix('admin')
             Route::delete('/umkm/{umkm}', [UmkmController::class, 'destroy'])->name('umkm.destroy');
             Route::get('/umkm/{umkm}/qr', [UmkmController::class, 'unduhQr'])->name('umkm.qr.unduh');
 
-            Route::scopeBindings()->group(function (): void {
-                Route::get('/umkm/{umkm}/produk', [UmkmProdukController::class, 'index'])->name('umkm.produk.index');
-                Route::post('/umkm/{umkm}/produk', [UmkmProdukController::class, 'store'])->name('umkm.produk.store');
-                Route::get('/umkm/{umkm}/produk/{produk}/ubah', [UmkmProdukController::class, 'edit'])->name('umkm.produk.edit');
-                Route::put('/umkm/{umkm}/produk/{produk}', [UmkmProdukController::class, 'update'])->name('umkm.produk.update');
-                Route::delete('/umkm/{umkm}/produk/{produk}', [UmkmProdukController::class, 'destroy'])->name('umkm.produk.destroy');
-            });
+            Route::get('/umkm/{umkm}/produk', [UmkmProdukController::class, 'index'])->name('umkm.produk.index');
+            Route::post('/umkm/{umkm}/produk', [UmkmProdukController::class, 'store'])->name('umkm.produk.store');
+            Route::get('/umkm/{umkm}/produk/{produk}/ubah', [UmkmProdukController::class, 'edit'])->name('umkm.produk.edit');
+            Route::put('/umkm/{umkm}/produk/{produk}', [UmkmProdukController::class, 'update'])->name('umkm.produk.update');
+            Route::delete('/umkm/{umkm}/produk/{produk}', [UmkmProdukController::class, 'destroy'])->name('umkm.produk.destroy');
         });
 
         Route::middleware('can:pengguna.kelola')->group(function (): void {
