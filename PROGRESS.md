@@ -42,7 +42,9 @@ Salin bagian di bawah untuk setiap minggu baru.
 - *(Fase 1)* `DummyDataSeeder` (8 UMKM, 20 produk, 4 proker, 10 galeri dengan `is_dummy = true`) dan perintah `php artisan dummy:hapus` berfungsi tanpa menghapus data asli (`DummyDataTest`).
 - *(Fase 1b — Tampilan)* 10 foto stok berlisensi bebas Pexels diunduh dan dioptimasi ke `public/img/dummy/` (lebar 1200–1400 px, ukuran 137–234 KB, di bawah batas 250 KB), sumber dicatat di `docs/KREDIT-GAMBAR.md`, bagian 11 `docs/SPEC.md` diperbarui, dan `DummyDataSeeder` dihubungkan ke gambar lokal tersebut (dengan `dummy:hapus` menghapus rujukan data dummy-nya).
 - *(Fase 1b — Tampilan)* Penyempurnaan tampilan di `public/css/app.css` dan view Blade: hero berfoto penuh dengan lapisan gradasi maroon gelap (`#5C0A12` memudar ke transparan), chip atas, judul `clamp` beraksen emas (`#C9A14A`), dua tombol, baris 3 kartu ringkasan menimpa tepi bawah hero, seksi bergantian putih hangat dan krem lembut (jarak 64 px desktop / 40 px HP), kartu UMKM 16:10 dengan bayangan lembut dan efek naik saat disentuh, navbar menempel di atas, halaman detail UMKM dengan kartu kontak + QR menempel di desktop dan harga menu rata kanan, atribut `loading="lazy"` + ukuran gambar eksplisit, serta penghapusan teks `(Contoh)` dari tampilan publik tanpa mengubah data database.
-- `php artisan test`: **28 passed (206 assertions)** dalam 11,99 detik; `php artisan route:list`: 31 rute terdaftar.
+- *(Fase 1c — Kategori Dinamis)* Kategori UMKM diubah dari pilihan tetap menjadi tabel `kategori_umkm` (`nama`, `slug`, `urutan`, `aktif`, `kunci`), dengan `umkm.kategori_id` (FK) dan pemindahan data otomatis lewat migrasi; kategori bawaan (Kuliner, Kerajinan, Jasa, Pertanian, Lainnya) diisi oleh `KategoriUmkmSeeder` (`kunci = true`).
+- *(Fase 1c — Kategori Dinamis)* Menu admin Kategori UMKM (`/admin/kategori`) dan izin `kategori.kelola` dibangun: tambah, ubah, atur urutan, aktif/nonaktif, tolak hapus jika masih dipakai UMKM (menyebut jumlah UMKM), kunci kategori bawaan, formulir UMKM hanya menawarkan kategori aktif (data lama nonaktif tetap utuh), dan filter Direktori publik hanya menampilkan kategori aktif yang memiliki minimal 1 UMKM `tayang`.
+- `php artisan test`: **33 passed (240 assertions)**; `php artisan route:list`: 37 rute terdaftar.
 
 **Sedang dikerjakan**
 - Uji visual responsif (360 px dan 1280 px) dan pratinjau cetak kartu QR satu halaman pada browser nyata.
@@ -57,7 +59,7 @@ Salin bagian di bawah untuk setiap minggu baru.
 **Keputusan baru atau perubahan SPEC**
 - Nama paket Composer di `docs/SPEC.md` bagian 3 diperjelas dari `bacon/qr-code` menjadi `bacon/bacon-qr-code` (v3.1.1, sesuai nama resmi di Packagist).
 - Bagian 11 `docs/SPEC.md` diperbarui: data dummy memakai foto stok relevan di `public/img/dummy/` hanya untuk uji, sedangkan blok gradasi inisial tetap dipakai sebagai cadangan bila foto data nyata belum diunggah.
-- Pencocokan produk terhadap UMKM di rute `/admin/umkm/{umkm}/produk/{produk}` diperiksa langsung di controller (`abort_if($produk->umkm_id !== $umkm->id, 404)`) agar relasi Eloquent tetap memakai nama bahasa Indonesia `Umkm::produk()`.
+- Bagian 6–9 `docs/SPEC.md` diperbarui untuk menu admin Kategori UMKM, izin `kategori.kelola`, tabel `kategori_umkm`, relasi `umkm.kategori_id`, serta perilaku kategori berkunci dan filter direktori publik.
 
 **Rencana minggu depan**
 - Selesaikan uji visual 360 px / 1280 px dan pratinjau cetak QR di browser, lalu lanjut ke Fase 2 (Galeri, Proker, Masyarakat, Kontak & Aspirasi, Log Aktivitas, Pengaturan penuh, dan Ekspor CSV).
