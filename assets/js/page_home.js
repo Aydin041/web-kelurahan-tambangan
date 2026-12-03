@@ -177,33 +177,8 @@ function renderHomeView() {
       <div class="container">
         <div style="display:grid; grid-template-columns:1.2fr 1fr; gap:36px;">
           <!-- Agenda Mendatang -->
-          <div>
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
-              <div>
-                <span class="section-tag">Agenda Komunitas</span>
-                <h3 style="font-size:1.35rem; font-weight:800; color:var(--color-navy); margin:0;">Jadwal Kegiatan Warga</h3>
-              </div>
-              <button class="btn btn-secondary" onclick="navigateTo('agenda')" style="padding:6px 12px; font-size:0.8rem;">Semua Agenda</button>
-            </div>
-
-            <div style="display:flex; flex-direction:column; gap:14px;">
-              ${appData.agendas.slice(0, 3).map(ag => `
-                <div class="admin-card" style="padding:16px; margin-bottom:0; display:flex; gap:16px; align-items:center;">
-                  <img src="${ag.image}" alt="${ag.title}" style="width:70px; height:70px; border-radius:10px; object-fit:cover; flex-shrink:0;">
-                  <div style="flex-grow:1;">
-                    <span class="badge badge-info" style="font-size:0.7rem; margin-bottom:4px;">${ag.category}</span>
-                    <h4 style="font-size:0.95rem; font-weight:700; color:var(--color-navy); margin-bottom:4px;">${ag.title}</h4>
-                    <div style="font-size:0.78rem; color:#64748B;">
-                      <i class="far fa-calendar-alt"></i> ${ag.date} | <i class="far fa-clock"></i> ${ag.time}
-                    </div>
-                  </div>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-
           <!-- Highlight UMKM -->
-          <div>
+          <div style="grid-column: 1 / -1; max-width: 720px; margin: 0 auto; width: 100%;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
               <div>
                 <span class="section-tag">Ekonomi Warga</span>
