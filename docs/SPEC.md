@@ -74,6 +74,7 @@ Alamat dasar `/admin`, halaman masuk di `/masuk`.
 |---|---|---|
 | Dashboard | Ringkasan jumlah UMKM, galeri, proker, aspirasi baru | 1 |
 | UMKM | Tambah, ubah, hapus, atur status tayang, kelola produk, unduh QR | 1 |
+| Kategori UMKM | Tambah, ubah nama, atur urutan, aktif/nonaktif kategori | 1 |
 | Galeri | Unggah dan kelola foto kegiatan | 2 |
 | Proker | Kelola proker KKN | 2 |
 | Aspirasi | Baca dan tandai aspirasi | 2 |
@@ -89,6 +90,7 @@ Izin didefinisikan di `config/permissions.php` dan didaftarkan sebagai Gate. Kod
 | Izin | super_admin | admin |
 |---|---|---|
 | `umkm.kelola` | ya | ya |
+| `kategori.kelola` | ya | ya |
 | `galeri.kelola` | ya | ya |
 | `proker.kelola` | ya | ya |
 | `aspirasi.kelola` | ya | ya |
@@ -105,10 +107,12 @@ Semua tabel memakai `id`, `created_at`, `updated_at` kecuali disebut lain.
 
 **users**: `name`, `email` (unik), `password`, `role` (`super_admin` | `admin`), `aktif` (boolean, default true).
 
+**kategori_umkm**: `nama` (unik), `slug` (unik), `urutan` (integer, default 0), `aktif` (boolean, default true), `kunci` (boolean, default false).
+
 **umkm**
 - `kode` string 8, unik, acak (dipakai QR, tidak pernah berubah)
 - `slug` unik
-- `nama`, `kategori` (kuliner | kerajinan | daur_ulang | jasa | pertanian | lainnya)
+- `nama`, `kategori_id` (FK ke `kategori_umkm`)
 - `pemilik`, `deskripsi` (teks)
 - `alamat`, `rt` (nullable), `rw` (nullable)
 - `maps_url` (nullable), `jam_operasional` (nullable)
@@ -135,6 +139,8 @@ Semua tabel memakai `id`, `created_at`, `updated_at` kecuali disebut lain.
 ## 9. Perilaku penting
 
 **Status tayang.** Halaman publik hanya menampilkan data berstatus `tayang`. UMKM wajib `persetujuan_pemilik = true` untuk bisa diubah ke `tayang`; bila belum, panel admin menolak dengan pesan jelas.
+
+**Kategori UMKM.** Kategori dikelola dari panel admin. Kategori bawaan (Kuliner, Kerajinan, Jasa, Pertanian, dan Lainnya) dibuat oleh seeder terpisah dengan `kunci = true` sehingga tidak bisa dihapus atau dinonaktifkan. Penghapusan kategori yang masih dipakai UMKM ditolak dengan pesan jelas yang menyebut jumlah UMKM-nya. Formulir UMKM hanya menawarkan kategori aktif, tetapi UMKM yang sudah memakai kategori nonaktif tetap tersimpan utuh. Filter di Direktori publik hanya menampilkan kategori aktif yang memiliki minimal satu UMKM berstatus `tayang`.
 
 **Mode kontak per UMKM.**
 - `whatsapp`: tombol WhatsApp memakai `wa_nomor`. Nomor wajib diisi saat mode ini dipilih.
