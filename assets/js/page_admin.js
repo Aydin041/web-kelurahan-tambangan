@@ -1566,31 +1566,12 @@ function renderAdminSettingsView() {
           <input type="text" value="Senin - Kamis: 08.00 - 15.30 WIB | Jumat: 08.00 - 14.30 WIB" class="form-control">
         </div>
         <hr style="margin:20px 0; border:none; border-top:1px solid var(--color-border);">
-        <h3 style="font-size:1.05rem; color:var(--color-navy); font-weight:700; margin-bottom:14px;">Statistik Wilayah di Beranda</h3>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
-          <div class="form-group">
-            <label class="form-label">Estimasi Jiwa Penduduk</label>
-            <input type="text" id="stat-penduduk" value="${appData.stats.penduduk}" class="form-control">
-          </div>
-          <div class="form-group">
-            <label class="form-label">Estimasi Kepala Keluarga</label>
-            <input type="text" id="stat-kk" value="${appData.stats.kk}" class="form-control">
-          </div>
-          <div class="form-group">
-            <label class="form-label">Struktur RW / RT</label>
-            <input type="text" id="stat-rtrw" value="${appData.stats.rtrw}" class="form-control">
-          </div>
-          <div class="form-group">
-            <label class="form-label">Jumlah UMKM Binaan</label>
-            <input type="text" id="stat-umkm" value="${appData.stats.umkmCount}" class="form-control">
-          </div>
-        </div>
         <div class="form-group">
           <label class="form-label">Ganti Foto Selayang Pandang Beranda (Opsional)</label>
           <input type="file" accept="image/*" onchange="const f=this.files&&this.files[0]; if(f){const r=new FileReader(); r.onload=e=>{appData.homeImage=e.target.result; localStorage.setItem('tambangan_home_image', e.target.result);}; r.readAsDataURL(f);}" class="form-control" style="padding:6px;">
           <small style="color:#64748B;">Foto yang dipilih langsung menggantikan gambar di bagian Selayang Pandang Beranda.</small>
         </div>
-        <button type="submit" onclick="appData.stats={penduduk:document.getElementById('stat-penduduk').value, kk:document.getElementById('stat-kk').value, rtrw:document.getElementById('stat-rtrw').value, umkmCount:document.getElementById('stat-umkm').value}; localStorage.setItem('tambangan_stats', JSON.stringify(appData.stats));" class="btn btn-primary"><i class="fas fa-save"></i> Simpan Pengaturan</button>
+        <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Simpan Pengaturan</button>
       </form>
     </div>
   `;
