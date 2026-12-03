@@ -177,7 +177,7 @@ Semua tabel memakai `id`, `created_at`, `updated_at` kecuali disebut lain.
 
 - Seeder `DummyDataSeeder` membuat sekitar 8 UMKM, 20 produk, 4 proker, dan 10 foto galeri dengan `is_dummy = true`.
 - Data dummy memakai foto stok relevan yang disimpan lokal di `public/img/dummy/` (bukan blok inisial), dan foto tersebut hanya untuk keperluan uji. Bila foto tidak tersedia (misalnya pada data nyata yang belum diunggah fotonya), tampilan menampilkan blok warna lembut berisi inisial nama.
-- Perintah `php artisan dummy:hapus` menghapus semua baris `is_dummy = true` beserta rujukan data dummy-nya dan harus dijalankan sebelum situs tayang untuk umum.
+- Perintah `php artisan dummy:hapus` menghapus semua baris `is_dummy = true` beserta rujukan data dummy-nya dan harus dijalankan sebelum situs tayang untuk umum. Tambahkan opsi `--aset` (`php artisan dummy:hapus --aset`) bila ingin sekalian menghapus folder `public/img/dummy/` beserta berkasnya.
 - Nama dummy jelas palsu (misalnya "Warung Contoh 1") dan nomor WhatsApp dummy memakai nomor yang tidak aktif.
 
 ## 12. Fase dan daftar uji
@@ -231,7 +231,7 @@ Dikerjakan setelah Fase 1 stabil dan hosting dipilih.
 3. Salin folder `public` ke dokumen root domain (atau arahkan dokumen root ke folder `public`), dan letakkan kode lain di luar folder yang bisa diakses web.
 4. Buat `.env` produksi, jalankan `php artisan key:generate`, `php artisan migrate --force`, `php artisan db:seed --class=KategoriUmkmSeeder --force`, `php artisan config:cache`, dan `php artisan admin:buat`. Bila hosting memakai reverse proxy (misalnya Cloudflare atau Nginx), isi `TRUSTED_PROXIES` di `.env` agar IP pengunjung terbaca benar oleh pembatas kiriman aspirasi dan login.
 5. Pastikan folder `public/uploads` dapat ditulis server.
-6. Uji `/m/{kode}` dari HP sebelum QR dicetak dalam jumlah banyak.
+6. Uji `/m/{kode}` dari HP sebelum QR dicetak dalam jumlah banyak, dan jalankan `php artisan dummy:hapus --aset` sebelum situs dibuka untuk umum.
 
 ## 14. Di luar cakupan
 
