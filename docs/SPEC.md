@@ -229,7 +229,7 @@ Dikerjakan setelah Fase 1 stabil dan hosting dipilih.
 1. Pastikan hosting menyediakan PHP versi yang didukung Laravel 12 (8.2 atau lebih baru), MySQL, dan akses cPanel atau SSH.
 2. Kunci versi PHP target di `composer.json` bagian `config.platform.php`, lalu jalankan `composer install --no-dev --optimize-autoloader`.
 3. Salin folder `public` ke dokumen root domain (atau arahkan dokumen root ke folder `public`), dan letakkan kode lain di luar folder yang bisa diakses web.
-4. Buat `.env` produksi, jalankan `php artisan key:generate`, `php artisan migrate --force`, `php artisan config:cache`, dan `php artisan admin:buat`.
+4. Buat `.env` produksi, jalankan `php artisan key:generate`, `php artisan migrate --force`, `php artisan db:seed --class=KategoriUmkmSeeder --force`, `php artisan config:cache`, dan `php artisan admin:buat`.
 5. Pastikan folder `public/uploads` dapat ditulis server.
 6. Uji `/m/{kode}` dari HP sebelum QR dicetak dalam jumlah banyak.
 

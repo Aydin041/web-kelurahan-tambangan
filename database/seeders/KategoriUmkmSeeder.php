@@ -2,15 +2,13 @@
 
 namespace Database\Seeders;
 
+use App\Models\KategoriUmkm;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\DB;
 
 class KategoriUmkmSeeder extends Seeder
 {
     public function run(): void
     {
-        $now = now();
-
         $kategoriBawaan = [
             ['nama' => 'Kuliner', 'slug' => 'kuliner', 'urutan' => 1],
             ['nama' => 'Kerajinan', 'slug' => 'kerajinan', 'urutan' => 2],
@@ -20,19 +18,15 @@ class KategoriUmkmSeeder extends Seeder
         ];
 
         foreach ($kategoriBawaan as $item) {
-            $ada = DB::table('kategori_umkm')->where('slug', $item['slug'])->exists();
-
-            if (! $ada) {
-                DB::table('kategori_umkm')->insert([
+            KategoriUmkm::updateOrCreate(
+                ['slug' => $item['slug']],
+                [
                     'nama' => $item['nama'],
-                    'slug' => $item['slug'],
                     'urutan' => $item['urutan'],
                     'aktif' => true,
                     'kunci' => true,
-                    'created_at' => $now,
-                    'updated_at' => $now,
-                ]);
-            }
+                ]
+            );
         }
     }
 }
