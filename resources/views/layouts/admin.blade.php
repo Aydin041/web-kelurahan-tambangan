@@ -49,6 +49,11 @@
                         Galeri
                     </a>
                 @endcan
+                @can('aspirasi.kelola')
+                    <a href="{{ route('admin.aspirasi.index') }}" class="nav-link {{ request()->routeIs('admin.aspirasi.*') ? 'is-active' : '' }}">
+                        Aspirasi
+                    </a>
+                @endcan
                 @can('pengguna.kelola')
                     <a href="{{ route('admin.pengguna.index') }}" class="nav-link {{ request()->routeIs('admin.pengguna.*') ? 'is-active' : '' }}">
                         Pengguna

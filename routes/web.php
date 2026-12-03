@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AspirasiController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\GaleriController;
 use App\Http\Controllers\Admin\KategoriUmkmController;
@@ -82,6 +83,13 @@ Route::prefix('admin')
             Route::get('/galeri/{galeri}/ubah', [GaleriController::class, 'edit'])->name('galeri.edit');
             Route::put('/galeri/{galeri}', [GaleriController::class, 'update'])->name('galeri.update');
             Route::delete('/galeri/{galeri}', [GaleriController::class, 'destroy'])->name('galeri.destroy');
+        });
+
+        Route::middleware('can:aspirasi.kelola')->group(function (): void {
+            Route::get('/aspirasi', [AspirasiController::class, 'index'])->name('aspirasi.index');
+            Route::get('/aspirasi/{aspirasi}', [AspirasiController::class, 'show'])->name('aspirasi.show');
+            Route::patch('/aspirasi/{aspirasi}/selesai', [AspirasiController::class, 'selesai'])->name('aspirasi.selesai');
+            Route::delete('/aspirasi/{aspirasi}', [AspirasiController::class, 'destroy'])->name('aspirasi.destroy');
         });
 
         Route::middleware('can:pengguna.kelola')->group(function (): void {
