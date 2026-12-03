@@ -218,10 +218,10 @@ Sebuah fase dinyatakan selesai hanya bila seluruh butir ujinya lolos.
 
 ### Fase 4 — Penyelesaian dan serah terima
 - [ ] `dummy:hapus` sudah dijalankan di lingkungan produksi
-- [ ] Panduan admin singkat (`docs/PANDUAN-ADMIN.md`) tersedia, bergambar langkah, bahasa awam
+- [x] Panduan admin singkat (`docs/PANDUAN-ADMIN.md`) tersedia, bergambar langkah, bahasa awam
 - [ ] Pemeriksaan kecepatan dan tampilan di HP nyata
 - [ ] Akun Super Admin diserahkan ke kelurahan dan password sementara diganti
-- [ ] Catatan masa aktif (maksimal 3 bulan) dan cara ekspor data tercantum di panduan
+- [x] Catatan masa aktif (maksimal 3 bulan) dan cara ekspor data tercantum di panduan
 
 ## 13. Deploy ke hosting
 

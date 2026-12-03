@@ -10,7 +10,7 @@ Dokumen ini diperbarui setiap sesi kerja. Satu bagian per minggu, minggu terbaru
 | 1 | UMKM dan QR | Hampir selesai (uji visual browser tertunda) | 9/11 |
 | 2 | Galeri, proker, aspirasi, log, ekspor | Selesai | 6/6 |
 | 3 | Kontributor dan moderasi (opsional) | Ditunda | — |
-| 4 | Penyelesaian dan serah terima | Belum mulai | 0/5 |
+| 4 | Penyelesaian dan serah terima | Sedang dikerjakan | 2/5 |
 
 ## Rencana jadwal (usulan, boleh diubah)
 
@@ -51,7 +51,10 @@ Salin bagian di bawah untuk setiap minggu baru.
 - *(Fase 2b — Kontak, Aspirasi, Pengaturan)* `DummyDataSeeder` dan `dummy:hapus` diperbarui untuk aspirasi dummy bertanda `[DUMMY]`, dan Beranda menampilkan `foto_selayang_pandang` bila tersedia.
 - *(Fase 2c — Log Aktivitas & Ekspor CSV)* Trait `MencatatAktivitas` dipasang ke 8 model (`Umkm`, `UmkmProduk`, `KategoriUmkm`, `Proker`, `Galeri`, `Aspirasi`, `User`, `Pengaturan`) untuk mencatat `tambah`, `ubah`, `hapus` tanpa data sensitif dan melewati console seeder/artisan; `LoginController` mencatat aksi `masuk`; halaman `/admin/log` (izin `log.lihat`) menampilkan log terbaru dengan filter dan pagination.
 - *(Fase 2c — Log Aktivitas & Ekspor CSV)* Halaman `/admin/ekspor` (izin `data.ekspor`, khusus Super Admin) menyediakan unduhan CSV streamed UTF-8 BOM untuk UMKM dan produk dengan proteksi injeksi rumus (`=`, `+`, `-`, `@`); role `admin` ditolak HTTP 403.
-- `php artisan test`: **46 passed (356 assertions)** (`LogDanEksporTest` 4/4 lolos).
+- *(Fase 4a — Penyelesaian Lokal)* Kerasan produksi diterapkan: `serve => false` pada disk `local` (`config/filesystems.php`), konfigurasi `TRUSTED_PROXIES` di `bootstrap/app.php`, serta contoh produksi `APP_ENV=production` dan `APP_DEBUG=false` di `.env.example`.
+- *(Fase 4a — Penyelesaian Lokal)* Perintah `php artisan dummy:hapus` ditambah opsi `--aset` untuk menghapus folder `public/img/dummy/` dengan konfirmasi; perintah `php artisan serah:terima` dibangun dan diuji (`SerahTerimaCommandTest` 2/2 lolos).
+- *(Fase 4a — Penyelesaian Lokal)* `docs/PANDUAN-ADMIN.md` selesai ditulis dalam bahasa awam dengan langkah bernomor, penanda `[FOTO LAYAR: ...]`, serta peringatan masa aktif maksimal 3 bulan dan cara ekspor CSV.
+- `php artisan test`: **48 passed (373 assertions)** (`SerahTerimaCommandTest` 2/2 lolos).
 
 **Sedang dikerjakan**
 - Uji visual responsif (360 px dan 1280 px) dan pratinjau cetak kartu QR satu halaman pada browser nyata.
@@ -62,6 +65,7 @@ Salin bagian di bawah untuk setiap minggu baru.
 **Belum diuji**
 - Tampilan visual Beranda, Direktori UMKM, dan Detail UMKM (termasuk penyempurnaan hero, kartu, dan sidebar menempel) pada lebar layar 360 px dan 1280 px di browser nyata.
 - Pratinjau cetak (`Print Preview`) halaman `/umkm/{slug}/cetak-qr` satu halaman A5/A4 di browser nyata.
+- Pengujian di lingkungan hosting produksi & HP nyata: menjalankan `dummy:hapus --aset` di produksi, uji pembatas aspirasi di balik proxy hosting asli, pemeriksaan kecepatan di HP nyata, serta serah terima akun Super Admin (`serah:terima`) dan penggantian password sementara.
 
 **Keputusan baru atau perubahan SPEC**
 - Nama paket Composer di `docs/SPEC.md` bagian 3 diperjelas dari `bacon/qr-code` menjadi `bacon/bacon-qr-code` (v3.1.1, sesuai nama resmi di Packagist).
@@ -72,4 +76,4 @@ Salin bagian di bawah untuk setiap minggu baru.
 - Selesaikan uji visual 360 px / 1280 px dan pratinjau cetak QR di browser, lalu lanjut ke Fase 2 (Galeri, Proker, Masyarakat, Kontak & Aspirasi, Log Aktivitas, Pengaturan penuh, dan Ekspor CSV).
 
 **Persentase uji per fase**
-- Fase 0: 6/6 · Fase 1: 9/11 · Fase 2: 6/6 · Fase 4: 0/5
+- Fase 0: 6/6 · Fase 1: 9/11 · Fase 2: 6/6 · Fase 4: 2/5
