@@ -1,25 +1,31 @@
 @extends('layouts.publik')
 
-@section('judul', $umkm->nama . ' — Portal UMKM Kelurahan Tambangan')
+@php
+    $namaTampil = trim(str_replace('(Contoh)', '', $umkm->nama));
+    $alamatTampil = trim(str_replace('(Contoh)', '', $umkm->alamat));
+@endphp
+
+@section('judul', $namaTampil . ' — Portal UMKM Kelurahan Tambangan')
 
 @section('konten')
-<section class="section">
+<section class="section section-white">
     <div class="container">
-        <div style="margin-bottom: 16px;">
+        <div style="margin-bottom: 18px;">
             <a href="{{ route('umkm.index') }}" class="btn btn-secondary btn-sm">
                 &larr; Kembali ke Direktori UMKM
             </a>
         </div>
 
         <div class="detail-layout">
-            <div style="display: flex; flex-direction: column; gap: 20px;">
+            <div style="display: flex; flex-direction: column; gap: 24px;">
                 <article class="card">
                     <x-inisial-avatar
                         :url="$umkm->fotoUrl()"
-                        :alt="$umkm->nama"
+                        :alt="$namaTampil"
                         :inisial="$umkm->inisial()"
+                        :lazy="false"
                     />
-                    <div class="card-body">
+                    <div class="card-body" style="padding: 22px;">
                         <div class="actions-inline">
                             <span class="badge badge-accent">{{ $umkm->labelKategori() }}</span>
                             @if ($umkm->rt || $umkm->rw)
@@ -29,14 +35,14 @@
                             @endif
                         </div>
 
-                        <h1 style="margin: 4px 0; font-size: 1.65rem; line-height: 1.25;">{{ $umkm->nama }}</h1>
+                        <h1 class="detail-title">{{ $namaTampil }}</h1>
                         <div class="card-meta">Pemilik: <strong>{{ $umkm->pemilik }}</strong></div>
 
-                        <p style="margin: 8px 0; white-space: pre-line;">{{ $umkm->deskripsi }}</p>
+                        <p style="margin: 10px 0; white-space: pre-line;">{{ $umkm->deskripsi }}</p>
 
-                        <div style="border-top: 1px solid var(--border-card); padding-top: 14px; display: flex; flex-direction: column; gap: 8px;">
+                        <div class="detail-info-list">
                             <div>
-                                <strong>Alamat:</strong> {{ $umkm->alamat }}
+                                <strong>Alamat:</strong> {{ $alamatTampil }}
                                 @if ($umkm->rt || $umkm->rw)
                                     ({{ $umkm->rt ? 'RT ' . $umkm->rt : '' }}{{ $umkm->rt && $umkm->rw ? ' ' : '' }}{{ $umkm->rw ? 'RW ' . $umkm->rw : '' }})
                                 @endif
@@ -47,57 +53,11 @@
                                 </div>
                             @endif
                         </div>
-
-                        <div class="actions-inline" style="margin-top: 12px;">
-                            @if ($umkm->kontak_mode === 'whatsapp' && filled($umkm->wa_nomor))
-                                <a
-                                    href="https://wa.me/{{ $umkm->wa_nomor }}"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    class="btn btn-whatsapp"
-                                >
-                                    Chat WhatsApp ({{ $umkm->wa_nomor }})
-                                </a>
-                            @elseif ($umkm->kontak_mode === 'via_kelurahan' && filled($kontakKelurahan))
-                                <a
-                                    href="https://wa.me/{{ $kontakKelurahan }}"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    class="btn btn-whatsapp"
-                                >
-                                    Hubungi via Kelurahan ({{ $kontakKelurahan }})
-                                </a>
-                            @elseif ($umkm->kontak_mode === 'lokasi_saja')
-                                <span class="badge">Kunjungi langsung lokasi usaha</span>
-                            @endif
-
-                            @if ($umkm->maps_url)
-                                <a
-                                    href="{{ $umkm->maps_url }}"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    class="btn btn-secondary"
-                                >
-                                    Buka di Google Maps
-                                </a>
-                            @endif
-
-                            @if ($umkm->menu_pdf_url)
-                                <a
-                                    href="{{ $umkm->menu_pdf_url }}"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    class="btn btn-secondary"
-                                >
-                                    Lihat Menu PDF
-                                </a>
-                            @endif
-                        </div>
                     </div>
                 </article>
 
                 <div>
-                    <h2 class="section-title" style="margin-bottom: 12px;">Daftar Menu &amp; Produk</h2>
+                    <h2 class="section-title" style="margin-bottom: 14px;">Daftar Menu &amp; Produk</h2>
                     @if ($umkm->produk->isEmpty())
                         <div class="card">
                             <div class="card-body">
@@ -107,18 +67,23 @@
                             </div>
                         </div>
                     @else
-                        <div style="display: flex; flex-direction: column; gap: 12px;">
+                        <div class="produk-list">
                             @foreach ($umkm->produk as $produk)
+                                @php
+                                    $namaProduk = trim(str_replace('(Contoh)', '', $produk->nama));
+                                @endphp
                                 <div class="produk-item">
                                     <x-inisial-avatar
                                         :url="$produk->fotoUrl()"
-                                        :alt="$produk->nama"
+                                        :alt="$namaProduk"
                                         :inisial="$produk->inisial()"
                                         varian="kotak"
                                     />
                                     <div class="produk-info">
-                                        <h3 class="produk-nama">{{ $produk->nama }}</h3>
-                                        <div class="produk-harga">{{ $produk->hargaFormat() }}</div>
+                                        <div class="produk-header-row">
+                                            <h3 class="produk-nama">{{ $namaProduk }}</h3>
+                                            <div class="produk-harga">{{ $produk->hargaFormat() }}</div>
+                                        </div>
                                         @if ($produk->keterangan)
                                             <p class="produk-ket">{{ $produk->keterangan }}</p>
                                         @endif
@@ -130,10 +95,66 @@
                 </div>
             </div>
 
-            <aside>
+            <aside class="detail-sidebar">
+                <div class="card" style="margin-bottom: 16px;">
+                    <div class="card-body" style="padding: 18px; gap: 12px;">
+                        <h2 style="margin: 0; font-size: 1.08rem;">Kontak &amp; Lokasi</h2>
+
+                        @if ($umkm->kontak_mode === 'whatsapp' && filled($umkm->wa_nomor))
+                            <a
+                                href="https://wa.me/{{ $umkm->wa_nomor }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="btn btn-whatsapp"
+                                style="width: 100%;"
+                            >
+                                Chat WhatsApp ({{ $umkm->wa_nomor }})
+                            </a>
+                        @elseif ($umkm->kontak_mode === 'via_kelurahan' && filled($kontakKelurahan))
+                            <a
+                                href="https://wa.me/{{ $kontakKelurahan }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="btn btn-whatsapp"
+                                style="width: 100%;"
+                            >
+                                Hubungi via Kelurahan ({{ $kontakKelurahan }})
+                            </a>
+                        @elseif ($umkm->kontak_mode === 'lokasi_saja')
+                            <span class="badge" style="justify-content: center; padding: 8px 12px;">
+                                Kunjungi langsung lokasi usaha
+                            </span>
+                        @endif
+
+                        @if ($umkm->maps_url)
+                            <a
+                                href="{{ $umkm->maps_url }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="btn btn-secondary"
+                                style="width: 100%;"
+                            >
+                                Buka di Google Maps
+                            </a>
+                        @endif
+
+                        @if ($umkm->menu_pdf_url)
+                            <a
+                                href="{{ $umkm->menu_pdf_url }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="btn btn-secondary"
+                                style="width: 100%;"
+                            >
+                                Lihat Menu PDF
+                            </a>
+                        @endif
+                    </div>
+                </div>
+
                 <div class="qr-box">
                     <h2 style="margin: 0; font-size: 1.05rem;">Kode QR Menu Tetap</h2>
-                    <div class="qr-svg-wrap" aria-label="QR Code {{ $umkm->nama }}">
+                    <div class="qr-svg-wrap" aria-label="QR Code {{ $namaTampil }}">
                         {!! $qrSvg !!}
                     </div>
                     <div style="font-size: 0.85rem; color: var(--text-secondary); word-break: break-all;">

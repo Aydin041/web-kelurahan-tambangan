@@ -43,7 +43,7 @@ class PublikDanQrTest extends TestCase
 
         Proker::create([
             'slug' => 'proker-umkm-digital',
-            'judul' => 'Pendampingan Digital UMKM',
+            'judul' => 'Pendampingan Digital UMKM (Contoh)',
             'kategori' => 'ekonomi',
             'ringkasan' => 'Membantu warga membuat QR menu.',
             'tujuan' => 'Meningkatkan visibilitas usaha.',
@@ -58,6 +58,7 @@ class PublikDanQrTest extends TestCase
         $response->assertSee('Warung Tayang');
         $response->assertDontSee('Warung Draf Rahasia');
         $response->assertSee('Pendampingan Digital UMKM');
+        $response->assertDontSee('(Contoh)');
         $response->assertSee('https://keltambangan.semarangkota.go.id');
         $response->assertSee('https://keltambangan.semarangkota.go.id/umkm');
         $response->assertSee('Pas foto 4x6');

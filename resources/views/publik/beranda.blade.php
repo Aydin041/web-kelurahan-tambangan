@@ -3,13 +3,30 @@
 @section('judul', 'Portal UMKM & Pendamping Digital Kelurahan Tambangan')
 
 @section('konten')
-<section class="hero">
-    <div class="container">
-        <span class="hero-eyebrow">Kelurahan Tambangan · Mijen, Kota Semarang</span>
-        <h1>Direktori UMKM &amp; QR Menu Tetap Kelurahan Tambangan</h1>
-        <p>
-            Temukan usaha mikro warga Tambangan beserta menu, harga, jam buka, dan lokasi usahanya.
-            Setiap UMKM memiliki kode QR beralamat tetap agar kartu QR cetak tidak perlu diganti saat menu diperbarui.
+@php
+    $adaHeroFoto = file_exists(public_path('img/dummy/hero.jpg'));
+@endphp
+
+<section class="hero-foto">
+    @if ($adaHeroFoto)
+        <img
+            src="{{ asset('img/dummy/hero.jpg') }}"
+            alt="Suasana usaha warga Kelurahan Tambangan"
+            width="1400"
+            height="933"
+            decoding="async"
+            class="hero-bg-img"
+        >
+    @endif
+    <div class="hero-overlay" aria-hidden="true"></div>
+
+    <div class="container hero-content">
+        <span class="hero-chip">Kelurahan Tambangan · Mijen, Kota Semarang</span>
+        <h1>
+            Direktori <span class="hero-accent">UMKM</span> &amp; QR Menu Tetap Kelurahan Tambangan
+        </h1>
+        <p class="hero-tagline">
+            Temukan usaha mikro warga Tambangan lengkap dengan daftar menu, harga, jam buka, dan alamat QR tetap yang tidak perlu dicetak ulang.
         </p>
         <div class="hero-actions">
             <a href="{{ route('umkm.index') }}" class="btn btn-primary">
@@ -19,39 +36,37 @@
                 href="https://keltambangan.semarangkota.go.id"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn btn-secondary"
+                class="btn btn-outline-light"
             >
                 Situs Resmi Kelurahan
             </a>
         </div>
-
-        <div class="hero-stats">
-            <div class="stat-box">
-                <div class="stat-value">{{ $jumlahUmkm }}</div>
-                <div class="stat-label">UMKM Tayang</div>
-            </div>
-            <div class="stat-box">
-                <div class="stat-value">{{ $jumlahProker }}</div>
-                <div class="stat-label">Proker Pendampingan</div>
-            </div>
-            <div class="stat-box">
-                <div class="stat-value">QR Tetap</div>
-                <div class="stat-label">Alamat /m/kode</div>
-            </div>
-            <div class="stat-box">
-                <div class="stat-value">KKN 38</div>
-                <div class="stat-label">Unwahas Kelompok 15</div>
-            </div>
-        </div>
     </div>
 </section>
 
-<section class="section">
+<div class="container hero-summary-wrap">
+    <div class="hero-summary-row" aria-label="Ringkasan portal UMKM">
+        <div class="summary-card">
+            <div class="stat-value">{{ $jumlahUmkm }}</div>
+            <div class="stat-label">UMKM Tayang</div>
+        </div>
+        <div class="summary-card">
+            <div class="stat-value">{{ $jumlahKategori }}</div>
+            <div class="stat-label">Kategori Usaha</div>
+        </div>
+        <div class="summary-card">
+            <div class="stat-value">{{ $jumlahProker }}</div>
+            <div class="stat-label">Proker Pendampingan</div>
+        </div>
+    </div>
+</div>
+
+<section class="section section-white">
     <div class="container">
         <div class="section-header">
             <div>
                 <h2 class="section-title">UMKM Unggulan Kelurahan Tambangan</h2>
-                <p class="section-subtitle">Usaha warga yang telah terdata dan siap dikunjungi atau dipesan.</p>
+                <p class="section-subtitle">Usaha warga yang telah terdata dan siap dikunjungi atau dipesan langsung.</p>
             </div>
             <a href="{{ route('umkm.index') }}" class="btn btn-secondary btn-sm">
                 Lihat Semua UMKM
@@ -76,14 +91,14 @@
     </div>
 </section>
 
-<section class="section" style="padding-top: 0;">
+<section class="section section-cream">
     <div class="container">
         <div class="grid-2">
             <div class="info-panel">
-                <h2 class="section-title" style="margin-bottom: 8px;">Informasi Layanan Resmi &amp; Syarat IUMK</h2>
-                <p style="margin: 0 0 10px; color: var(--text-secondary);">
+                <h2 class="section-title" style="margin-bottom: 10px;">Layanan Resmi &amp; Syarat IUMK</h2>
+                <p style="margin: 0 0 12px; color: var(--text-secondary);">
                     Berita kelurahan, layanan kependudukan, dan profil kelembagaan tetap tersedia di situs resmi Kelurahan Tambangan.
-                    Untuk pengurusan Izin Usaha Mikro dan Kecil (IUMK), warga dapat menyiapkan berkas berikut:
+                    Untuk mengurus Izin Usaha Mikro dan Kecil (IUMK), warga dapat menyiapkan berkas berikut:
                 </p>
                 <ul>
                     <li>Surat pengantar RT / RW / Kelurahan</li>
@@ -113,9 +128,9 @@
             </div>
 
             <div class="card">
-                <div class="card-body">
+                <div class="card-body" style="padding: 20px;">
                     <h2 class="section-title" style="margin-bottom: 4px;">Cuplikan Program Kerja KKN</h2>
-                    <p class="section-subtitle" style="margin: 0 0 10px;">
+                    <p class="section-subtitle" style="margin: 0 0 14px;">
                         Kegiatan pendampingan digital dan pemberdayaan masyarakat di Kelurahan Tambangan.
                     </p>
                     @if ($prokerCuplikan->isEmpty())
@@ -123,14 +138,15 @@
                             Belum ada cuplikan proker yang ditayangkan.
                         </p>
                     @else
-                        <div style="display: flex; flex-direction: column; gap: 12px;">
+                        <div class="proker-list">
                             @foreach ($prokerCuplikan as $proker)
-                                <div style="padding-bottom: 10px; border-bottom: 1px solid var(--border-card);">
+                                @php
+                                    $judulProker = trim(str_replace('(Contoh)', '', $proker->judul));
+                                @endphp
+                                <div class="proker-item">
                                     <span class="badge badge-accent">{{ $proker->labelKategori() }}</span>
-                                    <h3 style="margin: 6px 0 4px; font-size: 1rem;">{{ $proker->judul }}</h3>
-                                    <p style="margin: 0; font-size: 0.9rem; color: var(--text-secondary);">
-                                        {{ $proker->ringkasan }}
-                                    </p>
+                                    <h3>{{ $judulProker }}</h3>
+                                    <p>{{ $proker->ringkasan }}</p>
                                 </div>
                             @endforeach
                         </div>

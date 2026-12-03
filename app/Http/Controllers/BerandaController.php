@@ -14,6 +14,7 @@ class BerandaController extends Controller
             'umkmUnggulan' => Umkm::tayang()->withCount('produk')->latest()->limit(6)->get(),
             'prokerCuplikan' => Proker::tayang()->orderBy('urutan')->limit(3)->get(),
             'jumlahUmkm' => Umkm::tayang()->count(),
+            'jumlahKategori' => count(Umkm::KATEGORI),
             'jumlahProker' => Proker::tayang()->count(),
         ]);
     }
