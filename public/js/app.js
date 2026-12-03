@@ -27,4 +27,30 @@ document.addEventListener('DOMContentLoaded', () => {
         perbaruiKontakField();
         kontakSelect.addEventListener('change', perbaruiKontakField);
     }
+
+    const modal = document.getElementById('galeri-modal');
+    const modalImg = document.getElementById('galeri-modal-img');
+    const modalTitle = document.getElementById('galeri-modal-title');
+    const modalClose = document.getElementById('galeri-modal-close');
+
+    if (modal && modalImg && modalTitle) {
+        document.querySelectorAll('[data-zoom-src]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const src = btn.getAttribute('data-zoom-src');
+                if (!src) return;
+                modalImg.src = src;
+                modalImg.alt = btn.getAttribute('data-zoom-title') || '';
+                modalTitle.textContent = btn.getAttribute('data-zoom-title') || '';
+                modal.showModal();
+            });
+        });
+
+        if (modalClose) {
+            modalClose.addEventListener('click', () => modal.close());
+        }
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) modal.close();
+        });
+    }
 });

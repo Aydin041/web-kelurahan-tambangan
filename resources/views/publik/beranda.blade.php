@@ -145,10 +145,19 @@
                                 @endphp
                                 <div class="proker-item">
                                     <span class="badge badge-accent">{{ $proker->labelKategori() }}</span>
-                                    <h3>{{ $judulProker }}</h3>
+                                    <h3>
+                                        <a href="{{ route('masyarakat.show', $proker->slug) }}" style="color: var(--text-primary); text-decoration: none;">
+                                            {{ $judulProker }}
+                                        </a>
+                                    </h3>
                                     <p>{{ $proker->ringkasan }}</p>
                                 </div>
                             @endforeach
+                        </div>
+                        <div style="margin-top: 14px;">
+                            <a href="{{ route('masyarakat.index') }}" class="btn btn-secondary btn-sm">
+                                Lihat Semua Proker
+                            </a>
                         </div>
                     @endif
                 </div>

@@ -32,6 +32,12 @@
                 <a href="{{ route('umkm.index') }}" class="nav-link {{ request()->routeIs('umkm.*') ? 'is-active' : '' }}">
                     Direktori UMKM
                 </a>
+                <a href="{{ route('masyarakat.index') }}" class="nav-link {{ request()->routeIs('masyarakat.*') ? 'is-active' : '' }}">
+                    Masyarakat
+                </a>
+                <a href="{{ route('galeri.index') }}" class="nav-link {{ request()->routeIs('galeri.*') ? 'is-active' : '' }}">
+                    Galeri
+                </a>
                 <a
                     href="https://keltambangan.semarangkota.go.id"
                     target="_blank"

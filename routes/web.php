@@ -10,6 +10,8 @@ use App\Http\Controllers\Admin\UmkmController;
 use App\Http\Controllers\Admin\UmkmProdukController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\BerandaController;
+use App\Http\Controllers\GaleriPublikController;
+use App\Http\Controllers\MasyarakatController;
 use App\Http\Controllers\QrController;
 use App\Http\Controllers\UmkmPublikController;
 use Illuminate\Support\Facades\Route;
@@ -20,6 +22,9 @@ Route::get('/umkm', [UmkmPublikController::class, 'index'])->name('umkm.index');
 Route::get('/umkm/{slug}', [UmkmPublikController::class, 'show'])->name('umkm.show');
 Route::get('/umkm/{slug}/cetak-qr', [UmkmPublikController::class, 'cetakQr'])->name('umkm.cetak-qr');
 Route::get('/m/{kode}', QrController::class)->name('qr.redirect');
+Route::get('/masyarakat', [MasyarakatController::class, 'index'])->name('masyarakat.index');
+Route::get('/masyarakat/{slug}', [MasyarakatController::class, 'show'])->name('masyarakat.show');
+Route::get('/galeri', [GaleriPublikController::class, 'index'])->name('galeri.index');
 
 // Autentikasi admin
 Route::get('/masuk', [LoginController::class, 'create'])->name('login');
