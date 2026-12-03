@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Aspirasi;
 use App\Models\Galeri;
 use App\Models\KategoriUmkm;
 use App\Models\Pengaturan;
@@ -317,6 +318,36 @@ class DummyDataSeeder extends Seeder
                 'tanggal_kegiatan' => '2026-12-03',
                 'status' => 'tayang',
                 'is_dummy' => true,
+            ]);
+        }
+
+        Aspirasi::where('pesan', 'like', '[DUMMY]%')->delete();
+
+        $daftarAspirasi = [
+            [
+                'nama' => 'Warga Contoh 1',
+                'rw' => '02',
+                'kategori' => 'Usaha dan UMKM',
+                'pesan' => '[DUMMY] Mohon pendampingan pembuatan QR menu untuk warung di RW 02.',
+                'status' => 'baru',
+            ],
+            [
+                'nama' => 'Warga Contoh 2',
+                'rw' => '04',
+                'kategori' => 'Kebersihan dan lingkungan',
+                'pesan' => '[DUMMY] Usulan jadwal pengangkutan sampah terpilah setiap akhir pekan.',
+                'status' => 'dibaca',
+            ],
+        ];
+
+        foreach ($daftarAspirasi as $aspirasiItem) {
+            Aspirasi::create([
+                'nama' => $aspirasiItem['nama'],
+                'rw' => $aspirasiItem['rw'],
+                'kategori' => $aspirasiItem['kategori'],
+                'pesan' => $aspirasiItem['pesan'],
+                'status' => $aspirasiItem['status'],
+                'ip_hash' => Aspirasi::buatIpHash('127.0.0.1'),
             ]);
         }
     }

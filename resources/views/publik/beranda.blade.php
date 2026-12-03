@@ -3,14 +3,10 @@
 @section('judul', 'Portal UMKM & Pendamping Digital Kelurahan Tambangan')
 
 @section('konten')
-@php
-    $adaHeroFoto = file_exists(public_path('img/dummy/hero.jpg'));
-@endphp
-
 <section class="hero-foto">
-    @if ($adaHeroFoto)
+    @if (! empty($heroFotoUrl))
         <img
-            src="{{ asset('img/dummy/hero.jpg') }}"
+            src="{{ $heroFotoUrl }}"
             alt="Suasana usaha warga Kelurahan Tambangan"
             width="1400"
             height="933"
