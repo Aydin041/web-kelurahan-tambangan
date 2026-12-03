@@ -1,9 +1,11 @@
 <?php
 
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\GaleriController;
 use App\Http\Controllers\Admin\KategoriUmkmController;
 use App\Http\Controllers\Admin\PengaturanController;
 use App\Http\Controllers\Admin\PenggunaController;
+use App\Http\Controllers\Admin\ProkerController;
 use App\Http\Controllers\Admin\UmkmController;
 use App\Http\Controllers\Admin\UmkmProdukController;
 use App\Http\Controllers\Auth\LoginController;
@@ -54,6 +56,24 @@ Route::prefix('admin')
             Route::put('/kategori/{kategori}', [KategoriUmkmController::class, 'update'])->name('kategori.update');
             Route::patch('/kategori/{kategori}/status', [KategoriUmkmController::class, 'toggleStatus'])->name('kategori.toggle');
             Route::delete('/kategori/{kategori}', [KategoriUmkmController::class, 'destroy'])->name('kategori.destroy');
+        });
+
+        Route::middleware('can:proker.kelola')->group(function (): void {
+            Route::get('/proker', [ProkerController::class, 'index'])->name('proker.index');
+            Route::get('/proker/buat', [ProkerController::class, 'create'])->name('proker.create');
+            Route::post('/proker', [ProkerController::class, 'store'])->name('proker.store');
+            Route::get('/proker/{proker}/ubah', [ProkerController::class, 'edit'])->name('proker.edit');
+            Route::put('/proker/{proker}', [ProkerController::class, 'update'])->name('proker.update');
+            Route::delete('/proker/{proker}', [ProkerController::class, 'destroy'])->name('proker.destroy');
+        });
+
+        Route::middleware('can:galeri.kelola')->group(function (): void {
+            Route::get('/galeri', [GaleriController::class, 'index'])->name('galeri.index');
+            Route::get('/galeri/buat', [GaleriController::class, 'create'])->name('galeri.create');
+            Route::post('/galeri', [GaleriController::class, 'store'])->name('galeri.store');
+            Route::get('/galeri/{galeri}/ubah', [GaleriController::class, 'edit'])->name('galeri.edit');
+            Route::put('/galeri/{galeri}', [GaleriController::class, 'update'])->name('galeri.update');
+            Route::delete('/galeri/{galeri}', [GaleriController::class, 'destroy'])->name('galeri.destroy');
         });
 
         Route::middleware('can:pengguna.kelola')->group(function (): void {

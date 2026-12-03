@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Str;
 
 class Proker extends Model
 {
@@ -20,6 +21,11 @@ class Proker extends Model
         'komunitas' => 'Komunitas',
         'perumahan' => 'Perumahan',
         'ekonomi' => 'Ekonomi',
+    ];
+
+    public const STATUS = [
+        'draf' => 'Draf',
+        'tayang' => 'Tayang',
     ];
 
     protected $fillable = [
@@ -60,6 +66,43 @@ class Proker extends Model
     public function labelKategori(): string
     {
         return self::KATEGORI[$this->kategori] ?? ucfirst($this->kategori);
+    }
+
+    public function labelStatus(): string
+    {
+        return self::STATUS[$this->status] ?? ucfirst($this->status);
+    }
+
+    public static function generateSlugUnik(string $judul, ?int $ignoreId = null): string
+    {
+        $dasar = Str::slug($judul) ?: 'proker';
+        $slug = $dasar;
+        $urutan = 2;
+
+        while (
+            static::where('slug', $slug)
+                ->when($ignoreId, fn (Builder $q) => $q->where('id', '!=', $ignoreId))
+                ->exists()
+        ) {
+            $slug = "{$dasar}-{$urutan}";
+            $urutan++;
+        }
+
+        return $slug;
+    }
+
+    public function inisial(): string
+    {
+        $kata = preg_split('/\s+/', trim($this->judul)) ?: [];
+        $inisial = '';
+
+        foreach (array_slice($kata, 0, 2) as $bagian) {
+            if ($bagian !== '') {
+                $inisial .= mb_strtoupper(mb_substr($bagian, 0, 1));
+            }
+        }
+
+        return $inisial !== '' ? $inisial : 'P';
     }
 
     public function fotoUrl(): ?string

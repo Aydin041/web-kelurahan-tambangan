@@ -39,6 +39,16 @@
                         Kategori
                     </a>
                 @endcan
+                @can('proker.kelola')
+                    <a href="{{ route('admin.proker.index') }}" class="nav-link {{ request()->routeIs('admin.proker.*') ? 'is-active' : '' }}">
+                        Proker
+                    </a>
+                @endcan
+                @can('galeri.kelola')
+                    <a href="{{ route('admin.galeri.index') }}" class="nav-link {{ request()->routeIs('admin.galeri.*') ? 'is-active' : '' }}">
+                        Galeri
+                    </a>
+                @endcan
                 @can('pengguna.kelola')
                     <a href="{{ route('admin.pengguna.index') }}" class="nav-link {{ request()->routeIs('admin.pengguna.*') ? 'is-active' : '' }}">
                         Pengguna
