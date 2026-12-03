@@ -31,7 +31,7 @@ Masa aktif situs maksimal 3 bulan, lalu diserahkan ke kelurahan. Karena itu sist
 
 - Autentikasi memakai `Auth` bawaan Laravel dengan controller sendiri (tanpa Breeze/Jetstream, karena keduanya membutuhkan Node).
 - Unggahan disimpan di disk `uploads` dengan root `public_path('uploads')`, sehingga tidak butuh `storage:link` (sering tidak tersedia di shared hosting). Aturan unggahan: jpg, jpeg, png, webp; maksimal 2 MB; nama file diacak.
-- QR dibuat di server dengan `bacon/qr-code` berformat SVG (tanpa ekstensi Imagick dan tanpa layanan pihak ketiga). Agen memeriksa versi yang cocok dengan PHP lokal.
+- QR dibuat di server dengan `bacon/bacon-qr-code` berformat SVG (tanpa ekstensi Imagick dan tanpa layanan pihak ketiga). Agen memeriksa versi yang cocok dengan PHP lokal.
 - Font Plus Jakarta Sans dari Google Fonts dengan cadangan `system-ui`. Ikon memakai Font Awesome 6 dari CDN atau SVG inline.
 - Seluruh konfigurasi rahasia ada di `.env`, dan `.env` tidak di-commit.
 
