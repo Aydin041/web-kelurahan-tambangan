@@ -15,6 +15,15 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'aktif' => PastikanAkunAktif::class,
         ]);
+
+        $trustedProxies = env('TRUSTED_PROXIES');
+        if (is_string($trustedProxies) && trim($trustedProxies) !== '') {
+            $proxies = trim($trustedProxies) === '*'
+                ? '*'
+                : array_map('trim', explode(',', $trustedProxies));
+
+            $middleware->trustProxies(at: $proxies);
+        }
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //
