@@ -14,9 +14,9 @@ function renderHomeView() {
             Selamat datang di pusat layanan dan publikasi informasi terpadu Kelurahan Tambangan, Kecamatan Mijen, Kota Semarang. Kami hadir mewujudkan pelayanan administrasi prima, keterbukaan informasi, dan penguatan potensi ekonomi serta gotong royong warga.
           </p>
           <div class="hero-cta">
-            <button class="btn btn-gold" onclick="navigateTo('layanan')"><i class="fas fa-file-invoice"></i> Lihat Panduan Layanan</button>
-            <button class="btn btn-outline-white" onclick="navigateTo('profil')"><i class="fas fa-compass"></i> Jelajahi Profil Tambangan</button>
-            <button class="btn btn-outline-white" onclick="navigateTo('umkm')"><i class="fas fa-store"></i> Direktori UMKM Warga</button>
+            <button class="btn btn-gold" onclick="navigateTo('umkm')"><i class="fas fa-store"></i> Direktori UMKM Warga</button>
+            <button class="btn btn-outline-white" onclick="navigateTo('galeri')"><i class="fas fa-images"></i> Galeri Kegiatan</button>
+            <a href="https://keltambangan.semarangkota.go.id/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-white"><i class="fas fa-external-link-alt"></i> Web Resmi Pemkot</a>
           </div>
         </div>
 
@@ -133,7 +133,7 @@ function renderHomeView() {
         </div>
 
         <div style="text-align:center; margin-top:36px;">
-          <button class="btn btn-primary" onclick="navigateTo('layanan')">Lihat Seluruh Panduan Layanan (6+ Format) <i class="fas fa-arrow-right"></i></button>
+          <a href="https://keltambangan.semarangkota.go.id/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Akses Layanan Resmi di Web Pemkot Tambangan <i class="fas fa-external-link-alt"></i></a>
         </div>
       </div>
     </section>
@@ -147,8 +147,7 @@ function renderHomeView() {
             <h2 class="section-title" style="margin-bottom:0;">Warta & Berita Terkini</h2>
           </div>
           <div style="display:flex; gap:10px;">
-            <button class="btn btn-secondary" onclick="navigateTo('berita')">Arsip Berita</button>
-            <button class="btn btn-secondary" onclick="navigateTo('pengumuman')">Papan Pengumuman</button>
+            <a href="https://keltambangan.semarangkota.go.id/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Berita Resmi di Web Pemkot <i class="fas fa-external-link-alt"></i></a>
           </div>
         </div>
 

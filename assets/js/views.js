@@ -17,8 +17,6 @@ function renderPublicLayout(subView) {
 
         <ul class="nav-menu">
           <li class="nav-item"><a href="javascript:void(0)" onclick="navigateTo('home')" class="${subView === 'home' ? 'active' : ''}">Beranda</a></li>
-          <li class="nav-item"><a href="javascript:void(0)" onclick="navigateTo('layanan')" class="${subView === 'layanan' ? 'active' : ''}">Layanan</a></li>
-          <li class="nav-item"><a href="javascript:void(0)" onclick="navigateTo('agenda')" class="${subView === 'agenda' ? 'active' : ''}">Agenda</a></li>
           <li class="nav-item"><a href="javascript:void(0)" onclick="navigateTo('umkm')" class="${subView === 'umkm' || subView === 'detail_umkm' ? 'active' : ''}">UMKM</a></li>
           <li class="nav-item"><a href="javascript:void(0)" onclick="navigateTo('galeri')" class="${subView === 'galeri' ? 'active' : ''}">Galeri</a></li>
           
@@ -66,19 +64,14 @@ function renderPublicLayout(subView) {
       <div id="mobile-nav-drawer" style="display:none; background:#fff; border-top:1px solid var(--color-border); padding:16px 24px; box-shadow:var(--shadow-md);">
         <div style="display:flex; flex-direction:column; gap:6px;">
           <a href="javascript:void(0)" onclick="navigateTo('home'); toggleMobileNav();" style="padding:8px 0; font-weight:600; color:var(--color-navy); border-bottom:1px solid #F1F5F9; text-decoration:none;">Beranda</a>
-          <a href="javascript:void(0)" onclick="navigateTo('profil'); toggleMobileNav();" style="padding:8px 0; font-weight:600; color:var(--color-navy); border-bottom:1px solid #F1F5F9; text-decoration:none;">Profil Kelurahan</a>
-          <a href="javascript:void(0)" onclick="navigateTo('pemerintahan'); toggleMobileNav();" style="padding:8px 0; font-weight:600; color:var(--color-navy); border-bottom:1px solid #F1F5F9; text-decoration:none;">Pemerintahan</a>
-          <a href="javascript:void(0)" onclick="navigateTo('layanan'); toggleMobileNav();" style="padding:8px 0; font-weight:600; color:var(--color-navy); border-bottom:1px solid #F1F5F9; text-decoration:none;">Layanan Administrasi</a>
-          <a href="javascript:void(0)" onclick="navigateTo('berita'); toggleMobileNav();" style="padding:8px 0; font-weight:600; color:var(--color-navy); border-bottom:1px solid #F1F5F9; text-decoration:none;">Berita</a>
-          <a href="javascript:void(0)" onclick="navigateTo('pengumuman'); toggleMobileNav();" style="padding:8px 0; font-weight:600; color:var(--color-navy); border-bottom:1px solid #F1F5F9; text-decoration:none;">Pengumuman</a>
-          <a href="javascript:void(0)" onclick="navigateTo('agenda'); toggleMobileNav();" style="padding:8px 0; font-weight:600; color:var(--color-navy); border-bottom:1px solid #F1F5F9; text-decoration:none;">Agenda Kegiatan</a>
           <a href="javascript:void(0)" onclick="navigateTo('umkm'); toggleMobileNav();" style="padding:8px 0; font-weight:600; color:var(--color-navy); border-bottom:1px solid #F1F5F9; text-decoration:none;">Direktori UMKM</a>
+          <a href="javascript:void(0)" onclick="navigateTo('galeri'); toggleMobileNav();" style="padding:8px 0; font-weight:600; color:var(--color-navy); border-bottom:1px solid #F1F5F9; text-decoration:none;">Galeri Dokumentasi</a>
           <a href="javascript:void(0)" onclick="navigateTo('lingkungan'); toggleMobileNav();" style="padding:8px 0; font-weight:600; color:var(--color-navy); border-bottom:1px solid #F1F5F9; text-decoration:none;">Lingkungan & Sampah</a>
           <a href="javascript:void(0)" onclick="navigateTo('kesehatan'); toggleMobileNav();" style="padding:8px 0; font-weight:600; color:var(--color-navy); border-bottom:1px solid #F1F5F9; text-decoration:none;">Kesehatan & Posyandu</a>
           <a href="javascript:void(0)" onclick="navigateTo('pendidikan'); toggleMobileNav();" style="padding:8px 0; font-weight:600; color:var(--color-navy); border-bottom:1px solid #F1F5F9; text-decoration:none;">Pendidikan & Keagamaan</a>
           <a href="javascript:void(0)" onclick="navigateTo('olahraga'); toggleMobileNav();" style="padding:8px 0; font-weight:600; color:var(--color-navy); border-bottom:1px solid #F1F5F9; text-decoration:none;">Olahraga & Komunitas</a>
-          <a href="javascript:void(0)" onclick="navigateTo('galeri'); toggleMobileNav();" style="padding:8px 0; font-weight:600; color:var(--color-navy); border-bottom:1px solid #F1F5F9; text-decoration:none;">Galeri Dokumentasi</a>
           <a href="javascript:void(0)" onclick="navigateTo('kontak'); toggleMobileNav();" style="padding:8px 0; font-weight:600; color:var(--color-navy); border-bottom:1px solid #F1F5F9; text-decoration:none;">Kontak & Lokasi</a>
+          <a href="https://keltambangan.semarangkota.go.id/" target="_blank" rel="noopener noreferrer" style="padding:8px 0; font-weight:600; color:var(--color-blue-support); border-bottom:1px solid #F1F5F9; text-decoration:none;"><i class="fas fa-external-link-alt"></i> Web Pemkot</a>
           <a href="javascript:void(0)" onclick="navigateTo('admin_dashboard'); toggleMobileNav();" style="padding:8px 0; font-weight:700; color:var(--color-gold); text-decoration:none;"><i class="fas fa-lock"></i> Masuk Dashboard Staf</a>
         </div>
       </div>
@@ -108,21 +101,20 @@ function renderPublicLayout(subView) {
             <h4>Navigasi Utama</h4>
             <ul class="footer-links">
               <li><a href="javascript:void(0)" onclick="navigateTo('home')">Beranda</a></li>
-              <li><a href="javascript:void(0)" onclick="navigateTo('profil')">Profil Kelurahan</a></li>
-              <li><a href="javascript:void(0)" onclick="navigateTo('pemerintahan')">Struktur Pemerintahan</a></li>
-              <li><a href="javascript:void(0)" onclick="navigateTo('layanan')">Layanan Administrasi</a></li>
               <li><a href="javascript:void(0)" onclick="navigateTo('umkm')">Direktori UMKM Warga</a></li>
+              <li><a href="javascript:void(0)" onclick="navigateTo('galeri')">Galeri Dokumentasi</a></li>
+              <li><a href="javascript:void(0)" onclick="navigateTo('kontak')">Kontak & Aspirasi</a></li>
+              <li><a href="https://keltambangan.semarangkota.go.id/" target="_blank" rel="noopener noreferrer">Web Resmi Pemkot</a></li>
             </ul>
           </div>
 
           <div class="footer-col">
             <h4>Informasi Warga</h4>
             <ul class="footer-links">
-              <li><a href="javascript:void(0)" onclick="navigateTo('berita')">Warta Berita</a></li>
-              <li><a href="javascript:void(0)" onclick="navigateTo('pengumuman')">Pengumuman Resmi</a></li>
-              <li><a href="javascript:void(0)" onclick="navigateTo('agenda')">Agenda Kegiatan</a></li>
               <li><a href="javascript:void(0)" onclick="navigateTo('lingkungan')">Lingkungan & Sampah</a></li>
               <li><a href="javascript:void(0)" onclick="navigateTo('kesehatan')">Kesehatan & Posyandu</a></li>
+              <li><a href="javascript:void(0)" onclick="navigateTo('pendidikan')">Pendidikan & Keagamaan</a></li>
+              <li><a href="javascript:void(0)" onclick="navigateTo('olahraga')">Olahraga & Komunitas</a></li>
             </ul>
           </div>
 
@@ -140,8 +132,6 @@ function renderPublicLayout(subView) {
         <div class="footer-bottom">
           <div>&copy; 2026 Pemerintah Kelurahan Tambangan, Kec. Mijen, Kota Semarang. Seluruh Hak Cipta Dilindungi.</div>
           <div style="display:flex; gap:16px;">
-            <a href="javascript:void(0)" onclick="navigateTo('profil')" style="color:#94A3B8; text-decoration:none;">Visi & Misi</a>
-            <a href="javascript:void(0)" onclick="navigateTo('layanan')" style="color:#94A3B8; text-decoration:none;">Panduan Pelayanan</a>
             <a href="javascript:void(0)" onclick="navigateTo('admin_workflow')" style="color:#94A3B8; text-decoration:none;">Alur Transparansi Konten</a>
           </div>
         </div>
