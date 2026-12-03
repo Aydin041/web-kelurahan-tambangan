@@ -293,7 +293,7 @@ body {
   align-items: center;
   justify-content: center;
   color: var(--color-gold);
-  box-shadow: 0 4px 10px rgba(10, 20, 49, 0.2);
+  box-shadow: 0 4px 10px rgba(69, 10, 10, 0.2);
 }
 .brand-titles h1 {
   font-size: 1.15rem;
@@ -378,7 +378,7 @@ body {
 /* Hero Section */
 .hero-section {
   position: relative;
-  background: linear-gradient(135deg, rgba(10, 20, 49, 0.94), rgba(36, 91, 128, 0.88)), url('../img/hero_bg.jpg') center/cover no-repeat;
+  background: linear-gradient(135deg, rgba(69, 10, 10, 0.94), rgba(127, 29, 29, 0.88)), url('../img/hero_bg.jpg') center/cover no-repeat;
   color: #fff;
   padding: 80px 0 90px;
   overflow: hidden;
@@ -655,7 +655,7 @@ body {
 .gallery-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(10, 20, 49, 0.92) 0%, rgba(10, 20, 49, 0.15) 60%);
+  background: linear-gradient(to top, rgba(69, 10, 10, 0.92) 0%, rgba(69, 10, 10, 0.15) 60%);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -786,7 +786,7 @@ body {
   margin-bottom: 2px;
 }
 .admin-nav-item:hover, .admin-nav-item.active {
-  background: rgba(36, 91, 128, 0.35);
+  background: rgba(127, 29, 29, 0.35);
   color: #fff;
   border-left: 3px solid var(--color-gold);
 }
@@ -892,7 +892,7 @@ body {
 .form-control:focus {
   outline: none;
   border-color: var(--color-blue-support);
-  box-shadow: 0 0 0 3px rgba(36, 91, 128, 0.15);
+  box-shadow: 0 0 0 3px rgba(127, 29, 29, 0.15);
 }
 
 /* Responsive Styles */
@@ -935,7 +935,7 @@ body {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(10, 20, 49, 0.7);
+  background: rgba(69, 10, 10, 0.7);
   backdrop-filter: blur(4px);
   z-index: 2500;
   display: none;
@@ -951,7 +951,7 @@ body {
   border-radius: var(--radius-lg);
   max-width: 600px;
   width: 100%;
-  box-shadow: 0 25px 50px -12px rgba(10, 20, 49, 0.35);
+  box-shadow: 0 25px 50px -12px rgba(69, 10, 10, 0.35);
   overflow: hidden;
   animation: modalIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
   position: relative;
@@ -960,4 +960,37 @@ body {
 @keyframes modalIn {
   from { opacity: 0; transform: scale(0.95) translateY(12px); }
   to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+
+/* === Glassmorphism Modern UI Enhancement === */
+.navbar {
+  background: rgba(255, 255, 255, 0.82) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+.quick-card {
+  background: rgba(255, 255, 255, 0.14) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+}
+
+.admin-card, .umkm-card, .gallery-card, .service-card, .news-card, .stat-card {
+  background: rgba(255, 255, 255, 0.88) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.admin-sidebar {
+  background: linear-gradient(180deg, #450A0A 0%, #58111A 100%) !important;
+}
+
+.sidebar-nav-item.active {
+  background: rgba(255, 255, 255, 0.14) !important;
+  backdrop-filter: blur(8px);
+  border-left: 3px solid var(--color-gold);
 }
