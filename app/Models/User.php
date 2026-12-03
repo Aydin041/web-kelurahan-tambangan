@@ -48,4 +48,18 @@ class User extends Authenticatable
             'aktif' => 'boolean',
         ];
     }
+
+    /**
+     * Periksa apakah pengguna memiliki izin tertentu berdasarkan role dan status aktif.
+     */
+    public function hasPermission(string $permission): bool
+    {
+        if (! $this->aktif) {
+            return false;
+        }
+
+        $permissions = config("permissions.roles.{$this->role}", []);
+
+        return in_array($permission, $permissions, true);
+    }
 }
