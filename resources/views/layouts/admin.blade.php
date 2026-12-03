@@ -54,6 +54,11 @@
                         Aspirasi
                     </a>
                 @endcan
+                @can('log.lihat')
+                    <a href="{{ route('admin.log.index') }}" class="nav-link {{ request()->routeIs('admin.log.*') ? 'is-active' : '' }}">
+                        Log
+                    </a>
+                @endcan
                 @can('pengguna.kelola')
                     <a href="{{ route('admin.pengguna.index') }}" class="nav-link {{ request()->routeIs('admin.pengguna.*') ? 'is-active' : '' }}">
                         Pengguna

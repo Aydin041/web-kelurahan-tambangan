@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\AspirasiController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\GaleriController;
 use App\Http\Controllers\Admin\KategoriUmkmController;
+use App\Http\Controllers\Admin\LogAktivitasController;
 use App\Http\Controllers\Admin\PengaturanController;
 use App\Http\Controllers\Admin\PenggunaController;
 use App\Http\Controllers\Admin\ProkerController;
@@ -90,6 +91,10 @@ Route::prefix('admin')
             Route::get('/aspirasi/{aspirasi}', [AspirasiController::class, 'show'])->name('aspirasi.show');
             Route::patch('/aspirasi/{aspirasi}/selesai', [AspirasiController::class, 'selesai'])->name('aspirasi.selesai');
             Route::delete('/aspirasi/{aspirasi}', [AspirasiController::class, 'destroy'])->name('aspirasi.destroy');
+        });
+
+        Route::middleware('can:log.lihat')->group(function (): void {
+            Route::get('/log', LogAktivitasController::class)->name('log.index');
         });
 
         Route::middleware('can:pengguna.kelola')->group(function (): void {

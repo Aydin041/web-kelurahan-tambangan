@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
+use App\Models\LogAktivitas;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -25,6 +26,15 @@ class LoginController extends Controller
         $request->authenticate();
 
         $request->session()->regenerate();
+
+        $user = $request->user();
+        LogAktivitas::catat(
+            'masuk',
+            'users',
+            $user?->id,
+            'Masuk ke panel admin: '.($user?->name ?? 'Admin'),
+            $user?->id
+        );
 
         return redirect()->intended(route('admin.dashboard'));
     }

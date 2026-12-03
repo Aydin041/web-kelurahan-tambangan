@@ -2,12 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\MencatatAktivitas;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Aspirasi extends Model
 {
     use HasFactory;
+    use MencatatAktivitas;
 
     protected $table = 'aspirasi';
 
