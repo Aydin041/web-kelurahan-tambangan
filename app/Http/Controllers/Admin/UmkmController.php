@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\UmkmRequest;
+use App\Models\KategoriUmkm;
 use App\Models\Pengaturan;
 use App\Models\Umkm;
 use App\Services\QrService;
@@ -22,6 +23,7 @@ class UmkmController extends Controller
         $status = (string) $request->query('status', '');
 
         $daftarUmkm = Umkm::query()
+            ->with('kategori')
             ->withCount('produk')
             ->when($cari !== '', function ($query) use ($cari): void {
                 $query->where(function ($sub) use ($cari): void {
@@ -30,8 +32,8 @@ class UmkmController extends Controller
                         ->orWhere('kode', 'like', "%{$cari}%");
                 });
             })
-            ->when($kategori !== '' && array_key_exists($kategori, Umkm::KATEGORI), function ($query) use ($kategori): void {
-                $query->where('kategori', $kategori);
+            ->when($kategori !== '', function ($query) use ($kategori): void {
+                $query->where('kategori_id', $kategori);
             })
             ->when($status !== '' && array_key_exists($status, Umkm::STATUS), function ($query) use ($status): void {
                 $query->where('status', $status);
@@ -42,6 +44,7 @@ class UmkmController extends Controller
 
         return view('admin.umkm.index', [
             'daftarUmkm' => $daftarUmkm,
+            'daftarKategori' => KategoriUmkm::terurut()->get(),
             'cari' => $cari,
             'kategoriAktif' => $kategori,
             'statusAktif' => $status,
@@ -56,6 +59,7 @@ class UmkmController extends Controller
                 'status' => 'draf',
                 'persetujuan_pemilik' => false,
             ]),
+            'daftarKategori' => KategoriUmkm::aktif()->terurut()->get(),
             'qrSvg' => null,
             'kontakKelurahan' => Pengaturan::nilai('kontak_kelurahan'),
         ]);
@@ -76,7 +80,7 @@ class UmkmController extends Controller
                 ? $data['slug']
                 : Umkm::generateSlugUnik($data['nama']),
             'nama' => $data['nama'],
-            'kategori' => $data['kategori'],
+            'kategori_id' => $data['kategori_id'],
             'pemilik' => $data['pemilik'],
             'deskripsi' => $data['deskripsi'],
             'alamat' => $data['alamat'],
@@ -104,6 +108,11 @@ class UmkmController extends Controller
 
         return view('admin.umkm.form', [
             'umkm' => $umkm,
+            'daftarKategori' => KategoriUmkm::query()
+                ->where('aktif', true)
+                ->orWhere('id', $umkm->kategori_id)
+                ->terurut()
+                ->get(),
             'qrSvg' => $qrService->buatSvg($umkm->urlQr(), 180),
             'kontakKelurahan' => Pengaturan::nilai('kontak_kelurahan'),
         ]);
@@ -133,7 +142,7 @@ class UmkmController extends Controller
                 ? $data['slug']
                 : Umkm::generateSlugUnik($data['nama'], $umkm->id),
             'nama' => $data['nama'],
-            'kategori' => $data['kategori'],
+            'kategori_id' => $data['kategori_id'],
             'pemilik' => $data['pemilik'],
             'deskripsi' => $data['deskripsi'],
             'alamat' => $data['alamat'],

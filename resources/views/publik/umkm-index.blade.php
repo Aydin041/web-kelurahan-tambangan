@@ -41,12 +41,12 @@
                 >
                     Semua Kategori
                 </a>
-                @foreach (\App\Models\Umkm::KATEGORI as $kodeKategori => $labelKategori)
+                @foreach ($daftarKategori as $kategori)
                     <a
-                        href="{{ route('umkm.index', array_filter(['q' => $cari, 'kategori' => $kodeKategori])) }}"
-                        class="chip {{ $kategoriAktif === $kodeKategori ? 'is-active' : '' }}"
+                        href="{{ route('umkm.index', array_filter(['q' => $cari, 'kategori' => $kategori->slug])) }}"
+                        class="chip {{ $kategoriAktif === $kategori->slug ? 'is-active' : '' }}"
                     >
-                        {{ $labelKategori }}
+                        {{ $kategori->nama }}
                     </a>
                 @endforeach
             </div>

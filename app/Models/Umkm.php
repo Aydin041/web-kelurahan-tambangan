@@ -14,15 +14,6 @@ class Umkm extends Model
 
     protected $table = 'umkm';
 
-    public const KATEGORI = [
-        'kuliner' => 'Kuliner',
-        'kerajinan' => 'Kerajinan',
-        'daur_ulang' => 'Daur Ulang',
-        'jasa' => 'Jasa',
-        'pertanian' => 'Pertanian',
-        'lainnya' => 'Lainnya',
-    ];
-
     public const KONTAK_MODE = [
         'whatsapp' => 'WhatsApp Pemilik',
         'lokasi_saja' => 'Lokasi Saja',
@@ -39,7 +30,7 @@ class Umkm extends Model
         'kode',
         'slug',
         'nama',
-        'kategori',
+        'kategori_id',
         'pemilik',
         'deskripsi',
         'alamat',
@@ -62,6 +53,11 @@ class Umkm extends Model
             'persetujuan_pemilik' => 'boolean',
             'is_dummy' => 'boolean',
         ];
+    }
+
+    public function kategori(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(KategoriUmkm::class, 'kategori_id');
     }
 
     public function produk(): HasMany
@@ -117,7 +113,7 @@ class Umkm extends Model
 
     public function labelKategori(): string
     {
-        return self::KATEGORI[$this->kategori] ?? ucfirst($this->kategori);
+        return $this->kategori?->nama ?? 'Lainnya';
     }
 
     public function labelStatus(): string

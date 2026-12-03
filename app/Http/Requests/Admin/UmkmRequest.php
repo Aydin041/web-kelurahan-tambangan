@@ -36,7 +36,16 @@ class UmkmRequest extends FormRequest
         return [
             'nama' => ['required', 'string', 'max:255'],
             'slug' => ['nullable', 'string', 'max:255', Rule::unique('umkm', 'slug')->ignore($umkm)],
-            'kategori' => ['required', 'string', Rule::in(array_keys(Umkm::KATEGORI))],
+            'kategori_id' => [
+                'required',
+                'integer',
+                Rule::exists('kategori_umkm', 'id')->where(function ($query) use ($umkm): void {
+                    $query->where('aktif', true);
+                    if ($umkm) {
+                        $query->orWhere('id', $umkm->kategori_id);
+                    }
+                }),
+            ],
             'pemilik' => ['required', 'string', 'max:255'],
             'deskripsi' => ['required', 'string', 'max:5000'],
             'alamat' => ['required', 'string', 'max:1000'],
@@ -66,8 +75,8 @@ class UmkmRequest extends FormRequest
         return [
             'nama.required' => 'Nama usaha wajib diisi.',
             'slug.unique' => 'Slug sudah digunakan oleh UMKM lain.',
-            'kategori.required' => 'Kategori usaha wajib dipilih.',
-            'kategori.in' => 'Kategori usaha tidak valid.',
+            'kategori_id.required' => 'Kategori usaha wajib dipilih.',
+            'kategori_id.exists' => 'Kategori usaha tidak valid atau sedang nonaktif.',
             'pemilik.required' => 'Nama pemilik wajib diisi.',
             'deskripsi.required' => 'Deskripsi usaha wajib diisi.',
             'alamat.required' => 'Alamat usaha wajib diisi.',

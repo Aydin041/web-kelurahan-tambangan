@@ -55,15 +55,15 @@
 
                 <div class="grid-2">
                     <div class="form-group">
-                        <label for="kategori" class="form-label">Kategori *</label>
-                        <select id="kategori" name="kategori" class="form-control" required>
-                            @foreach (\App\Models\Umkm::KATEGORI as $kode => $label)
-                                <option value="{{ $kode }}" {{ old('kategori', $umkm->kategori) === $kode ? 'selected' : '' }}>
-                                    {{ $label }}
+                        <label for="kategori_id" class="form-label">Kategori *</label>
+                        <select id="kategori_id" name="kategori_id" class="form-control" required>
+                            @foreach ($daftarKategori as $kategori)
+                                <option value="{{ $kategori->id }}" {{ (string) old('kategori_id', $umkm->kategori_id) === (string) $kategori->id ? 'selected' : '' }}>
+                                    {{ $kategori->nama }}{{ $kategori->aktif ? '' : ' (Nonaktif)' }}
                                 </option>
                             @endforeach
                         </select>
-                        @error('kategori') <span class="field-error">{{ $message }}</span> @enderror
+                        @error('kategori_id') <span class="field-error">{{ $message }}</span> @enderror
                     </div>
 
                     <div class="form-group">

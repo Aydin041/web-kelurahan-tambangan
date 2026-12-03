@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Galeri;
+use App\Models\KategoriUmkm;
 use App\Models\Pengaturan;
 use App\Models\Proker;
 use App\Models\Umkm;
@@ -13,6 +14,9 @@ class DummyDataSeeder extends Seeder
 {
     public function run(): void
     {
+        $this->call(KategoriUmkmSeeder::class);
+        $petaKategori = KategoriUmkm::pluck('id', 'slug');
+
         Pengaturan::firstOrCreate(
             ['kunci' => 'kontak_kelurahan'],
             ['nilai' => '6280000000099']
@@ -69,7 +73,7 @@ class DummyDataSeeder extends Seeder
                 'kode' => 'DUMY0003',
                 'slug' => 'daur-ulang-contoh-3',
                 'nama' => 'Bank Sampah Contoh 3',
-                'kategori' => 'daur_ulang',
+                'kategori' => 'lainnya',
                 'pemilik' => 'Ibu Contoh Rina',
                 'deskripsi' => 'Kelompok pengolah barang daur ulang contoh menjadi tas belanja, pot tanaman, dan ecobrick.',
                 'alamat' => 'Jl. Cangkiran Tambangan Km 2 (Contoh)',
@@ -203,11 +207,13 @@ class DummyDataSeeder extends Seeder
 
         foreach ($daftarUmkm as $item) {
             $produkList = $item['produk'];
-            unset($item['produk']);
+            $slugKategori = $item['kategori'];
+            unset($item['produk'], $item['kategori']);
 
             $umkm = Umkm::updateOrCreate(
                 ['slug' => $item['slug']],
                 array_merge($item, [
+                    'kategori_id' => $petaKategori[$slugKategori] ?? $petaKategori['lainnya'],
                     'menu_pdf_url' => null,
                     'is_dummy' => true,
                 ])

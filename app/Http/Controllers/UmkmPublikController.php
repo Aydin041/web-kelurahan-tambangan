@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\KategoriUmkm;
 use App\Models\Pengaturan;
 use App\Models\Umkm;
 use App\Services\QrService;
@@ -16,7 +17,13 @@ class UmkmPublikController extends Controller
         $cari = trim((string) $request->query('q', ''));
         $kategori = (string) $request->query('kategori', '');
 
+        $daftarKategori = KategoriUmkm::aktif()
+            ->whereHas('umkm', fn ($query) => $query->tayang())
+            ->terurut()
+            ->get();
+
         $daftarUmkm = Umkm::tayang()
+            ->with('kategori')
             ->withCount('produk')
             ->when($cari !== '', function ($query) use ($cari): void {
                 $query->where(function ($sub) use ($cari): void {
@@ -26,8 +33,10 @@ class UmkmPublikController extends Controller
                         ->orWhere('alamat', 'like', "%{$cari}%");
                 });
             })
-            ->when($kategori !== '' && array_key_exists($kategori, Umkm::KATEGORI), function ($query) use ($kategori): void {
-                $query->where('kategori', $kategori);
+            ->when($kategori !== '', function ($query) use ($kategori): void {
+                $query->whereHas('kategori', function ($sub) use ($kategori): void {
+                    $sub->where('slug', $kategori)->where('aktif', true);
+                });
             })
             ->orderBy('nama')
             ->paginate(12)
@@ -35,6 +44,7 @@ class UmkmPublikController extends Controller
 
         return view('publik.umkm-index', [
             'daftarUmkm' => $daftarUmkm,
+            'daftarKategori' => $daftarKategori,
             'cari' => $cari,
             'kategoriAktif' => $kategori,
         ]);
@@ -43,7 +53,7 @@ class UmkmPublikController extends Controller
     public function show(string $slug, QrService $qrService): View
     {
         $umkm = Umkm::tayang()
-            ->with('produk')
+            ->with(['kategori', 'produk'])
             ->where('slug', $slug)
             ->firstOrFail();
 

@@ -20,8 +20,10 @@
         <div class="actions-inline">
             <select name="kategori" class="form-control" style="flex: 1;" aria-label="Filter kategori">
                 <option value="">Semua Kategori</option>
-                @foreach (\App\Models\Umkm::KATEGORI as $kode => $label)
-                    <option value="{{ $kode }}" {{ $kategoriAktif === $kode ? 'selected' : '' }}>{{ $label }}</option>
+                @foreach ($daftarKategori as $kategori)
+                    <option value="{{ $kategori->id }}" {{ (string) $kategoriAktif === (string) $kategori->id ? 'selected' : '' }}>
+                        {{ $kategori->nama }}{{ $kategori->aktif ? '' : ' (Nonaktif)' }}
+                    </option>
                 @endforeach
             </select>
             <select name="status" class="form-control" style="flex: 1;" aria-label="Filter status">
