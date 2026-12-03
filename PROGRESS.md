@@ -8,7 +8,7 @@ Dokumen ini diperbarui setiap sesi kerja. Satu bagian per minggu, minggu terbaru
 |---|---|---|---|
 | 0 | Fondasi proyek | Selesai | 6/6 |
 | 1 | UMKM dan QR | Hampir selesai (uji visual browser tertunda) | 9/11 |
-| 2 | Galeri, proker, aspirasi, log, ekspor | Belum mulai | 0/6 |
+| 2 | Galeri, proker, aspirasi, log, ekspor | Sedang dikerjakan | 1/6 |
 | 3 | Kontributor dan moderasi (opsional) | Ditunda | — |
 | 4 | Penyelesaian dan serah terima | Belum mulai | 0/5 |
 
@@ -44,7 +44,10 @@ Salin bagian di bawah untuk setiap minggu baru.
 - *(Fase 1b — Tampilan)* Penyempurnaan tampilan di `public/css/app.css` dan view Blade: hero berfoto penuh dengan lapisan gradasi maroon gelap (`#5C0A12` memudar ke transparan), chip atas, judul `clamp` beraksen emas (`#C9A14A`), dua tombol, baris 3 kartu ringkasan menimpa tepi bawah hero, seksi bergantian putih hangat dan krem lembut (jarak 64 px desktop / 40 px HP), kartu UMKM 16:10 dengan bayangan lembut dan efek naik saat disentuh, navbar menempel di atas, halaman detail UMKM dengan kartu kontak + QR menempel di desktop dan harga menu rata kanan, atribut `loading="lazy"` + ukuran gambar eksplisit, serta penghapusan teks `(Contoh)` dari tampilan publik tanpa mengubah data database.
 - *(Fase 1c — Kategori Dinamis)* Kategori UMKM diubah dari pilihan tetap menjadi tabel `kategori_umkm` (`nama`, `slug`, `urutan`, `aktif`, `kunci`), dengan `umkm.kategori_id` (FK) dan pemindahan data otomatis lewat migrasi; kategori bawaan (Kuliner, Kerajinan, Jasa, Pertanian, Lainnya) diisi oleh `KategoriUmkmSeeder` (`kunci = true`).
 - *(Fase 1c — Kategori Dinamis)* Menu admin Kategori UMKM (`/admin/kategori`) dan izin `kategori.kelola` dibangun: tambah, ubah, atur urutan, aktif/nonaktif, tolak hapus jika masih dipakai UMKM (menyebut jumlah UMKM), kunci kategori bawaan, formulir UMKM hanya menawarkan kategori aktif (data lama nonaktif tetap utuh), dan filter Direktori publik hanya menampilkan kategori aktif yang memiliki minimal 1 UMKM `tayang`.
-- `php artisan test`: **33 passed (240 assertions)**; `php artisan route:list`: 37 rute terdaftar.
+- *(Fase 2a — Proker, Masyarakat, Galeri)* CRUD Admin Proker (`/admin/proker`, izin `proker.kelola`) dan CRUD Admin Galeri (`/admin/galeri`, izin `galeri.kelola`) dengan unggah foto ke disk `uploads` selesai dibangun.
+- *(Fase 2a — Proker, Masyarakat, Galeri)* Halaman publik `/masyarakat` (filter kategori hanya menampilkan kategori yang memiliki proker `tayang`), `/masyarakat/{slug}` (detail proker beserta galeri foto terkait), dan `/galeri` (filter kategori dan perbesar foto `<dialog>` tanpa library eksternal) selesai dibangun serta ditautkan dari navbar dan beranda.
+- *(Fase 2a — Proker, Masyarakat, Galeri)* `KategoriUmkmSeeder` diperbarui menjadi idempoten (`updateOrCreate`) dan dicatat di bagian 13 `docs/SPEC.md` untuk dijalankan setelah `migrate` di produksi.
+- `php artisan test`: **37 passed (284 assertions)** (`ProkerGaleriTest` 4/4 lolos).
 
 **Sedang dikerjakan**
 - Uji visual responsif (360 px dan 1280 px) dan pratinjau cetak kartu QR satu halaman pada browser nyata.
@@ -65,4 +68,4 @@ Salin bagian di bawah untuk setiap minggu baru.
 - Selesaikan uji visual 360 px / 1280 px dan pratinjau cetak QR di browser, lalu lanjut ke Fase 2 (Galeri, Proker, Masyarakat, Kontak & Aspirasi, Log Aktivitas, Pengaturan penuh, dan Ekspor CSV).
 
 **Persentase uji per fase**
-- Fase 0: 6/6 · Fase 1: 9/11 · Fase 2: 0/6 · Fase 4: 0/5
+- Fase 0: 6/6 · Fase 1: 9/11 · Fase 2: 1/6 · Fase 4: 0/5
