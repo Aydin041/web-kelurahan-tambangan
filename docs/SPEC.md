@@ -206,12 +206,12 @@ Sebuah fase dinyatakan selesai hanya bila seluruh butir ujinya lolos.
 - [ ] Tautan situs resmi dan ringkasan IUMK tampil
 
 ### Fase 2 — Konten dan aspirasi
-- [ ] Galeri, Proker, Masyarakat, dan Kontak berfungsi
-- [ ] Aspirasi lolos validasi dan terbatas oleh pembatas kiriman
-- [ ] Admin bisa membaca dan menandai aspirasi
-- [ ] Log aktivitas mencatat tambah, ubah, hapus, dan masuk
-- [ ] Pengaturan situs (khusus Super Admin) berfungsi
-- [ ] Ekspor CSV UMKM dan produk berfungsi
+- [x] Galeri, Proker, Masyarakat, dan Kontak berfungsi
+- [x] Aspirasi lolos validasi dan terbatas oleh pembatas kiriman
+- [x] Admin bisa membaca dan menandai aspirasi
+- [x] Log aktivitas mencatat tambah, ubah, hapus, dan masuk
+- [x] Pengaturan situs (khusus Super Admin) berfungsi
+- [x] Ekspor CSV UMKM dan produk berfungsi
 
 ### Fase 3 — Opsional (hanya bila kelurahan memintanya)
 - [ ] Role Kontributor dan antrean moderasi, ditambahkan lewat `config/permissions.php`
