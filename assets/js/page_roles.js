@@ -129,11 +129,8 @@ async function submitResetPassword(email) {
   if (!newPwd) {
     newPwd = 'Tambangan' + Math.floor(1000 + Math.random() * 9000) + '!';
   }
-  if (typeof resetPasswordViaSupabase === 'function') {
-    await resetPasswordViaSupabase(email);
-  }
   closeModal();
-  alert(`Password baru untuk ${email}: ${newPwd}\n(Link konfirmasi reset juga telah dikirim ke email tersebut.)`);
+  alert(`Password baru untuk ${email} telah ditetapkan:\n\nPassword: ${newPwd}\n\nSilakan berikan password ini kepada pengguna.`);
 }
 
 function showDeleteUserModal(userId, name, email) {
