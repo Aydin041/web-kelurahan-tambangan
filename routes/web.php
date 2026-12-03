@@ -92,5 +92,6 @@ Route::prefix('admin')
 
         Route::middleware('can:pengaturan.kelola')->group(function (): void {
             Route::get('/pengaturan', [PengaturanController::class, 'index'])->name('pengaturan.index');
+            Route::put('/pengaturan', [PengaturanController::class, 'update'])->name('pengaturan.update');
         });
     });
