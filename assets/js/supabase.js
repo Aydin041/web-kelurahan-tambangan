@@ -366,3 +366,24 @@ async function deleteUserProfileInSupabase(userId) {
   if (!isSupabaseReady()) return;
   await supabaseClient.from('profiles').delete().eq('id', userId);
 }
+
+window.showToast = function(message, type = 'info') {
+  let container = document.getElementById('app-toast-container');
+  if (!container) {
+    container = document.createElement('div');
+    container.id = 'app-toast-container';
+    document.body.appendChild(container);
+  }
+  const toast = document.createElement('div');
+  toast.className = `app-toast ${type}`;
+  const icon = type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-exclamation-circle' : type === 'warning' ? 'fa-exclamation-triangle' : 'fa-info-circle';
+  const color = type === 'success' ? '#10B981' : type === 'error' ? '#DC2626' : type === 'warning' ? '#F59E0B' : '#991B1B';
+  toast.innerHTML = `<i class="fas ${icon}" style="color:${color}; font-size:1.1rem; margin-top:2px;"></i><div style="flex:1; white-space:pre-line;">${message}</div>`;
+  container.appendChild(toast);
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transform = 'translateX(30px)';
+    toast.style.transition = 'all 0.25s ease';
+    setTimeout(() => toast.remove(), 260);
+  }, 4200);
+};

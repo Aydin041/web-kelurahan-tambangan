@@ -1016,3 +1016,39 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.75) !important;
   box-shadow: 0 8px 32px rgba(69, 10, 10, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
 }
+
+/* === Modern In-Page Toast Notification === */
+#app-toast-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 380px;
+}
+.app-toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 12px 30px rgba(69, 10, 10, 0.16);
+  border-left: 4px solid #991B1B;
+  color: #1E293B;
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.45;
+  animation: toastSlideIn 0.25s ease-out;
+}
+.app-toast.success { border-left-color: #10B981; }
+.app-toast.error { border-left-color: #DC2626; }
+.app-toast.warning { border-left-color: #F59E0B; }
+@keyframes toastSlideIn {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
