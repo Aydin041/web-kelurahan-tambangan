@@ -40,7 +40,9 @@ Salin bagian di bawah untuk setiap minggu baru.
 - *(Fase 1)* CRUD UMKM dan produk (`/admin/umkm`, `/admin/umkm/{umkm}/produk`) termasuk unggah foto ke `public/uploads`, validasi wajib `persetujuan_pemilik` sebelum status `tayang`, 3 mode kontak (`whatsapp`, `lokasi_saja`, `via_kelurahan`), dan unduh QR SVG berfungsi (`AdminUmkmTest`).
 - *(Fase 1)* Halaman publik Beranda (`/`), Direktori UMKM (`/umkm` dengan pencarian dan filter kategori), Detail UMKM (`/umkm/{slug}`), tautan situs resmi kelurahan & ringkasan IUMK, rute QR tetap (`/m/{kode}` ke detail/PDF dan tetap berlaku saat slug berubah), serta rute `/umkm/{slug}/cetak-qr` lolos uji fungsional (`PublikDanQrTest`, `php artisan serve`).
 - *(Fase 1)* `DummyDataSeeder` (8 UMKM, 20 produk, 4 proker, 10 galeri dengan `is_dummy = true`) dan perintah `php artisan dummy:hapus` berfungsi tanpa menghapus data asli (`DummyDataTest`).
-- `php artisan test`: **28 passed (204 assertions)** dalam 7,28 detik; `php artisan route:list`: 31 rute terdaftar.
+- *(Fase 1b — Tampilan)* 10 foto stok berlisensi bebas Pexels diunduh dan dioptimasi ke `public/img/dummy/` (lebar 1200–1400 px, ukuran 137–234 KB, di bawah batas 250 KB), sumber dicatat di `docs/KREDIT-GAMBAR.md`, bagian 11 `docs/SPEC.md` diperbarui, dan `DummyDataSeeder` dihubungkan ke gambar lokal tersebut (dengan `dummy:hapus` menghapus rujukan data dummy-nya).
+- *(Fase 1b — Tampilan)* Penyempurnaan tampilan di `public/css/app.css` dan view Blade: hero berfoto penuh dengan lapisan gradasi maroon gelap (`#5C0A12` memudar ke transparan), chip atas, judul `clamp` beraksen emas (`#C9A14A`), dua tombol, baris 3 kartu ringkasan menimpa tepi bawah hero, seksi bergantian putih hangat dan krem lembut (jarak 64 px desktop / 40 px HP), kartu UMKM 16:10 dengan bayangan lembut dan efek naik saat disentuh, navbar menempel di atas, halaman detail UMKM dengan kartu kontak + QR menempel di desktop dan harga menu rata kanan, atribut `loading="lazy"` + ukuran gambar eksplisit, serta penghapusan teks `(Contoh)` dari tampilan publik tanpa mengubah data database.
+- `php artisan test`: **28 passed (206 assertions)** dalam 11,99 detik; `php artisan route:list`: 31 rute terdaftar.
 
 **Sedang dikerjakan**
 - Uji visual responsif (360 px dan 1280 px) dan pratinjau cetak kartu QR satu halaman pada browser nyata.
@@ -49,11 +51,12 @@ Salin bagian di bawah untuk setiap minggu baru.
 - Subagen browser gagal terhubung ke Chrome DevTools MCP (`Could not find DevToolsActivePort for chrome at C:\Users\user\AppData\Local\Google\Chrome\User Data\DevToolsActivePort` / remote debugging Chrome belum diaktifkan di `chrome://inspect/#remote-debugging`), sehingga pemeriksaan visual browser belum bisa dijalankan otomatis.
 
 **Belum diuji**
-- Tampilan visual Beranda, Direktori UMKM, dan Detail UMKM pada lebar layar 360 px dan 1280 px di browser nyata (fungsionalitas HTML/HTTP sudah lolos di PHPUnit dan `php artisan serve`).
+- Tampilan visual Beranda, Direktori UMKM, dan Detail UMKM (termasuk penyempurnaan hero, kartu, dan sidebar menempel) pada lebar layar 360 px dan 1280 px di browser nyata.
 - Pratinjau cetak (`Print Preview`) halaman `/umkm/{slug}/cetak-qr` satu halaman A5/A4 di browser nyata.
 
 **Keputusan baru atau perubahan SPEC**
 - Nama paket Composer di `docs/SPEC.md` bagian 3 diperjelas dari `bacon/qr-code` menjadi `bacon/bacon-qr-code` (v3.1.1, sesuai nama resmi di Packagist).
+- Bagian 11 `docs/SPEC.md` diperbarui: data dummy memakai foto stok relevan di `public/img/dummy/` hanya untuk uji, sedangkan blok gradasi inisial tetap dipakai sebagai cadangan bila foto data nyata belum diunggah.
 - Pencocokan produk terhadap UMKM di rute `/admin/umkm/{umkm}/produk/{produk}` diperiksa langsung di controller (`abort_if($produk->umkm_id !== $umkm->id, 404)`) agar relasi Eloquent tetap memakai nama bahasa Indonesia `Umkm::produk()`.
 
 **Rencana minggu depan**
