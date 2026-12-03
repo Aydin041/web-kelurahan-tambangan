@@ -3,6 +3,7 @@
 return [
     'permissions' => [
         'umkm.kelola',
+        'kategori.kelola',
         'galeri.kelola',
         'proker.kelola',
         'aspirasi.kelola',
@@ -15,6 +16,7 @@ return [
     'roles' => [
         'super_admin' => [
             'umkm.kelola',
+            'kategori.kelola',
             'galeri.kelola',
             'proker.kelola',
             'aspirasi.kelola',
@@ -25,6 +27,7 @@ return [
         ],
         'admin' => [
             'umkm.kelola',
+            'kategori.kelola',
             'galeri.kelola',
             'proker.kelola',
             'aspirasi.kelola',

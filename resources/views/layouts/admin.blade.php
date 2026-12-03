@@ -34,6 +34,11 @@
                         UMKM
                     </a>
                 @endcan
+                @can('kategori.kelola')
+                    <a href="{{ route('admin.kategori.index') }}" class="nav-link {{ request()->routeIs('admin.kategori.*') ? 'is-active' : '' }}">
+                        Kategori
+                    </a>
+                @endcan
                 @can('pengguna.kelola')
                     <a href="{{ route('admin.pengguna.index') }}" class="nav-link {{ request()->routeIs('admin.pengguna.*') ? 'is-active' : '' }}">
                         Pengguna

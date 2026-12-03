@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\KategoriUmkmController;
 use App\Http\Controllers\Admin\PengaturanController;
 use App\Http\Controllers\Admin\PenggunaController;
 use App\Http\Controllers\Admin\UmkmController;
@@ -44,6 +45,15 @@ Route::prefix('admin')
             Route::get('/umkm/{umkm}/produk/{produk}/ubah', [UmkmProdukController::class, 'edit'])->name('umkm.produk.edit');
             Route::put('/umkm/{umkm}/produk/{produk}', [UmkmProdukController::class, 'update'])->name('umkm.produk.update');
             Route::delete('/umkm/{umkm}/produk/{produk}', [UmkmProdukController::class, 'destroy'])->name('umkm.produk.destroy');
+        });
+
+        Route::middleware('can:kategori.kelola')->group(function (): void {
+            Route::get('/kategori', [KategoriUmkmController::class, 'index'])->name('kategori.index');
+            Route::post('/kategori', [KategoriUmkmController::class, 'store'])->name('kategori.store');
+            Route::get('/kategori/{kategori}/ubah', [KategoriUmkmController::class, 'edit'])->name('kategori.edit');
+            Route::put('/kategori/{kategori}', [KategoriUmkmController::class, 'update'])->name('kategori.update');
+            Route::patch('/kategori/{kategori}/status', [KategoriUmkmController::class, 'toggleStatus'])->name('kategori.toggle');
+            Route::delete('/kategori/{kategori}', [KategoriUmkmController::class, 'destroy'])->name('kategori.destroy');
         });
 
         Route::middleware('can:pengguna.kelola')->group(function (): void {
