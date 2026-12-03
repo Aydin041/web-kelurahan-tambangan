@@ -1,7 +1,63 @@
 <?php
 
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\PengaturanController;
+use App\Http\Controllers\Admin\PenggunaController;
+use App\Http\Controllers\Admin\UmkmController;
+use App\Http\Controllers\Admin\UmkmProdukController;
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\BerandaController;
+use App\Http\Controllers\QrController;
+use App\Http\Controllers\UmkmPublikController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+// Halaman publik Fase 1
+Route::get('/', BerandaController::class)->name('beranda');
+Route::get('/umkm', [UmkmPublikController::class, 'index'])->name('umkm.index');
+Route::get('/umkm/{slug}', [UmkmPublikController::class, 'show'])->name('umkm.show');
+Route::get('/umkm/{slug}/cetak-qr', [UmkmPublikController::class, 'cetakQr'])->name('umkm.cetak-qr');
+Route::get('/m/{kode}', QrController::class)->name('qr.redirect');
+
+// Autentikasi admin
+Route::get('/masuk', [LoginController::class, 'create'])->name('login');
+Route::post('/masuk', [LoginController::class, 'store'])->name('login.store');
+Route::post('/keluar', [LoginController::class, 'destroy'])->middleware('auth')->name('logout');
+
+// Panel admin
+Route::prefix('admin')
+    ->name('admin.')
+    ->middleware(['auth', 'aktif'])
+    ->group(function (): void {
+        Route::get('/', DashboardController::class)->name('dashboard');
+
+        Route::middleware('can:umkm.kelola')->group(function (): void {
+            Route::get('/umkm', [UmkmController::class, 'index'])->name('umkm.index');
+            Route::get('/umkm/buat', [UmkmController::class, 'create'])->name('umkm.create');
+            Route::post('/umkm', [UmkmController::class, 'store'])->name('umkm.store');
+            Route::get('/umkm/{umkm}/ubah', [UmkmController::class, 'edit'])->name('umkm.edit');
+            Route::put('/umkm/{umkm}', [UmkmController::class, 'update'])->name('umkm.update');
+            Route::delete('/umkm/{umkm}', [UmkmController::class, 'destroy'])->name('umkm.destroy');
+            Route::get('/umkm/{umkm}/qr', [UmkmController::class, 'unduhQr'])->name('umkm.qr.unduh');
+
+            Route::scopeBindings()->group(function (): void {
+                Route::get('/umkm/{umkm}/produk', [UmkmProdukController::class, 'index'])->name('umkm.produk.index');
+                Route::post('/umkm/{umkm}/produk', [UmkmProdukController::class, 'store'])->name('umkm.produk.store');
+                Route::get('/umkm/{umkm}/produk/{produk}/ubah', [UmkmProdukController::class, 'edit'])->name('umkm.produk.edit');
+                Route::put('/umkm/{umkm}/produk/{produk}', [UmkmProdukController::class, 'update'])->name('umkm.produk.update');
+                Route::delete('/umkm/{umkm}/produk/{produk}', [UmkmProdukController::class, 'destroy'])->name('umkm.produk.destroy');
+            });
+        });
+
+        Route::middleware('can:pengguna.kelola')->group(function (): void {
+            Route::get('/pengguna', [PenggunaController::class, 'index'])->name('pengguna.index');
+            Route::get('/pengguna/buat', [PenggunaController::class, 'create'])->name('pengguna.create');
+            Route::post('/pengguna', [PenggunaController::class, 'store'])->name('pengguna.store');
+            Route::get('/pengguna/{pengguna}/ubah', [PenggunaController::class, 'edit'])->name('pengguna.edit');
+            Route::put('/pengguna/{pengguna}', [PenggunaController::class, 'update'])->name('pengguna.update');
+            Route::patch('/pengguna/{pengguna}/status', [PenggunaController::class, 'toggleStatus'])->name('pengguna.toggle');
+        });
+
+        Route::middleware('can:pengaturan.kelola')->group(function (): void {
+            Route::get('/pengaturan', [PengaturanController::class, 'index'])->name('pengaturan.index');
+        });
+    });
