@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\AspirasiController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\EksporController;
 use App\Http\Controllers\Admin\GaleriController;
 use App\Http\Controllers\Admin\KategoriUmkmController;
 use App\Http\Controllers\Admin\LogAktivitasController;
@@ -95,6 +96,12 @@ Route::prefix('admin')
 
         Route::middleware('can:log.lihat')->group(function (): void {
             Route::get('/log', LogAktivitasController::class)->name('log.index');
+        });
+
+        Route::middleware('can:data.ekspor')->group(function (): void {
+            Route::get('/ekspor', [EksporController::class, 'index'])->name('ekspor.index');
+            Route::get('/ekspor/umkm', [EksporController::class, 'umkm'])->name('ekspor.umkm');
+            Route::get('/ekspor/produk', [EksporController::class, 'produk'])->name('ekspor.produk');
         });
 
         Route::middleware('can:pengguna.kelola')->group(function (): void {

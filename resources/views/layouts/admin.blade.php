@@ -59,6 +59,11 @@
                         Log
                     </a>
                 @endcan
+                @can('data.ekspor')
+                    <a href="{{ route('admin.ekspor.index') }}" class="nav-link {{ request()->routeIs('admin.ekspor.*') ? 'is-active' : '' }}">
+                        Ekspor
+                    </a>
+                @endcan
                 @can('pengguna.kelola')
                     <a href="{{ route('admin.pengguna.index') }}" class="nav-link {{ request()->routeIs('admin.pengguna.*') ? 'is-active' : '' }}">
                         Pengguna
