@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Galeri;
+use App\Models\KategoriUmkm;
 use App\Models\Proker;
 use App\Models\Umkm;
 use App\Models\UmkmProduk;
@@ -16,11 +17,13 @@ class DummyDataTest extends TestCase
 
     public function test_dummy_seeder_dan_perintah_dummy_hapus_bekerja_tanpa_menghapus_data_asli(): void
     {
+        $kulinerId = KategoriUmkm::where('slug', 'kuliner')->firstOrFail()->id;
+
         $umkmAsli = Umkm::create([
             'kode' => 'ASLI0001',
             'slug' => 'usaha-warga-asli',
             'nama' => 'Usaha Warga Asli',
-            'kategori' => 'kuliner',
+            'kategori_id' => $kulinerId,
             'pemilik' => 'Warga Asli',
             'deskripsi' => 'Data nyata.',
             'alamat' => 'Jl. Tambangan Asli',

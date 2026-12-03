@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\KategoriUmkm;
 use App\Models\Pengaturan;
 use App\Models\Proker;
 use App\Models\Umkm;
@@ -15,11 +16,13 @@ class PublikDanQrTest extends TestCase
 
     public function test_beranda_menampilkan_umkm_tayang_proker_tautan_resmi_dan_iumk(): void
     {
+        $kulinerId = KategoriUmkm::where('slug', 'kuliner')->firstOrFail()->id;
+
         Umkm::create([
             'kode' => 'PUBL0001',
             'slug' => 'warung-tayang',
             'nama' => 'Warung Tayang',
-            'kategori' => 'kuliner',
+            'kategori_id' => $kulinerId,
             'pemilik' => 'Ibu Sari',
             'deskripsi' => 'Warung sarapan pagi.',
             'alamat' => 'Jl. Tambangan No. 1',
@@ -32,7 +35,7 @@ class PublikDanQrTest extends TestCase
             'kode' => 'DRAF0001',
             'slug' => 'warung-draf',
             'nama' => 'Warung Draf Rahasia',
-            'kategori' => 'kuliner',
+            'kategori_id' => $kulinerId,
             'pemilik' => 'Pak Budi',
             'deskripsi' => 'Belum disetujui.',
             'alamat' => 'Jl. Tambangan No. 2',
@@ -66,11 +69,14 @@ class PublikDanQrTest extends TestCase
 
     public function test_direktori_mendukung_pencarian_dan_filter_kategori(): void
     {
+        $kulinerId = KategoriUmkm::where('slug', 'kuliner')->firstOrFail()->id;
+        $kerajinanId = KategoriUmkm::where('slug', 'kerajinan')->firstOrFail()->id;
+
         Umkm::create([
             'kode' => 'DIR00001',
             'slug' => 'soto-segar',
             'nama' => 'Soto Segar Tambangan',
-            'kategori' => 'kuliner',
+            'kategori_id' => $kulinerId,
             'pemilik' => 'Bu Tini',
             'deskripsi' => 'Soto ayam kuah bening.',
             'alamat' => 'Jl. Tambangan 10',
@@ -83,7 +89,7 @@ class PublikDanQrTest extends TestCase
             'kode' => 'DIR00002',
             'slug' => 'anyaman-bambu',
             'nama' => 'Anyaman Bambu Mijen',
-            'kategori' => 'kerajinan',
+            'kategori_id' => $kerajinanId,
             'pemilik' => 'Pak Jono',
             'deskripsi' => 'Kerajinan besek bambu.',
             'alamat' => 'Jl. Tambangan 11',
@@ -107,11 +113,15 @@ class PublikDanQrTest extends TestCase
     {
         Pengaturan::simpan('kontak_kelurahan', '6289999888777');
 
+        $kulinerId = KategoriUmkm::where('slug', 'kuliner')->firstOrFail()->id;
+        $jasaId = KategoriUmkm::where('slug', 'jasa')->firstOrFail()->id;
+        $kerajinanId = KategoriUmkm::where('slug', 'kerajinan')->firstOrFail()->id;
+
         $waUmkm = Umkm::create([
             'kode' => 'KNTK0001',
             'slug' => 'umkm-whatsapp',
             'nama' => 'UMKM Mode WhatsApp',
-            'kategori' => 'kuliner',
+            'kategori_id' => $kulinerId,
             'pemilik' => 'Ani',
             'deskripsi' => 'Pakai WA.',
             'alamat' => 'Jl. 1',
@@ -132,7 +142,7 @@ class PublikDanQrTest extends TestCase
             'kode' => 'KNTK0002',
             'slug' => 'umkm-lokasi',
             'nama' => 'UMKM Mode Lokasi',
-            'kategori' => 'jasa',
+            'kategori_id' => $jasaId,
             'pemilik' => 'Budi',
             'deskripsi' => 'Hanya lokasi.',
             'alamat' => 'Jl. Lokasi Saja No. 2',
@@ -147,7 +157,7 @@ class PublikDanQrTest extends TestCase
             'kode' => 'KNTK0003',
             'slug' => 'umkm-kelurahan',
             'nama' => 'UMKM Mode Kelurahan',
-            'kategori' => 'kerajinan',
+            'kategori_id' => $kerajinanId,
             'pemilik' => 'Candra',
             'deskripsi' => 'Via kelurahan.',
             'alamat' => 'Jl. Kelurahan No. 3',
@@ -178,11 +188,13 @@ class PublikDanQrTest extends TestCase
 
     public function test_rute_qr_mengalihkan_ke_detail_atau_pdf_dan_tetap_berlaku_setelah_slug_berubah(): void
     {
+        $kulinerId = KategoriUmkm::where('slug', 'kuliner')->firstOrFail()->id;
+
         $umkm = Umkm::create([
             'kode' => 'QRKODE01',
             'slug' => 'warung-lama',
             'nama' => 'Warung Lama',
-            'kategori' => 'kuliner',
+            'kategori_id' => $kulinerId,
             'pemilik' => 'Ibu Tini',
             'deskripsi' => 'Menu harian.',
             'alamat' => 'Jl. Tambangan 12',
@@ -211,11 +223,13 @@ class PublikDanQrTest extends TestCase
 
     public function test_halaman_cetak_qr_tampil_untuk_umkm_tayang(): void
     {
+        $kulinerId = KategoriUmkm::where('slug', 'kuliner')->firstOrFail()->id;
+
         Umkm::create([
             'kode' => 'CETAK001',
             'slug' => 'warung-cetak',
             'nama' => 'Warung Cetak QR',
-            'kategori' => 'kuliner',
+            'kategori_id' => $kulinerId,
             'pemilik' => 'Pak Eko',
             'deskripsi' => 'Warung makan.',
             'alamat' => 'Jl. Tambangan 20',

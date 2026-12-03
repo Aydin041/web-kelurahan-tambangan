@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\KategoriUmkm;
 use App\Models\Pengaturan;
 use App\Models\Umkm;
 use App\Models\UmkmProduk;
@@ -31,9 +32,11 @@ class AdminUmkmTest extends TestCase
         Storage::fake('uploads');
         $admin = User::factory()->create(['role' => 'admin', 'aktif' => true]);
 
+        $kulinerId = KategoriUmkm::where('slug', 'kuliner')->firstOrFail()->id;
+
         $response = $this->actingAs($admin)->post('/admin/umkm', [
             'nama' => 'Warung Mbak Sri',
-            'kategori' => 'kuliner',
+            'kategori_id' => $kulinerId,
             'pemilik' => 'Sri Wahyuni',
             'deskripsi' => 'Menjual nasi pecel dan gorengan hangat.',
             'alamat' => 'Jl. Tambangan No. 5',
@@ -60,7 +63,7 @@ class AdminUmkmTest extends TestCase
         $this->actingAs($admin)->put(route('admin.umkm.update', $umkm), [
             'nama' => 'Warung Mbak Sri Baru',
             'slug' => 'warung-mbak-sri-baru',
-            'kategori' => 'kuliner',
+            'kategori_id' => $kulinerId,
             'pemilik' => 'Sri Wahyuni',
             'deskripsi' => 'Menjual nasi pecel dan lauk rumahan.',
             'alamat' => 'Jl. Tambangan No. 5',
@@ -88,9 +91,11 @@ class AdminUmkmTest extends TestCase
     {
         $admin = User::factory()->create(['role' => 'admin', 'aktif' => true]);
 
+        $jasaId = KategoriUmkm::where('slug', 'jasa')->firstOrFail()->id;
+
         $response = $this->actingAs($admin)->from('/admin/umkm/buat')->post('/admin/umkm', [
             'nama' => 'Usaha Belum Setuju',
-            'kategori' => 'jasa',
+            'kategori_id' => $jasaId,
             'pemilik' => 'Budi',
             'deskripsi' => 'Deskripsi usaha jasa.',
             'alamat' => 'Jl. Tambangan No. 8',
@@ -107,9 +112,11 @@ class AdminUmkmTest extends TestCase
     {
         $admin = User::factory()->create(['role' => 'admin', 'aktif' => true]);
 
+        $kulinerId = KategoriUmkm::where('slug', 'kuliner')->firstOrFail()->id;
+
         $this->actingAs($admin)->post('/admin/umkm', [
             'nama' => 'Usaha Tanpa WA',
-            'kategori' => 'kuliner',
+            'kategori_id' => $kulinerId,
             'pemilik' => 'Siti',
             'deskripsi' => 'Deskripsi singkat.',
             'alamat' => 'Jl. Tambangan No. 9',
@@ -119,7 +126,7 @@ class AdminUmkmTest extends TestCase
 
         $this->actingAs($admin)->post('/admin/umkm', [
             'nama' => 'Usaha Via Kelurahan Kosong',
-            'kategori' => 'kuliner',
+            'kategori_id' => $kulinerId,
             'pemilik' => 'Siti',
             'deskripsi' => 'Deskripsi singkat.',
             'alamat' => 'Jl. Tambangan No. 9',
@@ -131,7 +138,7 @@ class AdminUmkmTest extends TestCase
 
         $this->actingAs($admin)->post('/admin/umkm', [
             'nama' => 'Usaha Via Kelurahan Sah',
-            'kategori' => 'kuliner',
+            'kategori_id' => $kulinerId,
             'pemilik' => 'Siti',
             'deskripsi' => 'Deskripsi singkat.',
             'alamat' => 'Jl. Tambangan No. 9',
@@ -150,11 +157,13 @@ class AdminUmkmTest extends TestCase
         Storage::fake('uploads');
         $admin = User::factory()->create(['role' => 'admin', 'aktif' => true]);
 
+        $kulinerId = KategoriUmkm::where('slug', 'kuliner')->firstOrFail()->id;
+
         $umkm = Umkm::create([
             'kode' => 'PROD0001',
             'slug' => 'warung-produk',
             'nama' => 'Warung Produk',
-            'kategori' => 'kuliner',
+            'kategori_id' => $kulinerId,
             'pemilik' => 'Bu Rini',
             'deskripsi' => 'Warung kuliner.',
             'alamat' => 'Jl. Tambangan 1',
@@ -186,7 +195,7 @@ class AdminUmkmTest extends TestCase
             'kode' => 'LAIN0001',
             'slug' => 'warung-lain',
             'nama' => 'Warung Lain',
-            'kategori' => 'kuliner',
+            'kategori_id' => $kulinerId,
             'pemilik' => 'Pak Budi',
             'deskripsi' => 'Warung lain.',
             'alamat' => 'Jl. Tambangan 2',

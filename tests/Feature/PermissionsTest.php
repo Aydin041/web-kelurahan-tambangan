@@ -35,6 +35,7 @@ class PermissionsTest extends TestCase
 
         $diizinkan = [
             'umkm.kelola',
+            'kategori.kelola',
             'galeri.kelola',
             'proker.kelola',
             'aspirasi.kelola',
