@@ -129,7 +129,7 @@ function renderAdminLayout(subView) {
         <nav class="admin-sidebar-nav">
           <div class="admin-nav-group-title">Menu Utama</div>
           <a class="admin-nav-item ${subView === 'admin_dashboard' ? 'active' : ''}" onclick="navigateTo('admin_dashboard')">
-            <i class="fas fa-tachometer-alt"></i> 1. Dashboard Overview
+            <i class="fas fa-tachometer-alt"></i> Dashboard Overview
           </a>
 
           <div class="admin-nav-group-title">Manajemen Konten Publik</div>
@@ -148,21 +148,21 @@ function renderAdminLayout(subView) {
           ${appData.activeRole === 'super_admin' ? `
             <div class="admin-nav-group-title">Tata Kelola & Akses</div>
             <a class="admin-nav-item ${subView === 'admin_users' ? 'active' : ''}" onclick="navigateTo('admin_users')">
-              <i class="fas fa-users-cog"></i> 10. Manajemen Pengguna
+              <i class="fas fa-users-cog"></i> Manajemen Pengguna
             </a>
             <a class="admin-nav-item ${subView === 'admin_roles' ? 'active' : ''}" onclick="navigateTo('admin_roles')">
-              <i class="fas fa-user-shield"></i> 11. Role & Permission
+              <i class="fas fa-user-shield"></i> Role & Permission
             </a>
             <a class="admin-nav-item ${subView === 'admin_settings' ? 'active' : ''}" onclick="navigateTo('admin_settings')">
-              <i class="fas fa-sliders-h"></i> 12. Pengaturan Website
+              <i class="fas fa-sliders-h"></i> Pengaturan Website
             </a>
           ` : ''}
           ${appData.activeRole !== 'kontributor' ? `
             <a class="admin-nav-item ${subView === 'admin_aspirations' ? 'active' : ''}" onclick="navigateTo('admin_aspirations')">
-              <i class="fas fa-comments"></i> 14. Aspirasi Warga
+              <i class="fas fa-comments"></i> Aspirasi Warga
             </a>
             <a class="admin-nav-item ${subView === 'admin_activity' ? 'active' : ''}" onclick="navigateTo('admin_activity')">
-              <i class="fas fa-history"></i> 13. Aktivitas Pengguna
+              <i class="fas fa-history"></i> Aktivitas Pengguna
             </a>
           ` : ''}
 
