@@ -64,12 +64,14 @@ class UmkmProdukController extends Controller
         $fotoPath = $produk->foto;
 
         if ($request->boolean('hapus_foto') && filled($fotoPath)) {
-            Storage::disk('uploads')->delete($fotoPath);
+            if (! str_starts_with($fotoPath, 'img/')) {
+                Storage::disk('uploads')->delete($fotoPath);
+            }
             $fotoPath = null;
         }
 
         if ($request->hasFile('foto')) {
-            if (filled($fotoPath)) {
+            if (filled($fotoPath) && ! str_starts_with($fotoPath, 'img/')) {
                 Storage::disk('uploads')->delete($fotoPath);
             }
             $fotoPath = Storage::disk('uploads')->putFile('produk', $request->file('foto'));
@@ -92,7 +94,7 @@ class UmkmProdukController extends Controller
     {
         $this->pastikanMilikUmkm($umkm, $produk);
 
-        if (filled($produk->foto)) {
+        if (filled($produk->foto) && ! str_starts_with($produk->foto, 'img/')) {
             Storage::disk('uploads')->delete($produk->foto);
         }
 

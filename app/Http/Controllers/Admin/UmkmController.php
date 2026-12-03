@@ -115,12 +115,14 @@ class UmkmController extends Controller
         $fotoPath = $umkm->foto_utama;
 
         if ($request->boolean('hapus_foto') && filled($fotoPath)) {
-            Storage::disk('uploads')->delete($fotoPath);
+            if (! str_starts_with($fotoPath, 'img/')) {
+                Storage::disk('uploads')->delete($fotoPath);
+            }
             $fotoPath = null;
         }
 
         if ($request->hasFile('foto_utama')) {
-            if (filled($fotoPath)) {
+            if (filled($fotoPath) && ! str_starts_with($fotoPath, 'img/')) {
                 Storage::disk('uploads')->delete($fotoPath);
             }
             $fotoPath = Storage::disk('uploads')->putFile('umkm', $request->file('foto_utama'));
@@ -156,12 +158,12 @@ class UmkmController extends Controller
     {
         $umkm->load('produk');
 
-        if (filled($umkm->foto_utama)) {
+        if (filled($umkm->foto_utama) && ! str_starts_with($umkm->foto_utama, 'img/')) {
             Storage::disk('uploads')->delete($umkm->foto_utama);
         }
 
         foreach ($umkm->produk as $produk) {
-            if (filled($produk->foto)) {
+            if (filled($produk->foto) && ! str_starts_with($produk->foto, 'img/')) {
                 Storage::disk('uploads')->delete($produk->foto);
             }
         }

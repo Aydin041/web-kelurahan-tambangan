@@ -40,4 +40,17 @@ class Galeri extends Model
     {
         return $query->where('status', 'tayang');
     }
+
+    public function fotoUrl(): ?string
+    {
+        if (blank($this->foto)) {
+            return null;
+        }
+
+        if (str_starts_with($this->foto, 'img/')) {
+            return asset($this->foto);
+        }
+
+        return asset('uploads/'.$this->foto);
+    }
 }

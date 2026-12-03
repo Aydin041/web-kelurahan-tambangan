@@ -141,6 +141,10 @@ class Umkm extends Model
             return null;
         }
 
+        if (str_starts_with($this->foto_utama, 'img/')) {
+            return asset($this->foto_utama);
+        }
+
         return asset('uploads/'.$this->foto_utama);
     }
 

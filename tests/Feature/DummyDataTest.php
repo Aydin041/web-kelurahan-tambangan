@@ -36,6 +36,7 @@ class DummyDataTest extends TestCase
         $this->assertSame(20, UmkmProduk::count());
         $this->assertSame(4, Proker::where('is_dummy', true)->count());
         $this->assertSame(10, Galeri::where('is_dummy', true)->count());
+        $this->assertStringStartsWith('img/dummy/', Umkm::where('is_dummy', true)->firstOrFail()->foto_utama);
 
         $this->artisan('dummy:hapus')->assertSuccessful();
 

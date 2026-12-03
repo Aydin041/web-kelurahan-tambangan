@@ -45,6 +45,10 @@ class UmkmProduk extends Model
             return null;
         }
 
+        if (str_starts_with($this->foto, 'img/')) {
+            return asset($this->foto);
+        }
+
         return asset('uploads/'.$this->foto);
     }
 

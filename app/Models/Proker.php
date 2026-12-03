@@ -61,4 +61,17 @@ class Proker extends Model
     {
         return self::KATEGORI[$this->kategori] ?? ucfirst($this->kategori);
     }
+
+    public function fotoUrl(): ?string
+    {
+        if (blank($this->foto_sampul)) {
+            return null;
+        }
+
+        if (str_starts_with($this->foto_sampul, 'img/')) {
+            return asset($this->foto_sampul);
+        }
+
+        return asset('uploads/'.$this->foto_sampul);
+    }
 }
