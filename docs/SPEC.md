@@ -170,8 +170,8 @@ Semua tabel memakai `id`, `created_at`, `updated_at` kecuali disebut lain.
 ## 11. Data dummy
 
 - Seeder `DummyDataSeeder` membuat sekitar 8 UMKM, 20 produk, 4 proker, dan 10 foto galeri dengan `is_dummy = true`.
-- Foto tidak memakai file gambar: bila `foto` kosong, tampilan menampilkan blok warna lembut berisi inisial nama.
-- Perintah `php artisan dummy:hapus` menghapus semua baris `is_dummy = true` dan harus dijalankan sebelum situs tayang untuk umum.
+- Data dummy memakai foto stok relevan yang disimpan lokal di `public/img/dummy/` (bukan blok inisial), dan foto tersebut hanya untuk keperluan uji. Bila foto tidak tersedia (misalnya pada data nyata yang belum diunggah fotonya), tampilan menampilkan blok warna lembut berisi inisial nama.
+- Perintah `php artisan dummy:hapus` menghapus semua baris `is_dummy = true` beserta rujukan data dummy-nya dan harus dijalankan sebelum situs tayang untuk umum.
 - Nama dummy jelas palsu (misalnya "Warung Contoh 1") dan nomor WhatsApp dummy memakai nomor yang tidak aktif.
 
 ## 12. Fase dan daftar uji
