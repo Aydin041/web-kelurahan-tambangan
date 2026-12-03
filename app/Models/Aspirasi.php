@@ -11,6 +11,21 @@ class Aspirasi extends Model
 
     protected $table = 'aspirasi';
 
+    public const KATEGORI = [
+        'Infrastruktur',
+        'Kebersihan dan lingkungan',
+        'Keamanan',
+        'Layanan publik',
+        'Usaha dan UMKM',
+        'Lainnya',
+    ];
+
+    public const STATUS = [
+        'baru' => 'Baru',
+        'dibaca' => 'Dibaca',
+        'selesai' => 'Selesai',
+    ];
+
     protected $fillable = [
         'nama',
         'rw',
@@ -19,4 +34,14 @@ class Aspirasi extends Model
         'status',
         'ip_hash',
     ];
+
+    public static function buatIpHash(string $ip): string
+    {
+        return hash_hmac('sha256', $ip, (string) config('app.key'));
+    }
+
+    public function labelStatus(): string
+    {
+        return self::STATUS[$this->status] ?? ucfirst($this->status);
+    }
 }

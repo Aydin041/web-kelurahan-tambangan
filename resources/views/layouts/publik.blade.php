@@ -38,6 +38,9 @@
                 <a href="{{ route('galeri.index') }}" class="nav-link {{ request()->routeIs('galeri.*') ? 'is-active' : '' }}">
                     Galeri
                 </a>
+                <a href="{{ route('kontak.index') }}" class="nav-link {{ request()->routeIs('kontak.*') ? 'is-active' : '' }}">
+                    Kontak
+                </a>
                 <a
                     href="https://keltambangan.semarangkota.go.id"
                     target="_blank"
@@ -74,6 +77,9 @@
             <div>
                 <strong style="color: var(--text-primary);">Tautan Resmi Kelurahan</strong>
                 <div class="footer-links" style="margin-top: 6px;">
+                    <a href="{{ route('kontak.index') }}">
+                        Kontak &amp; Aspirasi Warga
+                    </a>
                     <a href="https://keltambangan.semarangkota.go.id" target="_blank" rel="noopener noreferrer">
                         Portal Resmi Kelurahan Tambangan
                     </a>

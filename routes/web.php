@@ -11,6 +11,7 @@ use App\Http\Controllers\Admin\UmkmProdukController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\BerandaController;
 use App\Http\Controllers\GaleriPublikController;
+use App\Http\Controllers\KontakController;
 use App\Http\Controllers\MasyarakatController;
 use App\Http\Controllers\QrController;
 use App\Http\Controllers\UmkmPublikController;
@@ -25,6 +26,8 @@ Route::get('/m/{kode}', QrController::class)->name('qr.redirect');
 Route::get('/masyarakat', [MasyarakatController::class, 'index'])->name('masyarakat.index');
 Route::get('/masyarakat/{slug}', [MasyarakatController::class, 'show'])->name('masyarakat.show');
 Route::get('/galeri', [GaleriPublikController::class, 'index'])->name('galeri.index');
+Route::get('/kontak', [KontakController::class, 'index'])->name('kontak.index');
+Route::post('/kontak', [KontakController::class, 'store'])->name('kontak.store');
 
 // Autentikasi admin
 Route::get('/masuk', [LoginController::class, 'create'])->name('login');
