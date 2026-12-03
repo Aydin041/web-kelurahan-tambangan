@@ -8,7 +8,7 @@ Dokumen ini diperbarui setiap sesi kerja. Satu bagian per minggu, minggu terbaru
 |---|---|---|---|
 | 0 | Fondasi proyek | Selesai | 6/6 |
 | 1 | UMKM dan QR | Hampir selesai (uji visual browser tertunda) | 9/11 |
-| 2 | Galeri, proker, aspirasi, log, ekspor | Sedang dikerjakan | 1/6 |
+| 2 | Galeri, proker, aspirasi, log, ekspor | Sedang dikerjakan | 4/6 |
 | 3 | Kontributor dan moderasi (opsional) | Ditunda | — |
 | 4 | Penyelesaian dan serah terima | Belum mulai | 0/5 |
 
@@ -47,7 +47,9 @@ Salin bagian di bawah untuk setiap minggu baru.
 - *(Fase 2a — Proker, Masyarakat, Galeri)* CRUD Admin Proker (`/admin/proker`, izin `proker.kelola`) dan CRUD Admin Galeri (`/admin/galeri`, izin `galeri.kelola`) dengan unggah foto ke disk `uploads` selesai dibangun.
 - *(Fase 2a — Proker, Masyarakat, Galeri)* Halaman publik `/masyarakat` (filter kategori hanya menampilkan kategori yang memiliki proker `tayang`), `/masyarakat/{slug}` (detail proker beserta galeri foto terkait), dan `/galeri` (filter kategori dan perbesar foto `<dialog>` tanpa library eksternal) selesai dibangun serta ditautkan dari navbar dan beranda.
 - *(Fase 2a — Proker, Masyarakat, Galeri)* `KategoriUmkmSeeder` diperbarui menjadi idempoten (`updateOrCreate`) dan dicatat di bagian 13 `docs/SPEC.md` untuk dijalankan setelah `migrate` di produksi.
-- `php artisan test`: **37 passed (284 assertions)** (`ProkerGaleriTest` 4/4 lolos).
+- *(Fase 2b — Kontak, Aspirasi, Pengaturan)* Halaman publik `/kontak` (info kelurahan & formulir aspirasi dengan validasi 10–1000 karakter, honeypot, pembatasan 3 kiriman/jam per `ip_hash` HMAC), Admin Aspirasi (`/admin/aspirasi` dengan filter status, baca otomatis tandai `dibaca`, tandai `selesai`, hapus), dan Admin Pengaturan (`/admin/pengaturan` khusus Super Admin untuk `kontak_kelurahan`, `alamat_kelurahan`, `tautan_resmi`, `tautan_iumk`, `foto_selayang_pandang`) selesai dibangun.
+- *(Fase 2b — Kontak, Aspirasi, Pengaturan)* `DummyDataSeeder` dan `dummy:hapus` diperbarui untuk aspirasi dummy bertanda `[DUMMY]`, dan Beranda menampilkan `foto_selayang_pandang` bila tersedia.
+- `php artisan test`: **42 passed (328 assertions)** (`KontakAspirasiPengaturanTest` 5/5 lolos).
 
 **Sedang dikerjakan**
 - Uji visual responsif (360 px dan 1280 px) dan pratinjau cetak kartu QR satu halaman pada browser nyata.
@@ -68,4 +70,4 @@ Salin bagian di bawah untuk setiap minggu baru.
 - Selesaikan uji visual 360 px / 1280 px dan pratinjau cetak QR di browser, lalu lanjut ke Fase 2 (Galeri, Proker, Masyarakat, Kontak & Aspirasi, Log Aktivitas, Pengaturan penuh, dan Ekspor CSV).
 
 **Persentase uji per fase**
-- Fase 0: 6/6 · Fase 1: 9/11 · Fase 2: 1/6 · Fase 4: 0/5
+- Fase 0: 6/6 · Fase 1: 9/11 · Fase 2: 4/6 · Fase 4: 0/5
