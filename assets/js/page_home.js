@@ -107,72 +107,7 @@ function renderHomeView() {
       </div>
     </section>
 
-    <!-- Layanan Administrasi Unggulan -->
-    <section class="section" style="background:var(--color-soft-blue);">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">Pelayanan Terpadu</span>
-          <h2 class="section-title">Informasi Layanan Administrasi Kelurahan</h2>
-          <p class="section-subtitle">Panduan persyaratan berkas, alur pembuatan surat keterangan, dan estimasi waktu penyelesaian di Kelurahan Tambangan.</p>
-        </div>
-
-        <div class="service-grid">
-          ${appData.services.slice(0, 3).map(s => `
-            <div class="service-card">
-              <div class="service-icon-box"><i class="fas fa-file-signature"></i></div>
-              <span class="badge badge-info" style="align-self:flex-start; margin-bottom:8px;">${s.code}</span>
-              <h3 class="service-title">${s.title}</h3>
-              <p class="service-desc">${s.desc}</p>
-              <div class="service-meta">
-                <span><i class="far fa-clock"></i> Estimasi: <strong>${s.est}</strong></span>
-                <span><i class="fas fa-tag"></i> <strong>${s.cost}</strong></span>
-              </div>
-              <button onclick="showServiceDetail(${s.id})" class="btn btn-secondary" style="margin-top:16px; width:100%;">Lihat Persyaratan & Alur</button>
-            </div>
-          `).join('')}
-        </div>
-
-        <div style="text-align:center; margin-top:36px;">
-          <a href="https://keltambangan.semarangkota.go.id/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Akses Layanan Resmi di Web Pemkot Tambangan <i class="fas fa-external-link-alt"></i></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Berita & Pengumuman Terbaru -->
-    <section class="section" style="background:#fff;">
-      <div class="container">
-        <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:36px; flex-wrap:wrap; gap:16px;">
-          <div>
-            <span class="section-tag">Kabar Tambangan</span>
-            <h2 class="section-title" style="margin-bottom:0;">Warta & Berita Terkini</h2>
-          </div>
-          <div style="display:flex; gap:10px;">
-            <a href="https://keltambangan.semarangkota.go.id/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Berita Resmi di Web Pemkot <i class="fas fa-external-link-alt"></i></a>
-          </div>
-        </div>
-
-        <div class="news-grid">
-          ${appData.news.slice(0, 3).map(n => `
-            <div class="news-card">
-              <img src="${n.image}" alt="${n.title}" class="news-thumb">
-              <div class="news-body">
-                <div class="news-category-date">
-                  <span class="badge badge-info">${n.category}</span>
-                  <span><i class="far fa-calendar-alt"></i> ${n.date}</span>
-                </div>
-                <h3 class="news-title" onclick="showNewsDetail(${n.id})">${n.title}</h3>
-                <p class="news-excerpt">${n.excerpt}</p>
-                <button onclick="showNewsDetail(${n.id})" style="background:none; border:none; color:var(--color-blue-support); font-weight:700; text-align:left; padding:0; cursor:pointer; font-size:0.88rem;">
-                  Baca Selengkapnya <i class="fas fa-arrow-right"></i>
-                </button>
-              </div>
-            </div>
-          `).join('')}
-        </div>
-      </div>
-    </section>
-
-    <!-- Highlight Agenda Terdekat & Potensi UMKM -->
+    <!-- Highlight Potensi UMKM -->
     <section class="section" style="background:var(--color-warm-white);">
       <div class="container">
         <div style="display:grid; grid-template-columns:1.2fr 1fr; gap:36px;">
