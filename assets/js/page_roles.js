@@ -92,7 +92,7 @@ async function changeUserRole(userId, newRole) {
   if (typeof updateUserRoleInSupabase === 'function') {
     await updateUserRoleInSupabase(userId, newRole);
   }
-  alert('Role akun berhasil diperbarui!');
+  showToast('Role akun berhasil diperbarui!');
   renderCurrentView();
 }
 
@@ -130,7 +130,7 @@ async function submitResetPassword(email) {
     newPwd = 'Tambangan' + Math.floor(1000 + Math.random() * 9000) + '!';
   }
   closeModal();
-  alert(`Password baru untuk ${email} telah ditetapkan:\n\nPassword: ${newPwd}\n\nSilakan berikan password ini kepada pengguna.`);
+  showToast(`Password baru untuk ${email} telah ditetapkan:\n\nPassword: ${newPwd}\n\nSilakan berikan password ini kepada pengguna.`);
 }
 
 function showDeleteUserModal(userId, name, email) {
@@ -165,7 +165,7 @@ function showDeleteUserModal(userId, name, email) {
 async function confirmDeleteUser(userId, email) {
   const val = document.getElementById('delete-confirm-input')?.value.trim();
   if (val !== 'HAPUS') {
-    alert('Ketik HAPUS dengan huruf kapital untuk melanjutkan!');
+    showToast('Ketik HAPUS dengan huruf kapital untuk melanjutkan!');
     return;
   }
   appData.users = appData.users.filter(u => String(u.id) !== String(userId));
@@ -174,7 +174,7 @@ async function confirmDeleteUser(userId, email) {
   }
   closeModal();
   renderCurrentView();
-  alert(`Akun ${email} berhasil dihapus permanen.`);
+  showToast(`Akun ${email} berhasil dihapus permanen.`);
 }
 
 async function deleteUserAccount(userId, email) {
@@ -184,7 +184,7 @@ async function deleteUserAccount(userId, email) {
     await deleteUserProfileInSupabase(userId);
   }
   renderCurrentView();
-  alert(`Akun ${email} berhasil dihapus.`);
+  showToast(`Akun ${email} berhasil dihapus.`);
 }
 
 function showAddUserModal() {
@@ -238,7 +238,7 @@ async function addNewUser() {
   if (typeof createAccountInSupabase === 'function') {
     const res = await createAccountInSupabase(name, username, password, roleValue);
     if (!res.ok) {
-      alert('Gagal membuat akun di Supabase: ' + res.msg);
+      showToast('Gagal membuat akun di Supabase: ' + res.msg);
       return;
     }
   } else {
@@ -254,7 +254,7 @@ async function addNewUser() {
   }
   closeModal();
   renderCurrentView();
-  alert(`Akun "${name}" (${roleLabel}) berhasil dibuat!`);
+  showToast(`Akun "${name}" (${roleLabel}) berhasil dibuat!`);
 }
 
 function toggleUserStatus(id) {

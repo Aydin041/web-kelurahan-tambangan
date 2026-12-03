@@ -22,7 +22,7 @@ function handleAdminLoginSubmit() {
   const captchaInput = (document.getElementById('login-captcha-input')?.value || '').trim().toUpperCase();
 
   if (captchaInput !== currentLoginCaptcha) {
-    alert('Kode Captcha tidak sesuai! Silakan coba lagi.');
+    showToast('Kode Captcha tidak sesuai! Silakan coba lagi.');
     generateLoginCaptcha();
     return;
   }
@@ -349,7 +349,7 @@ function approveContent(id) {
   const item = appData.contentWorkflow.find(w => w.id === id);
   if (item) {
     item.status = 'Disetujui';
-    alert(`Usulan "${item.title}" berhasil DISETUJUI dan langsung diterbitkan ke website publik Kelurahan Tambangan!`);
+    showToast(`Usulan "${item.title}" berhasil DISETUJUI dan langsung diterbitkan ke website publik Kelurahan Tambangan!`);
     renderCurrentView();
   }
 }
@@ -358,7 +358,7 @@ function rejectContent(id) {
   const item = appData.contentWorkflow.find(w => w.id === id);
   if (item) {
     item.status = 'Ditolak';
-    alert(`Usulan "${item.title}" DITOLAK dengan catatan perbaikan.`);
+    showToast(`Usulan "${item.title}" DITOLAK dengan catatan perbaikan.`);
     renderCurrentView();
   }
 }
@@ -494,7 +494,7 @@ function submitNewBerita() {
   });
   
   closeModal();
-  alert(`Berita "${title}" berhasil diterbitkan di website Kelurahan Tambangan!`);
+  showToast(`Berita "${title}" berhasil diterbitkan di website Kelurahan Tambangan!`);
   renderCurrentView();
 }
 
@@ -502,7 +502,7 @@ function deleteBerita(id) {
   if (confirm('Yakin ingin menghapus berita ini dari website?')) {
     appData.news = appData.news.filter(n => n.id !== id);
     renderCurrentView();
-    alert('Berita berhasil dihapus.');
+    showToast('Berita berhasil dihapus.');
   }
 }
 
@@ -630,7 +630,7 @@ function submitNewPengumuman() {
   });
   
   closeModal();
-  alert(`Pengumuman "${title}" berhasil diterbitkan!`);
+  showToast(`Pengumuman "${title}" berhasil diterbitkan!`);
   renderCurrentView();
 }
 
@@ -638,7 +638,7 @@ function deletePengumuman(id) {
   if (confirm('Yakin ingin menghapus pengumuman ini?')) {
     appData.announcements = appData.announcements.filter(a => a.id !== id);
     renderCurrentView();
-    alert('Pengumuman berhasil dihapus.');
+    showToast('Pengumuman berhasil dihapus.');
   }
 }
 
@@ -780,7 +780,7 @@ function submitNewAgenda() {
   }
   
   closeModal();
-  alert(`Agenda "${title}" berhasil ditambahkan!`);
+  showToast(`Agenda "${title}" berhasil ditambahkan!`);
   renderCurrentView();
 }
 
@@ -791,7 +791,7 @@ function deleteAgenda(id) {
       deleteAgendaFromSupabase(id);
     }
     renderCurrentView();
-    alert('Agenda berhasil dihapus.');
+    showToast('Agenda berhasil dihapus.');
   }
 }
 
@@ -895,7 +895,7 @@ function submitNewGaleri() {
   }
   
   closeModal();
-  alert(`Foto "${title}" berhasil ditambahkan ke galeri!`);
+  showToast(`Foto "${title}" berhasil ditambahkan ke galeri!`);
   renderCurrentView();
 }
 
@@ -906,7 +906,7 @@ function deleteGaleri(id) {
       deleteGalleryFromSupabase(id);
     }
     renderCurrentView();
-    alert('Foto berhasil dihapus dari galeri.');
+    showToast('Foto berhasil dihapus dari galeri.');
   }
 }
 
@@ -1108,7 +1108,7 @@ function submitEditUmkm(id) {
   }).filter(Boolean);
 
   if (updatedProducts.length === 0) {
-    alert('Minimal harus ada 1 menu/produk yang diisi! Tidak boleh kosong semua.');
+    showToast('Minimal harus ada 1 menu/produk yang diisi! Tidak boleh kosong semua.');
     return;
   }
 
@@ -1130,7 +1130,7 @@ function submitEditUmkm(id) {
     updateUmkmInSupabase(p);
   }
   closeModal();
-  alert(`Data UMKM "${p.name}" berhasil diperbarui!`);
+  showToast(`Data UMKM "${p.name}" berhasil diperbarui!`);
   renderCurrentView();
 }
 
@@ -1142,7 +1142,7 @@ function deleteUmkm(id) {
       deleteUmkmFromSupabase(id);
     }
     renderCurrentView();
-    alert('Data UMKM berhasil dihapus.');
+    showToast('Data UMKM berhasil dihapus.');
   }
 }
 
@@ -1272,7 +1272,7 @@ function submitNewLayanan() {
   });
   closeModal();
   renderCurrentView();
-  alert('Layanan baru berhasil ditambahkan!');
+  showToast('Layanan baru berhasil ditambahkan!');
 }
 
 function showEditLayananModal(id) {
@@ -1329,14 +1329,14 @@ function submitEditLayanan(id) {
   s.requirements = document.getElementById('edit-lay-req').value.split('\n').map(r => r.trim()).filter(Boolean);
   closeModal();
   renderCurrentView();
-  alert('Data layanan berhasil diperbarui!');
+  showToast('Data layanan berhasil diperbarui!');
 }
 
 function deleteLayanan(id) {
   if (confirm('Yakin ingin menghapus layanan ini?')) {
     appData.services = appData.services.filter(item => item.id !== id);
     renderCurrentView();
-    alert('Layanan berhasil dihapus.');
+    showToast('Layanan berhasil dihapus.');
   }
 }
 
@@ -1352,7 +1352,7 @@ function renderAdminProfilView() {
       <button class="btn btn-secondary" onclick="navigateTo('profil')" style="font-size:0.82rem;"><i class="fas fa-eye"></i> Lihat Halaman Profil</button>
     </div>
     <div class="admin-card" style="padding:26px;">
-      <form onsubmit="event.preventDefault(); appData.profilVisi=document.getElementById('prof-visi').value; appData.profilMisi=document.getElementById('prof-misi').value; alert('Profil Visi & Misi berhasil disimpan!');">
+      <form onsubmit="event.preventDefault(); appData.profilVisi=document.getElementById('prof-visi').value; appData.profilMisi=document.getElementById('prof-misi').value; showToast('Profil Visi & Misi berhasil disimpan!');">
         <div class="form-group">
           <label class="form-label">Visi Kelurahan Tambangan *</label>
           <textarea id="prof-visi" rows="3" required class="form-control">${visi}</textarea>
@@ -1486,7 +1486,7 @@ function submitNewWorkflow() {
   });
 
   closeModal();
-  alert('Usulan konten berhasil dikirim dan masuk ke antrian review Admin!');
+  showToast('Usulan konten berhasil dikirim dan masuk ke antrian review Admin!');
   navigateTo('admin_dashboard');
 }
 
@@ -1542,7 +1542,7 @@ function renderAdminSettingsView() {
     </div>
 
     <div class="admin-card" style="padding:28px;">
-      <form onsubmit="event.preventDefault(); alert('Pengaturan konfigurasi berhasil disimpan.');">
+      <form onsubmit="event.preventDefault(); showToast('Pengaturan konfigurasi berhasil disimpan.');">
         <div class="form-group">
           <label class="form-label">Nama Wilayah Kelurahan</label>
           <input type="text" value="Kelurahan Tambangan" class="form-control" readonly>
