@@ -134,30 +134,15 @@ function renderAdminLayout(subView) {
 
           <div class="admin-nav-group-title">Manajemen Konten Publik</div>
           ${appData.activeRole !== 'kontributor' ? `
-            <a class="admin-nav-item ${subView === 'admin_berita' ? 'active' : ''}" onclick="navigateTo('admin_berita')">
-              <i class="fas fa-newspaper"></i> 2. Manajemen Berita
-            </a>
-            <a class="admin-nav-item ${subView === 'admin_pengumuman' ? 'active' : ''}" onclick="navigateTo('admin_pengumuman')">
-              <i class="fas fa-bullhorn"></i> 3. Manajemen Pengumuman
-            </a>
-            <a class="admin-nav-item ${subView === 'admin_agenda' ? 'active' : ''}" onclick="navigateTo('admin_agenda')">
-              <i class="far fa-calendar-alt"></i> 4. Manajemen Agenda
-            </a>
             <a class="admin-nav-item ${subView === 'admin_galeri' ? 'active' : ''}" onclick="navigateTo('admin_galeri')">
-              <i class="fas fa-images"></i> 5. Manajemen Galeri
+              <i class="fas fa-images"></i> Manajemen Galeri
             </a>
             <a class="admin-nav-item ${subView === 'admin_umkm' ? 'active' : ''}" onclick="navigateTo('admin_umkm')">
-              <i class="fas fa-store-alt"></i> 6. Direktori UMKM
-            </a>
-            <a class="admin-nav-item ${subView === 'admin_profil' ? 'active' : ''}" onclick="navigateTo('admin_profil')">
-              <i class="fas fa-id-card"></i> 7. Halaman Profil
-            </a>
-            <a class="admin-nav-item ${subView === 'admin_layanan' ? 'active' : ''}" onclick="navigateTo('admin_layanan')">
-              <i class="fas fa-concierge-bell"></i> 8. Informasi Layanan
+              <i class="fas fa-store-alt"></i> Direktori UMKM
             </a>
           ` : ''}
           <a class="admin-nav-item ${subView === 'admin_workflow' ? 'active' : ''}" onclick="navigateTo('admin_workflow')">
-            <i class="fas fa-tasks"></i> 9. Pengajuan Konten
+            <i class="fas fa-tasks"></i> Pengajuan Konten
           </a>
 
           ${appData.activeRole === 'super_admin' ? `

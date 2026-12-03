@@ -78,35 +78,6 @@ function renderHomeView() {
       </div>
     </section>
 
-    <!-- Ringkasan Statistik (Data Demonstrasi Terlabel Jelas) -->
-    <section class="container">
-      <div class="stats-banner">
-        <div style="text-align:center; margin-bottom:20px;">
-          <span class="badge badge-demo" style="background:rgba(255,255,255,0.15); color:#FEE7B3; border:1px solid rgba(245,163,26,0.5);">
-            <i class="fas fa-info-circle"></i> Data Estimasi Demonstrasi — Menunggu Sinkronisasi Data Resmi Kecamatan Mijen
-          </span>
-        </div>
-        <div class="stats-grid">
-          <div class="stat-item">
-            <h3>${appData.stats.penduduk}</h3>
-            <p>Estimasi Jiwa Penduduk</p>
-          </div>
-          <div class="stat-item">
-            <h3>${appData.stats.kk}</h3>
-            <p>Estimasi Kepala Keluarga</p>
-          </div>
-          <div class="stat-item">
-            <h3>${appData.stats.rtrw}</h3>
-            <p>Struktur Kelembagaan Warga</p>
-          </div>
-          <div class="stat-item">
-            <h3>${appData.stats.umkmCount}</h3>
-            <p>Pelaku Usaha Mikro Binaan</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- Highlight Potensi UMKM -->
     <section class="section" style="background:var(--color-warm-white);">
       <div class="container">
