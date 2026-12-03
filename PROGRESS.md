@@ -7,7 +7,7 @@ Dokumen ini diperbarui setiap sesi kerja. Satu bagian per minggu, minggu terbaru
 | Fase | Isi | Status | Uji lolos |
 |---|---|---|---|
 | 0 | Fondasi proyek | Selesai | 6/6 |
-| 1 | UMKM dan QR | Belum mulai | 0/11 |
+| 1 | UMKM dan QR | Hampir selesai (uji visual browser tertunda) | 9/11 |
 | 2 | Galeri, proker, aspirasi, log, ekspor | Belum mulai | 0/6 |
 | 3 | Kontributor dan moderasi (opsional) | Ditunda | — |
 | 4 | Penyelesaian dan serah terima | Belum mulai | 0/5 |
@@ -32,28 +32,32 @@ Salin bagian di bawah untuk setiap minggu baru.
 ## Minggu 0 — 3–6 Desember 2026
 
 **Selesai (sudah diuji)**
-- File proyek lama (`assets/`, `index.html`, `supabase_rls.sql`, `supabase_schema.sql`, serta dokumen lama di akar) dihapus di branch `fitur/bangun-ulang-laravel`, menyisakan `.git`, `AGENTS.md`, `PROGRESS.md`, dan `docs/` (termasuk `docs/arsip-lama/`).
-- Laravel 12 (`laravel/framework v12.75.0`) terpasang di akar repo dan berjalan lokal di `php artisan serve` (HTTP 200 pada `/`).
-- Koneksi MySQL 8.0.30 (`kkn_tambangan` untuk lokal, `kkn_tambangan_testing` untuk PHPUnit) berfungsi; 10 berkas migrasi (`users`, `cache`, `jobs`, `umkm`, `umkm_produk`, `proker`, `galeri`, `aspirasi`, `pengaturan`, `log_aktivitas`) berhasil dijalankan.
-- `config/permissions.php`, `User::hasPermission()`, dan pendaftaran Gate di `AppServiceProvider` disiapkan sesuai bagian 7 SPEC.
-- Perintah `php artisan admin:buat` dibuat untuk membuat akun `super_admin` dengan validasi password minimal 10 karakter.
-- `php artisan test` lolos: 8 test passed (48 assertions), mencakup `PermissionsTest`, `BuatAdminCommandTest`, `ExampleTest`, dan `Unit\ExampleTest`.
-- `php artisan route:list` diperiksa (4 rute awal: `/`, `storage/{path}`, `up`).
+- *(Fase 0)* File proyek lama (`assets/`, `index.html`, `supabase_rls.sql`, `supabase_schema.sql`, serta dokumen lama di akar) dihapus di branch `fitur/bangun-ulang-laravel`, menyisakan `.git`, `AGENTS.md`, `PROGRESS.md`, dan `docs/` (termasuk `docs/arsip-lama/`).
+- *(Fase 0)* Laravel 12 (`laravel/framework v12.75.0`) terpasang, terhubung ke MySQL 8.0.30 (`kkn_tambangan` & `kkn_tambangan_testing`), 10 migrasi berhasil, `config/permissions.php` + Gate + `php artisan admin:buat` aktif.
+- *(Fase 1)* `config/database.php` diperbarui memakai pengecekan versi PHP (`PHP_VERSION_ID >= 80500`) untuk konstanta SSL MySQL agar berjalan di PHP 8.2–8.5 tanpa deprecation warning; `bacon/bacon-qr-code` v3.1.1 terpasang untuk membuat QR SVG di server.
+- *(Fase 1)* Login (`/masuk`) dan logout (`/keluar`) berfungsi dengan pembatasan 5 percobaan per menit dan penolakan akun `aktif = false` (`AuthTest`).
+- *(Fase 1)* Manajemen pengguna (`/admin/pengguna`) khusus Super Admin berfungsi (tambah, ubah, reset password, aktif/nonaktifkan, tolak nonaktifkan diri sendiri); role `admin` ditolak HTTP 403 pada `/admin/pengguna` dan `/admin/pengaturan` (`PenggunaTest`).
+- *(Fase 1)* CRUD UMKM dan produk (`/admin/umkm`, `/admin/umkm/{umkm}/produk`) termasuk unggah foto ke `public/uploads`, validasi wajib `persetujuan_pemilik` sebelum status `tayang`, 3 mode kontak (`whatsapp`, `lokasi_saja`, `via_kelurahan`), dan unduh QR SVG berfungsi (`AdminUmkmTest`).
+- *(Fase 1)* Halaman publik Beranda (`/`), Direktori UMKM (`/umkm` dengan pencarian dan filter kategori), Detail UMKM (`/umkm/{slug}`), tautan situs resmi kelurahan & ringkasan IUMK, rute QR tetap (`/m/{kode}` ke detail/PDF dan tetap berlaku saat slug berubah), serta rute `/umkm/{slug}/cetak-qr` lolos uji fungsional (`PublikDanQrTest`, `php artisan serve`).
+- *(Fase 1)* `DummyDataSeeder` (8 UMKM, 20 produk, 4 proker, 10 galeri dengan `is_dummy = true`) dan perintah `php artisan dummy:hapus` berfungsi tanpa menghapus data asli (`DummyDataTest`).
+- `php artisan test`: **28 passed (204 assertions)** dalam 7,28 detik; `php artisan route:list`: 31 rute terdaftar.
 
 **Sedang dikerjakan**
-- Persiapan masuk ke Fase 1 (UMKM dan QR).
+- Uji visual responsif (360 px dan 1280 px) dan pratinjau cetak kartu QR satu halaman pada browser nyata.
 
 **Kendala**
-- Belum ada.
+- Subagen browser gagal terhubung ke Chrome DevTools MCP (`Could not find DevToolsActivePort for chrome at C:\Users\user\AppData\Local\Google\Chrome\User Data\DevToolsActivePort` / remote debugging Chrome belum diaktifkan di `chrome://inspect/#remote-debugging`), sehingga pemeriksaan visual browser belum bisa dijalankan otomatis.
 
 **Belum diuji**
-- Belum ada.
+- Tampilan visual Beranda, Direktori UMKM, dan Detail UMKM pada lebar layar 360 px dan 1280 px di browser nyata (fungsionalitas HTML/HTTP sudah lolos di PHPUnit dan `php artisan serve`).
+- Pratinjau cetak (`Print Preview`) halaman `/umkm/{slug}/cetak-qr` satu halaman A5/A4 di browser nyata.
 
 **Keputusan baru atau perubahan SPEC**
-- Belum ada.
+- Nama paket Composer di `docs/SPEC.md` bagian 3 diperjelas dari `bacon/qr-code` menjadi `bacon/bacon-qr-code` (v3.1.1, sesuai nama resmi di Packagist).
+- Pencocokan produk terhadap UMKM di rute `/admin/umkm/{umkm}/produk/{produk}` diperiksa langsung di controller (`abort_if($produk->umkm_id !== $umkm->id, 404)`) agar relasi Eloquent tetap memakai nama bahasa Indonesia `Umkm::produk()`.
 
 **Rencana minggu depan**
-- Mulai Fase 1: autentikasi (`/masuk`), manajemen pengguna (khusus Super Admin), CRUD UMKM & produk, QR `/m/{kode}` & cetak QR, halaman publik, serta `DummyDataSeeder` & `dummy:hapus`.
+- Selesaikan uji visual 360 px / 1280 px dan pratinjau cetak QR di browser, lalu lanjut ke Fase 2 (Galeri, Proker, Masyarakat, Kontak & Aspirasi, Log Aktivitas, Pengaturan penuh, dan Ekspor CSV).
 
 **Persentase uji per fase**
-- Fase 0: 6/6 · Fase 1: 0/11 · Fase 2: 0/6 · Fase 4: 0/5
+- Fase 0: 6/6 · Fase 1: 9/11 · Fase 2: 0/6 · Fase 4: 0/5
