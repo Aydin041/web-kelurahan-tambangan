@@ -58,9 +58,11 @@
                 <p class="text-3xl font-extrabold text-ink mt-1">{{ $categoryCount }}</p>
             </div>
             <span class="w-11 h-11 rounded-xl bg-soft flex items-center justify-center shrink-0">
-                <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <circle cx="16" cy="16" r="14" fill="#D69A2D"/>
-                    <text x="16" y="21" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="16" fill="#0F294A">S</text>
+                <svg class="w-6 h-6 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                    <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                    <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                    <rect x="14" y="14" width="7" height="7" rx="1.5"/>
                 </svg>
             </span>
         </div>
@@ -70,9 +72,11 @@
                 <p class="text-3xl font-extrabold text-ink mt-1">{{ $menuCount }}</p>
             </div>
             <span class="w-11 h-11 rounded-xl bg-gold-soft flex items-center justify-center shrink-0">
-                <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <circle cx="16" cy="16" r="12" fill="#FFFFFF" stroke="#D69A2D" stroke-width="3"/>
-                    <circle cx="16" cy="16" r="4" fill="#D69A2D"/>
+                <svg class="w-6 h-6 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="7" height="7" rx="1"/>
+                    <rect x="14" y="3" width="7" height="7" rx="1"/>
+                    <rect x="3" y="14" width="7" height="7" rx="1"/>
+                    <path d="M14 14h3v3h-3zM17 17h4v4h-4zM14 20h3"/>
                 </svg>
             </span>
         </div>
