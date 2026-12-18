@@ -1,6 +1,6 @@
 @props(['umkm'])
 
-<article class="bg-surface border border-border rounded-2xl overflow-hidden flex flex-col hover:border-accent/50 transition-colors">
+<article class="bg-surface border border-border rounded-2xl overflow-hidden flex flex-col shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:border-accent/40 transition-all duration-200">
     <a href="{{ route('umkm.show', $umkm->slug) }}" class="block aspect-[4/3] bg-placeholder overflow-hidden relative">
         @if ($umkm->coverPhoto)
             <img src="{{ $umkm->coverPhoto->url }}" alt="{{ $umkm->name }}" loading="lazy" class="w-full h-full object-cover">

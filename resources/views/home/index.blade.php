@@ -3,46 +3,55 @@
 @section('title', 'SIDIKU — Katalog UMKM Kelurahan Tambangan')
 
 @section('content')
-{{-- Hero --}}
-<section class="max-w-container mx-auto px-4 sm:px-6 pt-10 pb-14 lg:py-16">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        <div class="lg:col-span-7 space-y-6">
-            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-soft text-ink border border-gold/30 text-xs font-semibold">
+{{-- Hero Navy Radial Gradient --}}
+<section class="text-white pt-12 pb-20 lg:pt-16 lg:pb-24" style="background: radial-gradient(ellipse at 70% 30%, #1a3672 0%, #0a1431 70%);">
+    <div class="max-w-container mx-auto px-4 sm:px-6">
+        <div class="max-w-3xl space-y-6">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-white text-xs font-semibold backdrop-blur-sm">
                 <span class="w-2 h-2 rounded-full bg-gold"></span>
                 Kelurahan Tambangan &middot; Kec. Mijen, Semarang
             </span>
-            <h1 class="text-[32px] lg:text-[52px] font-extrabold text-ink leading-[1.12] tracking-tight">
-                Temukan Usaha Warga Kelurahan Tambangan
+            <h1 class="text-[32px] lg:text-[50px] font-extrabold leading-[1.12] tracking-tight">
+                Temukan Usaha Warga <span class="text-gold">Kelurahan Tambangan</span>
             </h1>
-            <p class="text-base sm:text-lg text-muted max-w-xl leading-relaxed">
+            <p class="text-base sm:text-lg text-slate-200 max-w-2xl leading-relaxed pl-4 border-l-4 border-gold">
                 Jelajahi katalog UMKM lokal, lihat lokasi di peta, hubungi langsung lewat WhatsApp, dan buka menu digital lengkap dalam satu sentuhan.
             </p>
-            <div class="flex flex-col sm:flex-row gap-3 pt-1">
-                <a href="{{ route('umkm.index') }}" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-accent text-white font-semibold text-sm hover:bg-accent-dark transition-colors">
+            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                <a href="{{ route('umkm.index') }}" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-gold text-[#0a1431] font-bold text-sm hover:opacity-90 transition-opacity">
                     Lihat Daftar UMKM
                 </a>
-                <a href="{{ route('map') }}" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl border border-accent text-accent font-semibold text-sm hover:bg-soft transition-colors">
-                    Buka Peta
+                <a href="{{ route('map') }}" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-white/10 border border-white/20 text-white font-semibold text-sm hover:bg-white/20 transition-colors">
+                    Buka Peta Persebaran
                 </a>
             </div>
         </div>
+    </div>
+</section>
 
-        <div class="lg:col-span-5 grid grid-cols-2 gap-3">
-            <div class="bg-soft rounded-2xl p-6 flex flex-col justify-between min-h-[150px]">
-                <span class="text-xs font-semibold text-accent-dark uppercase">UMKM Terbit</span>
-                <span class="text-4xl font-extrabold text-ink">{{ $publishedCount }}</span>
+{{-- Overlapping Stat Cards --}}
+<section class="max-w-container mx-auto px-4 sm:px-6 -mt-10 sm:-mt-12 relative z-10 mb-6">
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-surface border border-border rounded-2xl p-6 shadow-md flex items-center justify-between">
+            <div>
+                <span class="text-xs font-semibold text-muted uppercase tracking-wider">UMKM Terbit</span>
+                <p class="text-3xl font-extrabold text-ink mt-1">{{ $publishedCount }}</p>
             </div>
-            <div class="bg-surface border border-border rounded-2xl p-6 flex flex-col justify-between min-h-[150px]">
-                <span class="text-xs font-semibold text-muted uppercase">Kategori</span>
-                <span class="text-4xl font-extrabold text-ink">{{ $categoryCount }}</span>
+            <span class="w-10 h-10 rounded-xl bg-soft text-accent flex items-center justify-center font-extrabold text-sm">U</span>
+        </div>
+        <div class="bg-surface border border-border rounded-2xl p-6 shadow-md flex items-center justify-between">
+            <div>
+                <span class="text-xs font-semibold text-muted uppercase tracking-wider">Kategori Usaha</span>
+                <p class="text-3xl font-extrabold text-ink mt-1">{{ $categoryCount }}</p>
             </div>
-            <div class="col-span-2 bg-dark-card text-white rounded-2xl p-6 flex items-center justify-between">
-                <div>
-                    <span class="text-xs font-semibold text-soft uppercase">Menu Digital Tersedia</span>
-                    <p class="text-sm text-white/80 mt-1">Akses menu PDF lewat Google Drive &amp; QR</p>
-                </div>
-                <span class="text-4xl font-extrabold">{{ $menuCount }}</span>
+            <span class="w-10 h-10 rounded-xl bg-soft text-accent flex items-center justify-center font-extrabold text-sm">K</span>
+        </div>
+        <div class="bg-surface border border-border rounded-2xl p-6 shadow-md flex items-center justify-between">
+            <div>
+                <span class="text-xs font-semibold text-muted uppercase tracking-wider">Menu Digital</span>
+                <p class="text-3xl font-extrabold text-ink mt-1">{{ $menuCount }}</p>
             </div>
+            <span class="w-10 h-10 rounded-xl bg-gold-soft text-gold flex items-center justify-center font-extrabold text-sm">QR</span>
         </div>
     </div>
 </section>
