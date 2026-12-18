@@ -12,9 +12,9 @@ class SidikuAuthTest extends TestCase
 
     public function test_guest_is_redirected_from_admin_to_login(): void
     {
-        $this->get('/admin')->assertRedirect('/login');
-        $this->get('/admin/umkm')->assertRedirect('/login');
-        $this->get('/admin/kategori')->assertRedirect('/login');
+        $this->get('/admin')->assertRedirect('/masuk-pengelola-kkn15');
+        $this->get('/admin/umkm')->assertRedirect('/masuk-pengelola-kkn15');
+        $this->get('/admin/kategori')->assertRedirect('/masuk-pengelola-kkn15');
     }
 
     public function test_registration_route_does_not_exist(): void
@@ -29,9 +29,10 @@ class SidikuAuthTest extends TestCase
             'password' => bcrypt('rahasia123'),
         ]);
 
-        $response = $this->post('/login', [
+        $response = $this->withSession(['login_captcha_answer' => 7])->post('/masuk-pengelola-kkn15', [
             'email' => $user->email,
             'password' => 'rahasia123',
+            'captcha' => 7,
         ]);
 
         $response->assertRedirect('/dashboard');
@@ -43,15 +44,17 @@ class SidikuAuthTest extends TestCase
         $user = User::factory()->create();
 
         for ($i = 0; $i < 5; $i++) {
-            $this->post('/login', [
+            $this->withSession(['login_captcha_answer' => 7])->post('/masuk-pengelola-kkn15', [
                 'email' => $user->email,
                 'password' => 'salah',
+                'captcha' => 7,
             ]);
         }
 
-        $response = $this->post('/login', [
+        $response = $this->withSession(['login_captcha_answer' => 7])->post('/masuk-pengelola-kkn15', [
             'email' => $user->email,
             'password' => 'salah',
+            'captcha' => 7,
         ]);
 
         $response->assertSessionHasErrors('email');

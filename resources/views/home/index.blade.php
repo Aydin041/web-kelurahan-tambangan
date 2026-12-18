@@ -29,8 +29,8 @@
             </div>
 
             <div class="lg:col-span-4 flex justify-center lg:justify-end">
-                <div class="bg-white/10 border border-white/20 backdrop-blur-md rounded-3xl p-5 shadow-2xl">
-                    <img src="{{ asset('images/logo-kkn.jpg') }}" alt="Logo KKN Tematik 38 Desa Tambangan Kelompok 15" class="w-48 h-48 sm:w-56 sm:h-56 rounded-2xl object-contain bg-white p-3">
+                <div class="bg-white/10 border border-white/20 backdrop-blur-md rounded-full p-4 shadow-2xl">
+                    <img src="{{ asset('images/logo-kkn.jpg') }}" alt="Logo KKN Tematik 38 Desa Tambangan Kelompok 15" class="w-48 h-48 sm:w-56 sm:h-56 rounded-full object-contain bg-white p-3">
                 </div>
             </div>
         </div>

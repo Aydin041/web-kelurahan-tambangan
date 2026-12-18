@@ -12,7 +12,7 @@ class AuthenticationTest extends TestCase
 
     public function test_login_screen_can_be_rendered(): void
     {
-        $response = $this->get('/login');
+        $response = $this->get('/masuk-pengelola-kkn15');
 
         $response->assertStatus(200);
     }
@@ -21,9 +21,10 @@ class AuthenticationTest extends TestCase
     {
         $user = User::factory()->create();
 
-        $response = $this->post('/login', [
+        $response = $this->withSession(['login_captcha_answer' => 5])->post('/masuk-pengelola-kkn15', [
             'email' => $user->email,
             'password' => 'password',
+            'captcha' => 5,
         ]);
 
         $this->assertAuthenticated();

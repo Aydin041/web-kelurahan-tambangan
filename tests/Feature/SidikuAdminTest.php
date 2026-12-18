@@ -106,7 +106,7 @@ class SidikuAdminTest extends TestCase
             'menu_url' => 'https://drive.google.com/drive/folders/qr123',
         ]);
 
-        $this->get("/admin/umkm/{$umkm->id}/qr.svg")->assertRedirect('/login');
+        $this->get("/admin/umkm/{$umkm->id}/qr.svg")->assertRedirect('/masuk-pengelola-kkn15');
 
         $this->actingAs($admin)->get("/admin/umkm/{$umkm->id}/qr.svg")
             ->assertOk()

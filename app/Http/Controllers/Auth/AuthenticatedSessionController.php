@@ -16,7 +16,13 @@ class AuthenticatedSessionController extends Controller
      */
     public function create(): View
     {
-        return view('auth.login');
+        $a = random_int(1, 9);
+        $b = random_int(1, 9);
+        session(['login_captcha_answer' => $a + $b]);
+
+        return view('auth.login', [
+            'captchaQuestion' => "{$a} + {$b}",
+        ]);
     }
 
     /**

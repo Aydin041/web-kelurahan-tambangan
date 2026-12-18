@@ -21,7 +21,7 @@
     <header class="sticky top-0 z-40 bg-[#0a1431]/95 backdrop-blur-md border-b border-white/10 text-white">
         <div class="max-w-container mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
             <a href="{{ route('home') }}" class="flex items-center gap-3 font-extrabold text-xl tracking-tight text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-lg px-1">
-                <img src="{{ asset('images/logo-kkn.jpg') }}" alt="Logo KKN Tematik 38 Kelompok 15" class="w-11 h-11 rounded-xl object-contain bg-white p-0.5 shadow-sm">
+                <img src="{{ asset('images/logo-kkn.jpg') }}" alt="Logo KKN Tematik 38 Kelompok 15" class="w-11 h-11 rounded-full object-contain bg-white p-0.5 shadow-sm">
                 <span>SIDIKU</span>
             </a>
 

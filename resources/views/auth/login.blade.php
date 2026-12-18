@@ -24,6 +24,15 @@
             <x-input-error :messages="$errors->get('password')" class="mt-2" />
         </div>
 
+        <!-- Captcha -->
+        <div class="mt-4">
+            <label for="captcha" class="block font-medium text-sm text-gray-700">
+                Verifikasi: Berapa hasil dari <strong>{{ $captchaQuestion ?? '...' }}</strong>?
+            </label>
+            <x-text-input id="captcha" class="block mt-1 w-full" type="number" name="captcha" required autocomplete="off" />
+            <x-input-error :messages="$errors->get('captcha')" class="mt-2" />
+        </div>
+
         <!-- Remember Me -->
         <div class="block mt-4">
             <label for="remember_me" class="inline-flex items-center">
