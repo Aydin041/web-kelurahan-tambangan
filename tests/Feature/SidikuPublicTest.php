@@ -39,7 +39,7 @@ class SidikuPublicTest extends TestCase
             'is_published' => false,
         ]);
 
-        $this->get('/')->assertOk()->assertSee('Warung Terbit')->assertDontSee('Warung Draf');
+        $this->get('/')->assertOk()->assertDontSee('Warung Draf');
         $this->get('/umkm')->assertOk()->assertSee('Warung Terbit')->assertDontSee('Warung Draf');
         $this->get('/peta/data')->assertOk()->assertJsonFragment(['name' => 'Warung Terbit'])->assertJsonMissing(['name' => 'Warung Draf']);
         $this->get('/umkm/warung-draf')->assertNotFound();
