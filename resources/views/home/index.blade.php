@@ -29,9 +29,7 @@
             </div>
 
             <div class="lg:col-span-4 flex justify-center lg:justify-end">
-                <div class="bg-white/10 border border-white/20 backdrop-blur-md rounded-full p-4 shadow-2xl">
-                    <img src="{{ asset('images/logo-kkn.jpg') }}" alt="Logo KKN Tematik 38 Desa Tambangan Kelompok 15" class="w-48 h-48 sm:w-56 sm:h-56 rounded-full object-contain bg-white p-3">
-                </div>
+                <img src="{{ asset('images/logo-kkn.jpg') }}" alt="Logo KKN Tematik 38 Desa Tambangan Kelompok 15" class="w-52 h-52 sm:w-60 sm:h-60 rounded-full object-cover bg-white shadow-2xl ring-4 ring-white/15">
             </div>
         </div>
     </div>
@@ -45,10 +43,11 @@
                 <span class="text-xs font-semibold text-muted uppercase tracking-wider">UMKM Terbit</span>
                 <p class="text-3xl font-extrabold text-ink mt-1">{{ $publishedCount }}</p>
             </div>
-            <span class="w-11 h-11 rounded-xl bg-gold-soft flex items-center justify-center shrink-0">
-                <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <path d="M16 2C10.477 2 6 6.477 6 12C6 19.5 16 30 16 30C16 30 26 19.5 26 12C26 6.477 21.523 2 16 2Z" fill="#D69A2D"/>
-                    <circle cx="16" cy="12" r="4" fill="#FDF4E1"/>
+            <span class="w-12 h-12 rounded-2xl bg-soft text-ink flex items-center justify-center shrink-0">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 9l1-5h16l1 5"/>
+                    <path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/>
+                    <path d="M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8"/>
                 </svg>
             </span>
         </div>
@@ -57,12 +56,10 @@
                 <span class="text-xs font-semibold text-muted uppercase tracking-wider">Kategori Usaha</span>
                 <p class="text-3xl font-extrabold text-ink mt-1">{{ $categoryCount }}</p>
             </div>
-            <span class="w-11 h-11 rounded-xl bg-soft flex items-center justify-center shrink-0">
-                <svg class="w-6 h-6 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="3" y="3" width="7" height="7" rx="1.5"/>
-                    <rect x="14" y="3" width="7" height="7" rx="1.5"/>
-                    <rect x="3" y="14" width="7" height="7" rx="1.5"/>
-                    <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+            <span class="w-12 h-12 rounded-2xl bg-soft text-ink flex items-center justify-center shrink-0">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+                    <line x1="7" y1="7" x2="7.01" y2="7"/>
                 </svg>
             </span>
         </div>
@@ -71,8 +68,8 @@
                 <span class="text-xs font-semibold text-muted uppercase tracking-wider">Menu Digital</span>
                 <p class="text-3xl font-extrabold text-ink mt-1">{{ $menuCount }}</p>
             </div>
-            <span class="w-11 h-11 rounded-xl bg-gold-soft flex items-center justify-center shrink-0">
-                <svg class="w-6 h-6 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <span class="w-12 h-12 rounded-2xl bg-gold-soft text-gold flex items-center justify-center shrink-0">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <rect x="3" y="3" width="7" height="7" rx="1"/>
                     <rect x="14" y="3" width="7" height="7" rx="1"/>
                     <rect x="3" y="14" width="7" height="7" rx="1"/>
