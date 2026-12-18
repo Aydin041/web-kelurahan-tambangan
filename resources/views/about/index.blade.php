@@ -6,10 +6,10 @@
 <div class="max-w-container mx-auto px-4 sm:px-6 py-12">
     <div class="max-w-3xl space-y-6">
         <div class="flex items-center gap-4">
-            <img src="{{ asset('images/logo-kkn.jpg') }}" alt="Logo KKN Tematik 38 Unwahas Kelompok 15" class="h-16 w-16 rounded-2xl object-contain bg-white border border-border p-1 shadow-sm shrink-0">
+            <img src="{{ asset('images/logo-kkn.jpg') }}" alt="Logo KKN Tematik 38 Kelompok 15" class="w-16 h-16 rounded-2xl object-contain bg-white border border-border p-1.5 shadow-sm">
             <div>
                 <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-gold-soft text-ink border border-gold/30 text-xs font-semibold">
-                    Program KKN Tematik 38 Unwahas Kelompok 15
+                    Program Kerja KKN Tematik Periode 38
                 </span>
                 <h1 class="text-3xl sm:text-4xl font-extrabold text-ink mt-1">Tentang SIDIKU</h1>
             </div>
