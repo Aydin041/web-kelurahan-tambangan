@@ -7,7 +7,8 @@
 <section class="max-w-container mx-auto px-4 sm:px-6 pt-10 pb-14 lg:py-16">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <div class="lg:col-span-7 space-y-6">
-            <span class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-soft text-accent-dark text-xs font-semibold">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-soft text-ink border border-gold/30 text-xs font-semibold">
+                <span class="w-2 h-2 rounded-full bg-gold"></span>
                 Kelurahan Tambangan &middot; Kec. Mijen, Semarang
             </span>
             <h1 class="text-[32px] lg:text-[52px] font-extrabold text-ink leading-[1.12] tracking-tight">

@@ -5,10 +5,15 @@
 @section('content')
 <div class="max-w-container mx-auto px-4 sm:px-6 py-12">
     <div class="max-w-3xl space-y-6">
-        <span class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-soft text-accent-dark text-xs font-semibold">
-            Program Kerja KKN Tematik Periode 38
-        </span>
-        <h1 class="text-3xl sm:text-4xl font-extrabold text-ink">Tentang SIDIKU</h1>
+        <div class="flex items-center gap-4">
+            <img src="{{ asset('images/logo-kkn.jpg') }}" alt="Logo KKN Tematik 38 Kelompok 15" class="w-16 h-16 rounded-2xl object-contain bg-white border border-border p-1.5 shadow-sm">
+            <div>
+                <span class="inline-flex items-center px-3.5 py-1 rounded-full bg-gold-soft text-ink border border-gold/30 text-xs font-semibold">
+                    Program Kerja KKN Tematik Periode 38
+                </span>
+                <h1 class="text-3xl sm:text-4xl font-extrabold text-ink mt-1">Tentang SIDIKU</h1>
+            </div>
+        </div>
         <p class="text-base text-muted leading-relaxed">
             <strong>SIDIKU</strong> (Sistem Informasi Direktori UMKM) adalah website katalog usaha warga Kelurahan Tambangan, Kecamatan Mijen, Kota Semarang. Platform ini dikembangkan sebagai luaran program kerja KKN Tematik Periode 38 Universitas Wahid Hasyim (Unwahas) Kelompok 15.
         </p>

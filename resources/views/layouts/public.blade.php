@@ -21,7 +21,7 @@
     <header class="sticky top-0 z-40 bg-surface/95 backdrop-blur border-b border-border">
         <div class="max-w-container mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
             <a href="{{ route('home') }}" class="flex items-center gap-2.5 font-extrabold text-xl tracking-tight text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-lg px-1">
-                <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-accent text-white text-sm font-extrabold">S</span>
+                <img src="{{ asset('images/logo-kkn.jpg') }}" alt="Logo KKN Tematik 38 Kelompok 15" class="w-9 h-9 rounded-xl object-contain bg-white border border-border p-0.5">
                 <span>SIDIKU</span>
             </a>
 
@@ -64,8 +64,8 @@
     <footer class="bg-surface border-t border-border mt-16">
         <div class="max-w-container mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
             <div>
-                <div class="flex items-center gap-2 font-extrabold text-lg text-ink mb-2">
-                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-accent text-white text-xs">S</span>
+                <div class="flex items-center gap-2.5 font-extrabold text-lg text-ink mb-2">
+                    <img src="{{ asset('images/logo-kkn.jpg') }}" alt="Logo KKN Tematik 38 Kelompok 15" class="w-8 h-8 rounded-lg object-contain bg-white border border-border p-0.5">
                     <span>SIDIKU</span>
                 </div>
                 <p class="text-muted leading-relaxed">
