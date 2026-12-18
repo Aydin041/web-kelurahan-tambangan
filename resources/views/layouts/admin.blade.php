@@ -14,9 +14,10 @@
     <div class="min-h-screen flex flex-col lg:flex-row">
         {{-- Sidebar Desktop --}}
         <aside class="hidden lg:flex lg:w-64 lg:flex-col bg-surface border-r border-border shrink-0">
-            <div class="h-16 px-6 flex items-center gap-2.5 border-b border-border">
-                <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-accent text-white text-sm font-extrabold">S</span>
-                <span class="font-extrabold text-lg text-ink">SIDIKU Admin</span>
+            <div class="h-20 px-5 flex items-center bg-[#0a1431] border-b border-white/10">
+                <a href="{{ route('admin.dashboard') }}">
+                    <x-brand-logo subtitle="Panel Admin" />
+                </a>
             </div>
 
             <nav aria-label="Menu admin" class="flex-1 p-4 space-y-1 text-sm font-semibold">
@@ -48,23 +49,22 @@
         </aside>
 
         {{-- Topbar Mobile --}}
-        <header class="lg:hidden bg-surface border-b border-border px-4 py-3">
+        <header class="lg:hidden bg-[#0a1431] text-white border-b border-white/10 px-4 py-3">
             <div class="flex items-center justify-between">
-                <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2 font-extrabold text-ink">
-                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-accent text-white text-xs">S</span>
-                    <span>SIDIKU Admin</span>
+                <a href="{{ route('admin.dashboard') }}">
+                    <x-brand-logo subtitle="Panel Admin" />
                 </a>
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
-                    <button type="submit" class="text-xs font-semibold text-red-700 px-3 py-1.5 rounded-lg bg-red-50">Keluar</button>
+                    <button type="submit" class="text-xs font-semibold text-white px-3 py-1.5 rounded-lg bg-white/10 border border-white/20">Keluar</button>
                 </form>
             </div>
             <nav class="flex gap-2 overflow-x-auto pt-3 pb-1 text-xs font-semibold">
-                <a href="{{ route('admin.dashboard') }}" class="shrink-0 px-3 py-1.5 rounded-full {{ request()->routeIs('admin.dashboard') ? 'bg-ink text-white' : 'bg-bg text-muted' }}">Dashboard</a>
-                <a href="{{ route('admin.umkm.index') }}" class="shrink-0 px-3 py-1.5 rounded-full {{ request()->routeIs('admin.umkm.*') ? 'bg-ink text-white' : 'bg-bg text-muted' }}">UMKM</a>
-                <a href="{{ route('admin.kategori.index') }}" class="shrink-0 px-3 py-1.5 rounded-full {{ request()->routeIs('admin.kategori.*') ? 'bg-ink text-white' : 'bg-bg text-muted' }}">Kategori</a>
-                <a href="{{ route('admin.akun.edit') }}" class="shrink-0 px-3 py-1.5 rounded-full {{ request()->routeIs('admin.akun.*') ? 'bg-ink text-white' : 'bg-bg text-muted' }}">Password</a>
-                <a href="{{ route('home') }}" class="shrink-0 px-3 py-1.5 rounded-full bg-bg text-accent">Publik</a>
+                <a href="{{ route('admin.dashboard') }}" class="shrink-0 px-3 py-1.5 rounded-full {{ request()->routeIs('admin.dashboard') ? 'bg-gold text-[#0a1431]' : 'bg-white/10 text-slate-200' }}">Dashboard</a>
+                <a href="{{ route('admin.umkm.index') }}" class="shrink-0 px-3 py-1.5 rounded-full {{ request()->routeIs('admin.umkm.*') ? 'bg-gold text-[#0a1431]' : 'bg-white/10 text-slate-200' }}">UMKM</a>
+                <a href="{{ route('admin.kategori.index') }}" class="shrink-0 px-3 py-1.5 rounded-full {{ request()->routeIs('admin.kategori.*') ? 'bg-gold text-[#0a1431]' : 'bg-white/10 text-slate-200' }}">Kategori</a>
+                <a href="{{ route('admin.akun.edit') }}" class="shrink-0 px-3 py-1.5 rounded-full {{ request()->routeIs('admin.akun.*') ? 'bg-gold text-[#0a1431]' : 'bg-white/10 text-slate-200' }}">Password</a>
+                <a href="{{ route('home') }}" class="shrink-0 px-3 py-1.5 rounded-full bg-white/10 text-gold">Publik</a>
             </nav>
         </header>
 

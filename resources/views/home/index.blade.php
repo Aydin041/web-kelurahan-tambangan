@@ -28,9 +28,23 @@
                 </div>
             </div>
 
-            <div class="lg:col-span-4 flex justify-center lg:justify-end">
-                <div class="bg-white/10 border border-white/20 backdrop-blur-md rounded-full p-4 shadow-2xl">
-                    <img src="{{ asset('images/logo-kkn.jpg') }}" alt="Logo KKN Tematik 38 Desa Tambangan Kelompok 15" class="w-48 h-48 sm:w-56 sm:h-56 rounded-full object-contain bg-white p-3">
+            <div class="lg:col-span-4">
+                @php
+                    $collageItems = $latestUmkms->filter(fn ($u) => $u->coverPhoto !== null)->take(3)->values();
+                @endphp
+                <div class="grid grid-cols-2 gap-3">
+                    @for ($i = 0; $i < 3; $i++)
+                        @php $item = $collageItems->get($i); @endphp
+                        <div class="{{ $i === 0 ? 'col-span-2 aspect-[16/9]' : 'aspect-[4/3]' }} rounded-[20px] overflow-hidden border border-white/15 bg-dark-card shadow-lg">
+                            @if ($item && $item->coverPhoto)
+                                <img src="{{ $item->coverPhoto->url }}" alt="{{ $item->name }}" class="w-full h-full object-cover">
+                            @else
+                                <div class="w-full h-full bg-gradient-to-br from-dark-card to-[#1e4273] flex items-center justify-center text-white/40 text-xs font-semibold">
+                                    {{ $item ? $item->name : 'UMKM Tambangan' }}
+                                </div>
+                            @endif
+                        </div>
+                    @endfor
                 </div>
             </div>
         </div>
