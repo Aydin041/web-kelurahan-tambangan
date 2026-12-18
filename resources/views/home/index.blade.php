@@ -45,21 +45,36 @@
                 <span class="text-xs font-semibold text-muted uppercase tracking-wider">UMKM Terbit</span>
                 <p class="text-3xl font-extrabold text-ink mt-1">{{ $publishedCount }}</p>
             </div>
-            <span class="w-11 h-11 rounded-xl bg-soft text-accent flex items-center justify-center font-extrabold text-sm">U</span>
+            <span class="w-11 h-11 rounded-xl bg-gold-soft flex items-center justify-center shrink-0">
+                <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M16 2C10.477 2 6 6.477 6 12C6 19.5 16 30 16 30C16 30 26 19.5 26 12C26 6.477 21.523 2 16 2Z" fill="#D69A2D"/>
+                    <circle cx="16" cy="12" r="4" fill="#FDF4E1"/>
+                </svg>
+            </span>
         </div>
         <div class="bg-surface border border-border rounded-2xl p-6 shadow-md flex items-center justify-between">
             <div>
                 <span class="text-xs font-semibold text-muted uppercase tracking-wider">Kategori Usaha</span>
                 <p class="text-3xl font-extrabold text-ink mt-1">{{ $categoryCount }}</p>
             </div>
-            <span class="w-11 h-11 rounded-xl bg-soft text-accent flex items-center justify-center font-extrabold text-sm">K</span>
+            <span class="w-11 h-11 rounded-xl bg-soft flex items-center justify-center shrink-0">
+                <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle cx="16" cy="16" r="14" fill="#D69A2D"/>
+                    <text x="16" y="21" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="16" fill="#0F294A">S</text>
+                </svg>
+            </span>
         </div>
         <div class="bg-surface border border-border rounded-2xl p-6 shadow-md flex items-center justify-between">
             <div>
                 <span class="text-xs font-semibold text-muted uppercase tracking-wider">Menu Digital</span>
                 <p class="text-3xl font-extrabold text-ink mt-1">{{ $menuCount }}</p>
             </div>
-            <span class="w-11 h-11 rounded-xl bg-gold-soft text-gold flex items-center justify-center font-extrabold text-sm">QR</span>
+            <span class="w-11 h-11 rounded-xl bg-gold-soft flex items-center justify-center shrink-0">
+                <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle cx="16" cy="16" r="12" fill="#FFFFFF" stroke="#D69A2D" stroke-width="3"/>
+                    <circle cx="16" cy="16" r="4" fill="#D69A2D"/>
+                </svg>
+            </span>
         </div>
     </div>
 </section>
