@@ -28,8 +28,11 @@
                 </div>
             </div>
 
-            <div class="lg:col-span-4 flex justify-center lg:justify-end">
-                <img src="{{ asset('images/logo-kkn.jpg') }}" alt="Logo KKN Tematik 38 Desa Tambangan Kelompok 15" class="w-52 h-52 sm:w-60 sm:h-60 rounded-full object-cover bg-white shadow-2xl ring-4 ring-white/15">
+            <div class="lg:col-span-4 flex justify-center items-center py-4 lg:py-0">
+                <div class="relative flex items-center justify-center">
+                    <div class="absolute w-64 h-64 lg:w-96 lg:h-96 rounded-full pointer-events-none" style="background: radial-gradient(circle, rgba(45, 92, 184, 0.35) 0%, rgba(10, 20, 49, 0) 70%);"></div>
+                    <x-kawung-mark :dark="true" class="relative z-10 h-[160px] lg:h-[280px] w-auto" />
+                </div>
             </div>
         </div>
     </div>

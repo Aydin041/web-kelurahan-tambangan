@@ -13,16 +13,15 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ url()->current() }}">
 
-    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('styles')
 </head>
 <body class="min-h-screen flex flex-col bg-bg text-ink">
     <header class="sticky top-0 z-40 bg-[#0a1431]/95 backdrop-blur-md border-b border-white/10 text-white">
         <div class="max-w-container mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-            <a href="{{ route('home') }}" class="flex items-center gap-3 font-extrabold text-xl tracking-tight text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-lg px-1">
-                <img src="{{ asset('images/logo-kkn.jpg') }}" alt="Logo KKN Tematik 38 Kelompok 15" class="w-11 h-11 rounded-full object-contain bg-white p-0.5 shadow-sm">
-                <span>SIDIKU</span>
+            <a href="{{ route('home') }}" class="focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-lg px-1">
+                <x-brand-logo :dark="true" />
             </a>
 
             <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-6 text-sm font-semibold">
@@ -64,13 +63,13 @@
     <footer class="bg-[#0a1431] text-slate-300 border-t border-white/10 mt-16">
         <div class="max-w-container mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
             <div>
-                <div class="flex items-center gap-2.5 font-extrabold text-lg text-white mb-2">
-                    <img src="{{ asset('images/logo-kkn.jpg') }}" alt="Logo KKN Tematik 38 Kelompok 15" class="w-8 h-8 rounded-lg object-contain bg-white p-0.5">
-                    <span>SIDIKU</span>
+                <div class="flex items-center gap-3 mb-3">
+                    <img src="{{ asset('images/logo-kkn.jpg') }}" alt="Logo KKN Tematik 38 Unwahas Kelompok 15" class="h-14 w-14 rounded-xl object-contain bg-white p-1 shrink-0">
+                    <div>
+                        <span class="block font-bold text-white text-sm">Program KKN Tematik 38 Unwahas Kelompok 15</span>
+                        <span class="block text-xs text-slate-300/80 mt-0.5">Katalog UMKM Kelurahan Tambangan, Kec. Mijen, Kota Semarang.</span>
+                    </div>
                 </div>
-                <p class="text-slate-300/80 leading-relaxed">
-                    Katalog UMKM Kelurahan Tambangan, Kecamatan Mijen, Kota Semarang. Program Kerja KKN Tematik Periode 38 Unwahas Kelompok 15.
-                </p>
             </div>
             <div>
                 <h3 class="font-semibold text-white mb-3">Navigasi</h3>
