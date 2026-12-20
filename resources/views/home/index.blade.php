@@ -104,17 +104,17 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="bg-dark-card rounded-2xl p-6 border border-white/10">
+            <div class="bg-dark-card rounded-2xl p-6 border border-white/10 hover:-translate-y-1 hover:border-gold/40 transition-all duration-200">
                 <div class="w-9 h-9 rounded-xl bg-gold text-[#0a1431] font-extrabold flex items-center justify-center mb-4">1</div>
                 <h3 class="font-bold text-lg mb-2">Scan</h3>
                 <p class="text-sm text-white/75">Arahkan kamera HP ke kode QR yang tertempel di meja atau etalase warung.</p>
             </div>
-            <div class="bg-dark-card rounded-2xl p-6 border border-white/10">
+            <div class="bg-dark-card rounded-2xl p-6 border border-white/10 hover:-translate-y-1 hover:border-gold/40 transition-all duration-200">
                 <div class="w-9 h-9 rounded-xl bg-gold text-[#0a1431] font-extrabold flex items-center justify-center mb-4">2</div>
                 <h3 class="font-bold text-lg mb-2">Buka</h3>
                 <p class="text-sm text-white/75">Folder Google Drive berisi daftar menu dan katalog produk langsung terbuka.</p>
             </div>
-            <div class="bg-dark-card rounded-2xl p-6 border border-white/10">
+            <div class="bg-dark-card rounded-2xl p-6 border border-white/10 hover:-translate-y-1 hover:border-gold/40 transition-all duration-200">
                 <div class="w-9 h-9 rounded-xl bg-gold text-[#0a1431] font-extrabold flex items-center justify-center mb-4">3</div>
                 <h3 class="font-bold text-lg mb-2">Pilih</h3>
                 <p class="text-sm text-white/75">Pilih menu favorit Anda lalu pesan langsung di tempat atau lewat WhatsApp.</p>

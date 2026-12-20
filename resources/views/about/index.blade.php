@@ -3,7 +3,7 @@
 @section('title', 'Tentang SIDIKU — Kelurahan Tambangan')
 
 @section('content')
-<div class="max-w-container mx-auto px-4 sm:px-6 py-12">
+<div class="max-w-container mx-auto px-4 sm:px-6 py-12 animate-fade-up">
     <div class="max-w-3xl space-y-6">
         <div class="flex items-center gap-4">
             <img src="{{ asset('images/logo-kkn.jpg') }}" alt="Logo KKN Tematik 38 Unwahas Kelompok 15" class="h-14 w-14 rounded-xl object-contain bg-white border border-border p-1 shadow-sm shrink-0">

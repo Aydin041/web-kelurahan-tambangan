@@ -3,7 +3,7 @@
 @section('title', 'Daftar UMKM — SIDIKU')
 
 @section('content')
-<div class="max-w-container mx-auto px-4 sm:px-6 py-10">
+<div class="max-w-container mx-auto px-4 sm:px-6 py-10 animate-fade-up">
     <div class="mb-8">
         <h1 class="text-3xl font-extrabold text-ink">Daftar UMKM</h1>
         <p class="text-sm text-muted mt-1">Cari usaha warga atau saring berdasarkan kategori.</p>
