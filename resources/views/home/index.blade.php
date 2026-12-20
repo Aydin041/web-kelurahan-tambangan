@@ -29,9 +29,12 @@
             </div>
 
             <div class="lg:col-span-4 flex justify-center items-center py-4 lg:py-0">
-                <div class="relative flex items-center justify-center">
+                <div class="relative flex flex-col items-center text-center">
                     <div class="absolute w-64 h-64 lg:w-96 lg:h-96 rounded-full pointer-events-none" style="background: radial-gradient(circle, rgba(45, 92, 184, 0.35) 0%, rgba(10, 20, 49, 0) 70%);"></div>
                     <x-kawung-mark :dark="true" class="relative z-10 h-[160px] lg:h-[280px] w-auto" />
+                    <p class="relative z-10 mt-[16px] font-sans font-semibold text-[18px] lg:text-[22px] tracking-[0.14em] text-[#D9E1FF]">
+                        UMKM Tambangan
+                    </p>
                 </div>
             </div>
         </div>
@@ -46,39 +49,45 @@
                 <span class="text-xs font-semibold text-muted uppercase tracking-wider">UMKM Terbit</span>
                 <p class="text-3xl font-extrabold text-ink mt-1">{{ $publishedCount }}</p>
             </div>
-            <span class="w-12 h-12 rounded-2xl bg-soft text-ink flex items-center justify-center shrink-0">
-                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M3 9l1-5h16l1 5"/>
-                    <path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/>
-                    <path d="M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8"/>
-                </svg>
-            </span>
+            <svg class="w-8 h-8 text-[#D69A2D] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/>
+                <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
+                <path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/>
+                <path d="M2 7h20"/>
+                <path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/>
+            </svg>
         </div>
         <div class="bg-surface border border-border rounded-2xl p-6 shadow-md flex items-center justify-between">
             <div>
                 <span class="text-xs font-semibold text-muted uppercase tracking-wider">Kategori Usaha</span>
                 <p class="text-3xl font-extrabold text-ink mt-1">{{ $categoryCount }}</p>
             </div>
-            <span class="w-12 h-12 rounded-2xl bg-soft text-ink flex items-center justify-center shrink-0">
-                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
-                    <line x1="7" y1="7" x2="7.01" y2="7"/>
-                </svg>
-            </span>
+            <svg class="w-8 h-8 text-[#D69A2D] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="7" height="7" x="3" y="3" rx="1"/>
+                <rect width="7" height="7" x="14" y="3" rx="1"/>
+                <rect width="7" height="7" x="14" y="14" rx="1"/>
+                <rect width="7" height="7" x="3" y="14" rx="1"/>
+            </svg>
         </div>
         <div class="bg-surface border border-border rounded-2xl p-6 shadow-md flex items-center justify-between">
             <div>
                 <span class="text-xs font-semibold text-muted uppercase tracking-wider">Menu Digital</span>
                 <p class="text-3xl font-extrabold text-ink mt-1">{{ $menuCount }}</p>
             </div>
-            <span class="w-12 h-12 rounded-2xl bg-gold-soft text-gold flex items-center justify-center shrink-0">
-                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="3" y="3" width="7" height="7" rx="1"/>
-                    <rect x="14" y="3" width="7" height="7" rx="1"/>
-                    <rect x="3" y="14" width="7" height="7" rx="1"/>
-                    <path d="M14 14h3v3h-3zM17 17h4v4h-4zM14 20h3"/>
-                </svg>
-            </span>
+            <svg class="w-8 h-8 text-[#D69A2D] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="5" height="5" x="3" y="3" rx="1"/>
+                <rect width="5" height="5" x="16" y="3" rx="1"/>
+                <rect width="5" height="5" x="3" y="16" rx="1"/>
+                <path d="M21 16h-3a2 2 0 0 0-2 2v3"/>
+                <path d="M21 21v.01"/>
+                <path d="M12 7v3a2 2 0 0 1-2 2H7"/>
+                <path d="M3 12h.01"/>
+                <path d="M12 3h.01"/>
+                <path d="M12 16v.01"/>
+                <path d="M16 12h1"/>
+                <path d="M21 12v.01"/>
+                <path d="M12 21v-1"/>
+            </svg>
         </div>
     </div>
 </section>
