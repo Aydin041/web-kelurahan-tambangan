@@ -7,7 +7,7 @@
 <section class="text-white pt-12 pb-20 lg:pt-16 lg:pb-24" style="background: radial-gradient(ellipse at 70% 30%, #1a3672 0%, #0a1431 70%);">
     <div class="max-w-container mx-auto px-4 sm:px-6">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div class="lg:col-span-8 space-y-6">
+            <div class="lg:col-span-8 space-y-6 animate-fade-up">
                 <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-white text-xs font-semibold backdrop-blur-sm">
                     <span class="w-2 h-2 rounded-full bg-gold"></span>
                     Kelurahan Tambangan &middot; Kec. Mijen, Semarang
@@ -28,10 +28,10 @@
                 </div>
             </div>
 
-            <div class="lg:col-span-4 flex justify-center items-center py-4 lg:py-0">
+            <div class="lg:col-span-4 flex justify-center items-center py-4 lg:py-0 animate-fade-up-delay-1">
                 <div class="relative flex flex-col items-center text-center">
                     <div class="absolute w-64 h-64 lg:w-96 lg:h-96 rounded-full pointer-events-none" style="background: radial-gradient(circle, rgba(45, 92, 184, 0.35) 0%, rgba(10, 20, 49, 0) 70%);"></div>
-                    <x-kawung-mark :dark="true" class="relative z-10 h-[160px] lg:h-[280px] w-auto" />
+                    <x-kawung-mark :dark="true" class="relative z-10 h-[160px] lg:h-[280px] w-auto animate-float-slow" />
                     <p class="relative z-10 mt-[16px] font-sans font-semibold text-[18px] lg:text-[22px] tracking-[0.14em] text-[#D9E1FF]">
                         UMKM Tambangan
                     </p>
@@ -42,9 +42,9 @@
 </section>
 
 {{-- Overlapping Stat Cards --}}
-<section class="max-w-container mx-auto px-4 sm:px-6 -mt-10 sm:-mt-12 relative z-10 mb-12">
+<section class="max-w-container mx-auto px-4 sm:px-6 -mt-10 sm:-mt-12 relative z-10 mb-12 animate-fade-up-delay-2">
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div class="bg-surface border border-border rounded-2xl p-6 shadow-md flex items-center justify-between">
+        <div class="bg-surface border border-border rounded-2xl p-6 shadow-md hover:shadow-lg hover:-translate-y-1 transition-all duration-200 flex items-center justify-between">
             <div>
                 <span class="text-xs font-semibold text-muted uppercase tracking-wider">UMKM Terbit</span>
                 <p class="text-3xl font-extrabold text-ink mt-1">{{ $publishedCount }}</p>
@@ -57,7 +57,7 @@
                 <path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/>
             </svg>
         </div>
-        <div class="bg-surface border border-border rounded-2xl p-6 shadow-md flex items-center justify-between">
+        <div class="bg-surface border border-border rounded-2xl p-6 shadow-md hover:shadow-lg hover:-translate-y-1 transition-all duration-200 flex items-center justify-between">
             <div>
                 <span class="text-xs font-semibold text-muted uppercase tracking-wider">Kategori Usaha</span>
                 <p class="text-3xl font-extrabold text-ink mt-1">{{ $categoryCount }}</p>
@@ -69,7 +69,7 @@
                 <rect width="7" height="7" x="3" y="14" rx="1"/>
             </svg>
         </div>
-        <div class="bg-surface border border-border rounded-2xl p-6 shadow-md flex items-center justify-between">
+        <div class="bg-surface border border-border rounded-2xl p-6 shadow-md hover:shadow-lg hover:-translate-y-1 transition-all duration-200 flex items-center justify-between">
             <div>
                 <span class="text-xs font-semibold text-muted uppercase tracking-wider">Menu Digital</span>
                 <p class="text-3xl font-extrabold text-ink mt-1">{{ $menuCount }}</p>
