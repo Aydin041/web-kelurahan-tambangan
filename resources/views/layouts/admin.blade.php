@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
+    <title>@yield('title', 'Panel Admin') — SIDIKU</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @stack('styles')
+</head>
+<body class="min-h-screen bg-bg text-ink">
+    <div class="min-h-screen flex flex-col lg:flex-row">
+        {{-- Sidebar Desktop --}}
+        <aside class="hidden lg:flex lg:w-64 lg:flex-col bg-surface border-r border-border shrink-0">
+            <div class="h-20 px-5 flex items-center bg-[#0a1431] border-b border-white/10">
+                <a href="{{ route('home') }}">
+                    <x-brand-logo :dark="true" />
+                </a>
+            </div>
+
+            <nav aria-label="Menu admin" class="flex-1 p-4 space-y-1 text-sm font-semibold">
+                <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl {{ request()->routeIs('admin.dashboard') ? 'bg-soft text-accent-dark' : 'text-muted hover:bg-bg hover:text-ink' }}">
+                    Dashboard
+                </a>
+                <a href="{{ route('admin.umkm.index') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl {{ request()->routeIs('admin.umkm.*') ? 'bg-soft text-accent-dark' : 'text-muted hover:bg-bg hover:text-ink' }}">
+                    Kelola UMKM
+                </a>
+                <a href="{{ route('admin.kategori.index') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl {{ request()->routeIs('admin.kategori.*') ? 'bg-soft text-accent-dark' : 'text-muted hover:bg-bg hover:text-ink' }}">
+                    Kategori
+                </a>
+                <a href="{{ route('admin.akun.edit') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl {{ request()->routeIs('admin.akun.*') ? 'bg-soft text-accent-dark' : 'text-muted hover:bg-bg hover:text-ink' }}">
+                    Ubah Password
+                </a>
+            </nav>
+
+            <div class="p-4 border-t border-border space-y-2 text-sm">
+                <a href="{{ route('home') }}" class="block px-3.5 py-2 rounded-xl text-muted hover:bg-bg hover:text-ink font-semibold">
+                    &larr; Lihat Website Publik
+                </a>
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit" class="w-full text-left px-3.5 py-2 rounded-xl text-red-700 hover:bg-red-50 font-semibold">
+                        Keluar
+                    </button>
+                </form>
+            </div>
+        </aside>
+
+        {{-- Topbar Mobile --}}
+        <header class="lg:hidden bg-[#0a1431] text-white border-b border-white/10 px-4 py-3">
+            <div class="flex items-center justify-between">
+                <a href="{{ route('home') }}">
+                    <x-brand-logo :dark="true" />
+                </a>
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit" class="text-xs font-semibold text-white px-3 py-1.5 rounded-lg bg-white/10 border border-white/20">Keluar</button>
+                </form>
+            </div>
+            <nav class="flex gap-2 overflow-x-auto pt-3 pb-1 text-xs font-semibold">
+                <a href="{{ route('admin.dashboard') }}" class="shrink-0 px-3 py-1.5 rounded-full {{ request()->routeIs('admin.dashboard') ? 'bg-gold text-[#0a1431]' : 'bg-white/10 text-slate-200' }}">Dashboard</a>
+                <a href="{{ route('admin.umkm.index') }}" class="shrink-0 px-3 py-1.5 rounded-full {{ request()->routeIs('admin.umkm.*') ? 'bg-gold text-[#0a1431]' : 'bg-white/10 text-slate-200' }}">UMKM</a>
+                <a href="{{ route('admin.kategori.index') }}" class="shrink-0 px-3 py-1.5 rounded-full {{ request()->routeIs('admin.kategori.*') ? 'bg-gold text-[#0a1431]' : 'bg-white/10 text-slate-200' }}">Kategori</a>
+                <a href="{{ route('admin.akun.edit') }}" class="shrink-0 px-3 py-1.5 rounded-full {{ request()->routeIs('admin.akun.*') ? 'bg-gold text-[#0a1431]' : 'bg-white/10 text-slate-200' }}">Password</a>
+                <a href="{{ route('home') }}" class="shrink-0 px-3 py-1.5 rounded-full bg-white/10 text-gold">Publik</a>
+            </nav>
+        </header>
+
+        {{-- Main Content --}}
+        <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto">
+            @if (session('success'))
+                <div class="mb-6 rounded-xl bg-soft border border-accent/30 text-accent-dark px-4 py-3 text-sm font-semibold">
+                    {{ session('success') }}
+                </div>
+            @endif
+            @if (session('error'))
+                <div class="mb-6 rounded-xl bg-red-50 border border-red-200 text-red-800 px-4 py-3 text-sm font-semibold">
+                    {{ session('error') }}
+                </div>
+            @endif
+
+            @yield('content')
+        </main>
+    </div>
+
+    @stack('scripts')
+</body>
+</html>
