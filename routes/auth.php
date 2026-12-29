@@ -11,10 +11,12 @@ use App\Http\Controllers\Auth\VerifyEmailController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
-    Route::get('masuk-pengelola-kkn15', [AuthenticatedSessionController::class, 'create'])
+    $loginPath = env('LOGIN_PATH', 'masuk-c7e2a91b-4d8f-4a6e-9b1c-3f5e7a2d8c40');
+
+    Route::get($loginPath, [AuthenticatedSessionController::class, 'create'])
         ->name('login');
 
-    Route::post('masuk-pengelola-kkn15', [AuthenticatedSessionController::class, 'store']);
+    Route::post($loginPath, [AuthenticatedSessionController::class, 'store']);
 
     Route::get('forgot-password', [PasswordResetLinkController::class, 'create'])
         ->name('password.request');

@@ -20,8 +20,8 @@ Route::get('/peta', [MapController::class, 'index'])->name('map');
 Route::get('/peta/data', [MapController::class, 'data'])->name('map.data');
 Route::get('/tentang', [PageController::class, 'about'])->name('about');
 
-// Panel Admin
-Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
+// Panel Admin (URL menggunakan prefix UUID agar tidak mudah ditebak)
+Route::middleware('auth')->prefix(env('ADMIN_PREFIX', 'a4f9c2e8-7b1d-4e3a-9c5f-2d8e1b6a4c90'))->name('admin.')->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
     Route::resource('umkm', AdminUmkmController::class)->except(['show']);
